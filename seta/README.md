@@ -82,9 +82,11 @@ Alpine.js ──POST /api/translate──▶ Go ──in-process──▶ HY-MT1
   the left, meaning in the middle, where you found it on the right; the row
   opens to show the note, tags, edit/delete and practice
 - **Review** the library on a spaced ladder: characters and pinyin up front, the
-  meaning on reveal, then again/good/easy. Again returns in 10 minutes; good
-  moves one rung of 1/3/7/16/35/75 days and easy skips one. The header shows how
-  many cards are due, and "go over all" ignores the dates for a full pass
+  meaning on reveal, then again/good/easy. Revealing reads the word aloud (the
+  speaker button is still there for a second listen). Again returns in 10
+  minutes; good moves one rung of 1/3/7/16/35/75 days and easy skips one. The
+  header shows how many cards are due, and "go over all" ignores the dates for a
+  full pass
 - **Export** the library as JSON at any time
 - Dark and light themes, keyboard shortcuts (`⌘/Ctrl+Enter`, `Esc`)
 - One self-contained binary: the model runs inside it, the frontend and the
@@ -134,7 +136,8 @@ Working, verified against the real model, in this process:
   cancelling a request really stops the generation (checked per token)
 - library: save/edit/delete, one search box, tag chips, JSON export
 - review: the spaced ladder over the library, characters and pinyin first,
-  self-graded, with the whole grade history kept in SQLite
+  self-graded, with the whole grade history kept in SQLite; the reveal reads the
+  word aloud
 - HSK: words met grouped by band and sorted by pinyin, with the sentence
   references that taught them; per-band coverage; the current band's gaps;
   load more on both lists; a search across all 10,969 words, by characters,
@@ -351,8 +354,8 @@ pre-fills, tag parsing), the HSK grouping and band picker, speech availability,
 the practice pipeline (tokens, sandhi, mel frontend, Viterbi alignment, verdicts)
 and the component's state machine (tabs, superseded requests, save/edit, chip
 editor, coverage paging, HSK search and its stale responses, the review session
-and its keyboard flow, record → grade, source memory and autocomplete) — 189
-tests across
+and its keyboard flow, speaking on reveal, record → grade, source memory and
+autocomplete) — 191 tests across
 [frontend/tests](frontend/tests).
 
 Another gated test runs the **practice model** on real recordings
@@ -446,12 +449,13 @@ costs ~0.06 ms for a paragraph, i.e. nothing.
 Speech reads Chinese with the browser's own voices
 ([frontend/src/speak.ts](frontend/src/speak.ts)) at rate 0.85. Availability is
 an OS fact, not a browser fact: if no `zh*` voice is installed the speak buttons
-are not rendered at all. Nothing is stored and the Go service is not involved.
+are not rendered at all, and a review reveal stays silent rather than asking for
+a voice on every card. Nothing is stored and the Go service is not involved.
 
 ## Not built yet, on purpose
 
 Deferred until the library has ~50–100 items and the shape of how you learn is
-visible: listening drills (the speak button is there, the review card is not),
+visible: listening drills (a word is read aloud, but nothing tests your ear),
 YouTube/reader ingestion, source types or URL parsing, accounts and sync, and
 any curriculum.
 

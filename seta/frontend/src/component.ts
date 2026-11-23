@@ -626,7 +626,13 @@ export function setaApp(): SetaApp {
     },
 
     revealReview() {
-      if (this.currentReviewCard) this.reviewRevealed = true;
+      const card = this.currentReviewCard;
+      if (!card) return;
+      this.reviewRevealed = true;
+      // Revealing is the moment you want to hear it: the meaning arrives, the
+      // word is read aloud. The button stays for another listen. No toast when
+      // the device has no zh voice — that would fire on every single card.
+      if (this.ttsAvailable) speakChinese(card.chinese);
     },
 
     async gradeReview(grade: 0 | 1 | 2) {

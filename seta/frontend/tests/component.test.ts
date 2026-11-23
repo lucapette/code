@@ -1292,6 +1292,35 @@ describe('setaApp', () => {
     });
   });
 
+  it('reads the word aloud as the meaning is revealed', async () => {
+    const view = stubBrowser();
+    const app = mount({ items: [makeItem({ id: 'a', chinese: '冰箱', meaning: 'fridge' })] });
+    app.init();
+    await tick();
+    await app.openReview();
+    expect(view.spoken).toEqual([]);
+
+    app.revealReview();
+    expect(app.reviewRevealed).toBe(true);
+    expect(view.spoken).toEqual(['冰箱']);
+
+    // The button is still there for a second listen.
+    app.speak('冰箱');
+    expect(view.spoken).toEqual(['冰箱', '冰箱']);
+  });
+
+  it('reveals silently when there is no Chinese voice to speak with', async () => {
+    stubBrowser({ chineseVoice: false });
+    const app = mount({ items: [makeItem({ id: 'a', chinese: '冰箱', meaning: 'fridge' })] });
+    app.init();
+    await tick();
+    await app.openReview();
+
+    app.revealReview();
+    expect(app.reviewRevealed).toBe(true);
+    expect(app.toast).toBeNull();
+  });
+
   it('brings an "again" card back at the end of the session', async () => {
     const app = mount({
       items: [

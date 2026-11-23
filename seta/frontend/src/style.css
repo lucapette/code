@@ -26,6 +26,7 @@
   --warning: #FFAB00;
   --danger: #FF3D00;
   --track: rgba(255, 255, 255, 0.08);
+  --scrim: rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }
 
@@ -43,6 +44,7 @@
   --warning: #D98A00;
   --danger: #E53400;
   --track: rgba(18, 18, 18, 0.08);
+  --scrim: rgba(12, 16, 24, 0.42);
   color-scheme: light;
 }
 
@@ -1332,8 +1334,9 @@ input:focus-visible {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter: blur(2px);
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .sheet {
@@ -1470,23 +1473,24 @@ input:focus-visible {
 
 /* --- Review overlay ------------------------------------------------------ */
 .study {
-  width: min(540px, 100%);
-  max-height: 88dvh;
+  width: min(600px, 100%);
+  max-height: 86dvh;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 18px;
+  gap: 14px;
+  padding: 22px 26px 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--panel);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.34);
 }
 
 .study-head {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .study-title {
@@ -1503,21 +1507,24 @@ input:focus-visible {
 
 .study-body {
   display: flex;
+  flex: none;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 26px 10px 18px;
+  justify-content: center;
+  gap: 10px;
+  min-height: 288px;
+  padding: 24px 18px;
   text-align: center;
 }
 
 .study-word {
-  font-size: clamp(2.6rem, 8vw, 3.5rem);
+  font-size: clamp(3rem, 8vw, 4rem);
   line-height: 1.15;
   font-weight: 600;
 }
 
 .study-pinyin {
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: var(--text-secondary);
   letter-spacing: 0.02em;
 }
@@ -1525,14 +1532,22 @@ input:focus-visible {
 .study-reveal {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  max-width: 44ch;
-  margin-top: 8px;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.study-meaning,
+.study-note {
+  max-width: 46ch;
+  margin-inline: auto;
 }
 
 .study-meaning {
-  font-size: 1.05rem;
-  line-height: 1.55;
+  font-size: 1.08rem;
+  line-height: 1.6;
   color: var(--text-primary);
 }
 
@@ -1549,7 +1564,8 @@ input:focus-visible {
 }
 
 .study-show {
-  margin-top: 10px;
+  margin-top: 16px;
+  padding: 8px 15px;
 }
 
 .study-show kbd,
@@ -1565,16 +1581,16 @@ input:focus-visible {
 .study-grades {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
   width: 100%;
-  margin-top: 10px;
+  margin-top: 18px;
 }
 
 .grade {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 8px;
+  gap: 3px;
+  padding: 12px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--panel-2);
@@ -1616,10 +1632,12 @@ input:focus-visible {
 
 .study-empty {
   gap: 12px;
+  justify-content: center;
 }
 
 .study-foot {
   display: flex;
+  flex: none;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
@@ -1634,12 +1652,30 @@ input:focus-visible {
 }
 
 @media (max-width: 520px) {
+  .study {
+    padding: 18px;
+  }
+
+  .study-body {
+    min-height: 0;
+    padding: 20px 8px;
+  }
+
   .study-grades {
     grid-template-columns: 1fr;
   }
 
   .study-keys {
     display: none;
+  }
+}
+
+/* A short window must not spend its height on air: the reserved space is only
+   there to keep the card from jumping as the answer appears. */
+@media (max-height: 700px) {
+  .study-body {
+    min-height: 0;
+    padding: 18px;
   }
 }
 
