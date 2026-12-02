@@ -75,6 +75,16 @@ interface WebkitWindow extends Window {
   webkitAudioContext?: typeof AudioContext;
 }
 
+/* The W3C Audio Session API (Safari 16.4+) — the one iOS lever that decides
+   whether the page's audio survives the Ring/Silent switch. Not in the DOM
+   typings yet. */
+interface PageAudioSession {
+  type: string;
+}
+interface AudioSessionNavigator extends Navigator {
+  audioSession?: PageAudioSession;
+}
+
 /* Type guards for the localStorage preset payload (user-writable data). */
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -228,6 +238,13 @@ function timerApp(): TimerApp {
           }
         }
       });
+
+      /* iOS can leave a restored tab's audio session on the muted ambient
+         category after a bfcache restore or a GPU-process relaunch; re-arm
+         it whenever the page is shown again with a session still live. */
+      window.addEventListener('pageshow', () => {
+        if (this.status !== 'IDLE') this.claimAudioSession();
+      });
     },
 
     /* --- Pattern helpers ---------------------------------------------- */
@@ -242,6 +259,15 @@ function timerApp(): TimerApp {
     /* --- Getters (reactively bound to the DOM) ------------------------ */
     get displayTime() {
       return TimerEngine.formatClock(Math.ceil(Math.max(0, this.intervalRemaining)));
+    },
+
+    /* Whether the countdown reads H:MM:SS, which gets a smaller type ramp.
+       Derived from the rendered string rather than the raw seconds: the
+       clock ceils, so "1:00:00" appears while less than an hour is left —
+       keyed on the seconds the wide clock would render for a second at the
+       big size and run off a phone's edge. */
+    get clockIsLong() {
+      return this.displayTime.length >= 7;
     },
 
     get sessionDisplay() {
@@ -491,7 +517,8 @@ function timerApp(): TimerApp {
       if (this.status === 'RUNNING') return;
       /* Create/resume the AudioContext inside the Start tap — beeps fire
          later from rAF, where browsers will not let a suspended context
-         start, leaving the tone silent. */
+         start, leaving the tone silent. It also claims the audio route for
+         the length of the session (see claimAudioSession). */
       this.unlockAudio();
       const total = TimerEngine.totalDuration(this.session.intervals);
       if (this.sessionRemaining <= 0) {
@@ -536,6 +563,9 @@ function timerApp(): TimerApp {
       );
       this.heartbeat.stop();
       this.stopWakeLock();
+      /* Nothing is scheduled while paused, so let the user's music have the
+         audio route back; resuming reclaims it inside the tap. */
+      this.releaseAudioSession();
     },
 
     /* Jump to the next interval: the elapsed baseline moves to the next
@@ -545,6 +575,10 @@ function timerApp(): TimerApp {
        skipping the final interval ends the session. */
     skip() {
       if (this.status === 'IDLE') return;
+      /* A skip lands on the next interval with a cue at the tap, so it is a
+         gesture that has to prime audio too — a session skipped out of pause
+         had released the route. */
+      this.unlockAudio();
       const total = TimerEngine.totalDuration(this.session.intervals);
       const elapsed = this.status === 'RUNNING'
         ? this.baseElapsed + (Date.now() - (this.startTimestamp ?? Date.now())) / 1000
@@ -580,6 +614,7 @@ function timerApp(): TimerApp {
       this.lastCountdownTick = null;
       this.heartbeat.stop();
       this.stopWakeLock();
+      this.releaseAudioSession();
     },
 
     applyPreset(id: string) {
@@ -963,59 +998,124 @@ function timerApp(): TimerApp {
     },
 
     /* --- Audio --------------------------------------------------------- */
+    /* A page on iOS gets its Web Audio routed through the ambient audio
+       category unless it asks for playback, and ambient is hard-muted by the
+       Ring/Silent switch. The speech synthesiser is not routed that way, so
+       losing that bet has a precise symptom: the voice announces every
+       interval while the timer's own tones stay silent. An interval timer's
+       cues are the app, so claim playback for as long as a session runs.
+       iOS 16.4+; a no-op everywhere else. */
+    claimAudioSession() {
+      const session = (navigator as AudioSessionNavigator).audioSession;
+      if (!session) return;
+      try {
+        /* WebKit dedups the category and caches it in the web process, so
+           re-asserting an unchanged 'playback' is a no-op — and a cache left
+           stale by a GPU-process relaunch pins the tab to muted ambient while
+           AudioContext.state still reads 'running' (WebKit bug 323104).
+           Cycling through ambient first forces the real re-arm; on a healthy
+           stack it costs one redundant IPC. */
+        if (session.type === 'playback') session.type = 'ambient';
+        session.type = 'playback';
+      } catch {
+        /* Unknown value or a locked session — keep the platform default. */
+      }
+    },
+
+    /* Hand the audio route back once nothing is running, so an idle tab is
+       not the reason the user's music is interrupted. */
+    releaseAudioSession() {
+      const session = (navigator as AudioSessionNavigator).audioSession;
+      if (!session) return;
+      try {
+        session.type = 'auto';
+      } catch {
+        /* Nothing to release. */
+      }
+    },
+
+    /* The tone context, created on demand. A context that is not running
+       freezes currentTime, so scheduling against it puts the tone in the
+       past and nothing sounds. iOS hands a context back as 'suspended' after
+       backgrounding or an interruption (a call, Siri, the speech synth), so
+       watch for that and resume it — a page that has been tapped once may do
+       that from a timer. */
+    toneContext(): AudioContext | null {
+      try {
+        const webkitWindow = window as WebkitWindow;
+        const Ctx = window.AudioContext || webkitWindow.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!this.audioCtx || this.audioCtx.state === 'closed') {
+          const ctx = new Ctx();
+          ctx.addEventListener('statechange', () => {
+            if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
+          });
+          this.audioCtx = ctx;
+        }
+        return this.audioCtx;
+      } catch (err) {
+        console.warn('Audio failed:', err);
+        return null;
+      }
+    },
+
     /* Prime Web Audio on a user gesture: a context born outside one starts
        suspended and its currentTime stays frozen, so later beeps scheduled
        against it never sound. A one-sample silent buffer unlocks iOS too. */
     unlockAudio() {
+      this.claimAudioSession();
+      const ctx = this.toneContext();
+      if (!ctx) return;
       try {
-        const webkitWindow = window as WebkitWindow;
-        const Ctx = window.AudioContext || webkitWindow.webkitAudioContext;
-        if (!Ctx) return;
-        if (!this.audioCtx || this.audioCtx.state === 'closed') {
-          this.audioCtx = new Ctx();
+        if (ctx.state !== 'running') {
+          void ctx.resume().catch((err) => console.warn('Audio failed:', err));
         }
-        if (this.audioCtx.state === 'suspended') void this.audioCtx.resume();
-        const src = this.audioCtx.createBufferSource();
-        src.buffer = this.audioCtx.createBuffer(1, 1, 22050);
-        src.connect(this.audioCtx.destination);
-        src.start(0);
+        const src = ctx.createBufferSource();
+        src.buffer = ctx.createBuffer(1, 1, 22050);
+        src.connect(ctx.destination);
+        src.start(ctx.currentTime);
       } catch (err) {
         console.warn('Audio failed:', err);
       }
     },
 
     playBeep(freq: number, duration: number, type: OscillatorType = 'sine', volume = 0.5) {
-      try {
-        const webkitWindow = window as WebkitWindow;
-        const Ctx = window.AudioContext || webkitWindow.webkitAudioContext;
-        if (!Ctx) return;
-        if (!this.audioCtx || this.audioCtx.state === 'closed') {
-          this.audioCtx = new Ctx();
+      const ctx = this.toneContext();
+      if (!ctx) return;
+
+      const schedule = () => {
+        try {
+          if (ctx.state === 'closed') return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const t = ctx.currentTime;
+
+          osc.type = type;
+          osc.frequency.value = freq;
+
+          gain.gain.setValueAtTime(volume, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + duration / 1000);
+
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + duration / 1000);
+        } catch (err) {
+          console.warn('Audio failed:', err);
         }
-        const ctx = this.audioCtx;
-        /* Resume first, then schedule: a suspended context freezes
-           currentTime, so scheduling now would land the tone in the past
-           (and stay silent) once resume completes. */
-        void ctx.resume()
-          .then(() => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            const t = ctx.currentTime;
+      };
 
-            osc.type = type;
-            osc.frequency.value = freq;
-
-            gain.gain.setValueAtTime(volume, t);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + duration / 1000);
-
-            osc.connect(gain).connect(ctx.destination);
-            osc.start(t);
-            osc.stop(t + duration / 1000);
-          })
-          .catch((err) => console.warn('Audio failed:', err));
-      } catch (err) {
-        console.warn('Audio failed:', err);
+      /* A running context is scheduled synchronously: the countdown's ticks
+         are a second apart and a promise hop per cue is both late and one
+         more way to drop one. */
+      if (ctx.state === 'running') {
+        schedule();
+        return;
       }
+      /* Suspended, or the iOS-only 'interrupted' state (a call, Siri, or the
+         speech synthesiser holding the session): resume first, then schedule
+         against the clock's new currentTime so the tone lands in the future
+         instead of the past. */
+      void ctx.resume().then(schedule).catch((err) => console.warn('Audio failed:', err));
     },
 
     /* --- Voice --------------------------------------------------------- */
@@ -1116,6 +1216,7 @@ type TimerAppState = {
 
   /* Getters (readonly, reactively bound). */
   readonly displayTime: string;
+  readonly clockIsLong: boolean;
   readonly sessionDisplay: string;
   readonly sessionTotalDisplay: string;
   readonly currentInterval: Interval | undefined;
@@ -1183,6 +1284,9 @@ type TimerAppState = {
   copyPresets(): Promise<void>;
   importPresets(): Promise<void>;
   unlockAudio(): void;
+  claimAudioSession(): void;
+  releaseAudioSession(): void;
+  toneContext(): AudioContext | null;
   playBeep(freq: number, duration: number, type?: OscillatorType, volume?: number): void;
   speak(text: string): void;
   requestWakeLock(): Promise<void>;

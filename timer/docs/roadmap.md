@@ -39,6 +39,37 @@ Nothing right now — next up is URL share + host (see Suggested order).
 
 ## Done
 
+- **2026-12-02** — Phone fixes: the countdown stays on screen and the cues
+  are audible. The run-screen clock was sized by viewport height alone
+  (`clamp(4.5rem, 26vh, 12rem)`), which on an iPhone 15 Pro asked for 192px
+  digits — wide enough that "59:59" ran 26px past the right edge, where
+  `overflow-x: hidden` clipped the seconds. It is now capped by width too
+  (`min(…, (100dvw - 40px) / 2.95)`, the ≈2.8em a five-glyph clock occupies
+  at this weight and tracking), so a tall narrow screen trades height for
+  width while wide screens keep the height-driven size; the H:MM:SS ramp
+  gets the same cap. The `time-long` class moved off
+  `intervalRemaining >= 3600` — the clock ceils, so it read "1:00:00" at the
+  big size for a second at every hour mark — onto a getter keyed on the
+  rendered string. Separately, the voice announced every interval on iOS
+  while the timer's own tones (3-2-1 ticks, final-stretch beep) stayed
+  silent: WebKit routes a page's Web Audio through the ambient audio
+  category unless the page asks for playback, and ambient is muted by the
+  Ring/Silent switch. `claimAudioSession()` now pins
+  `navigator.audioSession.type = 'playback'` for the length of a session
+  (iOS 16.4+, cycling through `ambient` first because WebKit dedups an
+  unchanged category and can wedge a tab on the stale one — WebKit bug
+  323104), re-arms it on `pageshow`, and releases it to `auto` on
+  pause/reset; cues also no longer depend on a gesture-gated resume, since a
+  `suspended`/`interrupted` context froze `currentTime` or rejected the
+  resume and swallowed the tone. Tones schedule synchronously while running
+  (keeping the ticks a true second apart), resume-then-schedule otherwise,
+  and a `statechange` listener picks the context back up when iOS returns
+  it. Measured no clock overflow from 320 to 1440px wide; cue path verified
+  against a stubbed AudioContext/navigator.audioSession (a 6s interval emits
+  three 440Hz 100ms ticks then the 880Hz 1s held tone). Type-check, 67 tests
+  and the build green; the on-device iPhone check of the audio path is still
+  owed.
+
 - **2026-11-15** — Skip control. A "Skip" button on the run screen jumps the
   session to the next interval: the elapsed baseline moves to the next
   boundary (`engine.nextBoundary`, pure and covered by four new tests) and

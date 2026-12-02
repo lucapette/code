@@ -99,7 +99,7 @@
               class="time"
               role="timer"
               :style="{ color: clockColor }"
-              :class="{ 'time-long': intervalRemaining >= 3600 }"
+              :class="{ 'time-long': clockIsLong }"
               x-text="displayTime"
             >1:00</div>
             <div class="interval-label" :class="{ rest: isRestNow }" x-text="intervalCaption">ready to start</div>

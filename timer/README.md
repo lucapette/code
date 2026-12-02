@@ -105,7 +105,10 @@ Persisted keys:
 - `timer-theme` — `light` or `dark`
 
 Optional browser capabilities (speech synthesis, wake lock, vibration) are
-used when available and silently skipped otherwise.
+used when available and silently skipped otherwise. Cues are Web Audio tones,
+unlocked on the Start tap; on iOS 16.4+ the page also claims the `playback`
+audio session for the length of a session, because the ambient category
+WebKit defaults to is muted by the Ring/Silent switch.
 
 ## Project layout
 

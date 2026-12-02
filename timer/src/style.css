@@ -1432,13 +1432,21 @@ select.input {
   font-size: clamp(1.3rem, 3.6vh, 2rem);
 }
 
+/* On a phone the height budget is wider than the screen: 26vh of an 852pt
+   tall viewport asks for 192px digits, and "59:59" at that size is ~400px
+   wide, so the seconds ran off the right edge. The min() caps the size at
+   what the longest clock of that shape can actually occupy inside the app's
+   20px side padding — five tabular glyphs ("59:59") measure ≈2.8em at this
+   weight and -5px tracking. Wide screens keep the height-driven size,
+   because the width cap is far larger there. */
 .session-mode .time {
-  font-size: clamp(4.5rem, 26vh, 12rem);
+  font-size: min(clamp(4.5rem, 26vh, 12rem), calc((100dvw - 40px) / 2.95));
   letter-spacing: -5px;
 }
 
+/* Same cap for the H:MM:SS clock ("1:00:00", ≈3.7em). */
 .session-mode .time-long {
-  font-size: clamp(2.6rem, 13vh, 6rem);
+  font-size: min(clamp(2.6rem, 13vh, 6rem), calc((100dvw - 40px) / 3.95));
   letter-spacing: -3px;
 }
 
