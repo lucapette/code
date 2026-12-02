@@ -814,7 +814,7 @@ function timerApp(): TimerApp {
       this.draftIntervals.splice(index + 1, 0, {
         id: nextDraftId(),
         seconds,
-        label: 'Rest',
+        label: 'rest',
         kind: 'rest',
       });
     },
@@ -825,7 +825,7 @@ function timerApp(): TimerApp {
       this.draftIntervals.push({
         id: nextDraftId(),
         seconds,
-        label: 'Rest',
+        label: 'rest',
         kind: 'rest',
       });
     },

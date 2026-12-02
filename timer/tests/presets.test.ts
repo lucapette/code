@@ -59,10 +59,10 @@ describe('roundPlan', () => {
     const plan = roundPlan(30, 15, 3);
     expect(plan).toMatchObject({ work: 30, rest: 15, rounds: 3 });
     expect(plan.intervals).toHaveLength(6);
-    expect(plan.intervals[0]).toEqual({ seconds: 30, label: 'Work' });
+    expect(plan.intervals[0]).toEqual({ seconds: 30, label: 'work' });
     expect(plan.intervals[1]).toEqual({
       seconds: 15,
-      label: 'Rest',
+      label: 'rest',
       kind: 'rest',
     });
     expect(totalDuration(plan.intervals)).toBe(135);

@@ -95,8 +95,8 @@ export const BUILTIN_PRESETS: readonly Preset[] = [
     name: 'Jump rope',
     category: 'Workouts',
     intervals: Array.from({ length: 10 }, () => [
-      { seconds: 30, label: 'Jump' },
-      { seconds: 30, label: 'Rest', kind: 'rest' as const },
+      { seconds: 30, label: 'jump' },
+      { seconds: 30, label: 'rest', kind: 'rest' as const },
     ]).flat(),
   },
 ];
@@ -136,9 +136,9 @@ export function roundPlan(
   const rest = Math.max(0, Math.round(inputNumber(restInput, 30)));
   const rounds = Math.max(1, Math.round(inputNumber(roundsInput, 1)));
   const intervals: Interval[] = Array.from({ length: rounds }, () => [
-    { seconds: work, label: 'Work' },
+    { seconds: work, label: 'work' },
     ...(rest > 0
-      ? [{ seconds: rest, label: 'Rest', kind: 'rest' as const }]
+      ? [{ seconds: rest, label: 'rest', kind: 'rest' as const }]
       : []),
   ]).flat();
   return { work, rest, rounds, intervals };
