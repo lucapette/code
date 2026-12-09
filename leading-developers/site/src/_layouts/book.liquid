@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} - {{ book.title }}</title>
+    <meta name="description" content="{{ description | default: book.subtitle }}">
+    <meta name="author" content="{{ book.author }}">
+    {% if page.url == '/' %}
+      <link rel="canonical" href="{{ book.siteUrl }}/introduction.html">
+    {% else %}
+      <link rel="canonical" href="{{ page.url | absoluteUrl }}">
+    {% endif %}
+    <meta property="og:title" content="{{ title }} - {{ book.title }}">
+    <meta property="og:description" content="{{ description | default: book.subtitle }}">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="{{ book.title }}">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="/assets/book.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="topbar">
+      <a class="brand" href="/">{{ book.title }}</a>
+      <p class="brand-subtitle">{{ book.subtitle }}</p>
+      <div class="topbar-actions">
+        <a href="{{ book.landingUrl }}">About the book</a>
+        <a class="buy" href="{{ book.buyUrl }}">Buy for $15</a>
+      </div>
+    </header>
+
+    <details class="nav-mobile">
+      <summary>Contents</summary>
+      {% include 'nav.liquid' %}
+    </details>
+
+    <div class="shell">
+      <aside class="sidebar" aria-label="Book contents">
+        {% include 'nav.liquid' %}
+      </aside>
+
+      <main id="content" class="content">
+        {{ content }}
+      </main>
+    </div>
+
+    <footer class="book-footer">
+      <p>
+        {{ book.title }} — {{ book.author }}. This free web edition is the whole book.
+        You can also <a href="{{ book.buyUrl }}">buy the ebook</a> or
+        <a href="{{ book.landingUrl }}">read about the book</a>.
+      </p>
+    </footer>
+  </body>
+</html>

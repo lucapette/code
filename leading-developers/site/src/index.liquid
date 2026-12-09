@@ -1,0 +1,26 @@
+---
+layout: book.liquid
+permalink: /
+title: Introduction
+description: Leading developers is a short, practical book about engineering management.
+---
+{% assign intro = book.introduction %}
+<article class="book-page">
+  <p class="chapter-kicker">{{ book.title }}</p>
+
+  <h1>{{ intro.title }}</h1>
+
+  {{ intro.html }}
+
+  <nav class="pager" aria-label="Book pagination">
+    <span class="pager-empty"></span>
+    {% if intro.next %}
+      <a class="pager-next" href="{{ intro.next.url }}">
+        <span>Next</span>
+        {{ intro.next.title }}
+      </a>
+    {% endif %}
+  </nav>
+</article>
+
+{% if intro.hasMermaid %}{% include 'mermaid.liquid' %}{% endif %}

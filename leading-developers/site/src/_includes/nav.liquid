@@ -1,0 +1,31 @@
+<nav class="book-nav">
+  <ol class="nav-list">
+    {% for chapter in book.chapters %}
+      {% assign chapterBase = chapter.url | remove: '.html' %}
+      {% assign isActive = false %}
+      {% if page.url == chapter.url %}
+        {% assign isActive = true %}
+      {% endif %}
+      {% if page.url contains chapterBase %}
+        {% assign isActive = true %}
+      {% endif %}
+      {% if chapter.url == '/introduction.html' %}
+        {% if page.url == '/' %}
+          {% assign isActive = true %}
+        {% endif %}
+      {% endif %}
+      <li class="nav-chapter{% if isActive %} is-active{% endif %}">
+        <a href="{{ chapter.url }}">{{ chapter.title }}</a>
+        {% if chapter.sections.size > 0 %}
+          <ol class="nav-sections">
+            {% for section in chapter.sections %}
+              <li{% if page.url == section.url %} class="is-active"{% endif %}>
+                <a href="{{ section.url }}">{{ section.title }}</a>
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

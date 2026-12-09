@@ -1,0 +1,24 @@
+{
+  "name": "leading-developers-book",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free web edition of Leading developers, built with Eleventy",
+  "scripts": {
+    "clean": "rm -rf _site",
+    "build": "npm run clean && NODE_ENV=production tsx ./node_modules/.bin/eleventy --config=eleventy.config.ts",
+    "dev": "npm run clean && NODE_ENV=development tsx ./node_modules/.bin/eleventy --config=eleventy.config.ts --serve --incremental",
+    "typecheck": "tsc --noEmit",
+    "lint": "npm run typecheck && prettier --check .",
+    "prettier:write": "prettier --write ."
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^25.2.3",
+    "markdown-it": "^14.3.3",
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,10 +1,10 @@
 # Leading Developers
 
-A comprehensive guide to engineering leadership, built with a custom multi-format publishing toolchain (PDF, EPUB, web).
-
-## Overview
+A comprehensive guide to engineering leadership, published as an ebook and a
+free web edition.
 
 Practical insights into engineering leadership across six key areas:
+
 - People management
 - Team culture
 - Communication strategies
@@ -12,32 +12,35 @@ Practical insights into engineering leadership across six key areas:
 - Team organization
 - Personal sustainability
 
-## Building the Book
+## Layout
 
-The publishing system generates multiple formats from a single Markdown source:
+- `0-introduction.md` … `7-appendix.md` — the book, one file per chapter. This is
+  the single source of truth; everything else is generated or legacy.
+- [`site/`](site/) — the free web edition, an Eleventy site served at
+  <https://leading-developers.lucapette.me>. See [site/README.md](site/README.md).
+- `web/` — legacy React landing page for the retired `leadthe.dev` domain. The
+  landing page now lives on the website at
+  <https://lucapette.me/leading-developers/>.
+- `bin/`, `filters/`, `theme/`, `book.toml`, `assets/` — the old mdBook + Pandoc
+  pipeline. Parked: it is not used by the web edition and needs `mdbook`,
+  `mdbook-mermaid`, `pandoc` and `yarn` to run.
 
-- **Web Version**: Built with mdBook static site generator
-- **PDF**: Generated via Pandoc → WeasyPrint
-- **EPUB**: Generated directly via Pandoc
+## The free web edition
 
-### Build Commands
+The book is available at <https://leading-developers.lucapette.me>. It is built from the
+chapter files above: each chapter is split at `##` into one page per section,
+and page paths keep the old mdBook URLs (`/people.html`,
+`/people/hiring.html`, …) so links in the PDF and EPUB editions keep working.
 
-```bash
-make html  # Build web version
-make pdf   # Build PDF
-make epub  # Build EPUB
-make all   # Build all formats
-```
+## Ebook
 
-### Tech Stack
+The ebook is sold through Gumroad: <https://gum.co/leading-developers>.
 
-Built with Ruby scripts, Pandoc, mdBook, PostCSS, and custom HTML/CSS templates.
+## Legacy formats
 
-## Structure
-
-- Source files: `0-introduction.md` through `7-appendix.md`
-- Build system: Custom toolchain orchestrated by Makefile
-- Output: Multi-platform compatible formats
+PDF and EPUB are generated from the same Markdown via the old Pandoc pipeline
+(`make pdf`, `make epub`). The web version used to come from mdBook and is now
+built by `site/` instead.
 
 ## License
 

@@ -1,0 +1,53 @@
+---
+pagination:
+  data: book.pages
+  size: 1
+  alias: entry
+permalink: "{{ entry.url }}"
+layout: book.liquid
+eleventyComputed:
+  title: "{{ entry.title }}"
+---
+<article class="book-page">
+  <p class="chapter-kicker">
+    {% if entry.url == entry.chapterUrl %}
+      {{ book.title }}
+    {% else %}
+      <a href="{{ entry.chapterUrl }}">{{ entry.chapterTitle }}</a>
+    {% endif %}
+  </p>
+
+  <h1>{{ entry.title }}</h1>
+
+  {{ entry.html }}
+
+  {% if entry.sections.size > 0 %}
+    <nav class="chapter-sections" aria-label="Chapter sections">
+      <h2>In this chapter</h2>
+      <ol>
+        {% for section in entry.sections %}
+          <li><a href="{{ section.url }}">{{ section.title }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+  {% endif %}
+
+  <nav class="pager" aria-label="Book pagination">
+    {% if entry.prev %}
+      <a class="pager-prev" href="{{ entry.prev.url }}">
+        <span>Previous</span>
+        {{ entry.prev.title }}
+      </a>
+    {% else %}
+      <span class="pager-empty"></span>
+    {% endif %}
+    {% if entry.next %}
+      <a class="pager-next" href="{{ entry.next.url }}">
+        <span>Next</span>
+        {{ entry.next.title }}
+      </a>
+    {% endif %}
+  </nav>
+</article>
+
+{% if entry.hasMermaid %}{% include 'mermaid.liquid' %}{% endif %}
