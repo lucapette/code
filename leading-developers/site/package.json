@@ -4,10 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Free web edition of Leading developers, built with Eleventy",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "clean": "rm -rf _site",
-    "build": "npm run clean && NODE_ENV=production tsx ./node_modules/.bin/eleventy --config=eleventy.config.ts",
-    "dev": "npm run clean && NODE_ENV=development tsx ./node_modules/.bin/eleventy --config=eleventy.config.ts --serve --incremental",
+    "build": "npm run clean && NODE_ENV=production NODE_OPTIONS=--import=tsx eleventy --config=eleventy.config.ts",
+    "dev": "npm run clean && NODE_OPTIONS=--import=tsx eleventy --config=eleventy.config.ts --serve --incremental",
     "typecheck": "tsc --noEmit",
     "lint": "npm run typecheck && prettier --check .",
     "prettier:write": "prettier --write ."

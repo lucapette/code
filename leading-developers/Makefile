@@ -5,7 +5,7 @@ toc:
 	@bin/toc > TOC.md
 
 css:
-	@yarn run css
+	@npm run css
 
 pdf: css
 	@bin/pdf

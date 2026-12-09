@@ -162,3 +162,26 @@ Still open:
       `my-product-development-principles.md`; dead external hosts in old posts
       (`twitter.github.com`, `rails.vim.tpope.net`, `flowtype.org`,
       `vim-scripts.org`, 520 legacy `twitter.com/#!/` links).
+
+## 9. The Cloudflare build failure (2026-12-09)
+
+`npm run build` failed on Cloudflare Pages for the book. Two independent causes,
+both fixed:
+
+- **Cloudflare builds with `NODE_ENV=production`, and npm reads that as
+  `--omit=dev`.** Every build tool here is a devDependency, so `npm ci` installed
+  14 packages and no `eleventy` binary at all: `npm run build` could not start.
+  Fixed with a committed `.npmrc` (`include=dev`).
+- **Three `yarn.lock` files** (`leading-developers/`, `leading-developers/web/`,
+  `passata/`) left it ambiguous which package manager owns a directory, and
+  `leading-developers/package.json` has no `build` script, so a yarn-detected
+  build of that directory fails immediately. All three are gone: npm is the only
+  package manager, and every `package.json` directory now has a committed
+  `package-lock.json`.
+
+Also simplified: the scripts no longer rely on Node's TypeScript support (only
+present from 22.18 on). They register `tsx` through
+`NODE_OPTIONS=--import=tsx`, so the installed Node version does not matter.
+
+Verified with `NODE_ENV=production npm ci && npm run build` in a clean checkout
+on Node 22.19 and 22.15: 39 pages, same output as before.

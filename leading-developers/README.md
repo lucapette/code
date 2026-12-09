@@ -23,7 +23,10 @@ Practical insights into engineering leadership across six key areas:
   <https://lucapette.me/leading-developers/>.
 - `bin/`, `filters/`, `theme/`, `book.toml`, `assets/` — the old mdBook + Pandoc
   pipeline. Parked: it is not used by the web edition and needs `mdbook`,
-  `mdbook-mermaid`, `pandoc` and `yarn` to run.
+  `mdbook-mermaid`, `pandoc` and Node.js (`npm run css`) to run.
+
+`npm` is the only package manager in this directory: the lockfiles are
+`package-lock.json`, and the `yarn.lock` files are gone.
 
 ## The free web edition
 
