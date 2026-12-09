@@ -34,7 +34,7 @@ you should use for the matter.
 
 ### Rails.vim
 
-The part about [rails.vim](http://rails.vim.tpope.net/) has a very nice subtitle
+The part about [rails.vim](https://github.com/tpope/vim-rails) has a very nice subtitle
 and introduces to you the most important features of rails.vim. Ben shows you
 how to familiarize with Rfind, one of the most important commands of rails.vim
 (I still prefer

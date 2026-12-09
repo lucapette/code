@@ -176,7 +176,7 @@ extract it to its own class. Here are the next steps:
 
 - Introduce a Timer class so I get to play with ES6 features a bit more.
 - Add unit tests for the timer with [jest](https://facebook.github.io/jest/).
-- Annotate all the code with [flow](http://flowtype.org) types.
+- Annotate all the code with [flow](https://flow.org) types.
 
 I think that's enough for the next article and I can't wait to get started.
 

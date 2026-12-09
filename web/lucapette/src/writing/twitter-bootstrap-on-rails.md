@@ -10,7 +10,7 @@ title: Twitter Bootstrap on Rails
 ---
 
 In the past weeks I saw a lot of interest for the [twitter
-bootstrap](http://twitter.github.com/bootstrap/) framework, and for good
+bootstrap](https://getbootstrap.com) framework, and for good
 reasons. If you're not familiar with it, go straight to the site. I guess you'll
 like it. As for me I'm very enthusiastic about it because I'm neither a design
 guru nor a good one. So having a framework that gives nice results in such a
@@ -24,7 +24,7 @@ things I learnt while integrating twitter bootstrap into my recent projects.
 
 First of all, I focused a little on a simple layout that I've used as the base
 of some projects. I've just adopted an
-[example](http://twitter.github.com/bootstrap/examples/container-app.html)
+[example](https://getbootstrap.com/docs/5.3/examples/)
 from the site and modified the application layout of a fresh new rails 3.1.1
 app in the following way:
 
@@ -139,7 +139,7 @@ To wrap up the work done, here's the list of crucial commits:
   I simply copied the kaminari views into the project.
 
 Furthermore, if you use the twitter
-[tabs](http://twitter.github.com/bootstrap/javascript.html#tabs) in a form,
+[tabs](https://getbootstrap.com/docs/5.3/components/navs-tabs/) in a form,
 you would like to open the tab with fields with errors when the model you're
 trying to save is not valid. Well, I wrote a little chunk of CoffeeScript
 (with jQuery) to solve this problem:

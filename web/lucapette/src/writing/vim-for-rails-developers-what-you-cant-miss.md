@@ -67,7 +67,7 @@ out what they do. The aspect you’ll love more is that the plugin commands work
 in the vim way. In addition to all these nice features, rails.vim can do for you
 other nice stuff like automatic partial extraction, interfacing rails scripts
 and integration with other awesome plugins. So, go straight to
-[http://rails.vim.tpope.net/](http://rails.vim.tpope.net/), download and install
+[rails.vim](https://github.com/tpope/vim-rails), download and install
 it. I can assure you - the boost of productivity will be incredible.
 
 ## FuzzyFinderTextMate
@@ -163,7 +163,7 @@ can be a great source of inspiration and a good way of learning new things.
 
 A few links:
 
-- [rails.vim](http://rails.vim.tpope.net/)
+- [rails.vim](https://github.com/tpope/vim-rails)
 - [NERDTree](https://github.com/scrooloose/nerdtree)
 - [FuzzyFinderTextMate](http://weblog.jamisbuck.org/2009/1/28/the-future-of-fuzzyfinder-textmate)
 - [Configuration tips](http://codeulate.com/2010/02/installing-fuzzyfinder_textmate-textmates-cmdt-in-vim/)

@@ -14,7 +14,7 @@ us, so we can think about our problems. Now, if you're reading this article
 there are chances you use Vim AND Rails. Well, you are my favourite kind of
 programmers. You love simple ways to get things done but it's not enough to go
 home on time. You want the
-[pleasure](http://twitter.com/#!/lucapette/status/70826861772550144) too. And
+[pleasure](https://twitter.com/lucapette/status/70826861772550144) too. And
 one of the things I hate more is doing repetitive tasks. So, for example,
 imagine the situation: you are refactoring some code and realize you don't
 like a name of a method anymore because it doesn't express its intent in a
@@ -130,7 +130,7 @@ code written by others. Another perfect use for ack is code maintenance.
 
 Actually, I use Ack especially when I have to rename methods or take a look to
 how a particular thing is used in a project. Just a couple of days ago, I
-realized that we ([@g2d](http://www.twitter.com/g2d) and I) called a method
+realized that we ([@g2d](https://twitter.com/g2d) and I) called a method
 has_role? But we should have called it has_roles?. It's the perfect situation
 for lazy programmers. You won't go through code just to rename a method. But
 you know you have to :)

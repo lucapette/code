@@ -48,13 +48,13 @@ still learning.
 
 ## How do I flow?
 
-I turned out I had never run [Flow](https://flowtype.org) after setting it up.
+I turned out I had never run [Flow](https://flow.org) after setting it up.
 As soon as I ran it again, Flow gave me so many errors that its output was
 scary. I decided to investigate the problem and fix the errors before moving on
 to integrating Flow with the rest of the toolchain.
 
 I researched the errors Flow reported and understood I needed to install
-[flow-typed](https://flowtype.org/docs/third-party.html#using-flow-typed). Most
+[flow-typed](https://github.com/flow-typed/flow-typed). Most
 JavaScript libraries are not written with Flow types, therefore they're
 _untyped_. `flow-typed` is a central repository of Flow library definitions, it
 provides definitions for widely diffused libraries. The experience with

@@ -112,7 +112,7 @@ update plugins. So, once again, you can achieve such a result in many ways,
 but you should go straight with git. Git is widely used in our (as a note: our
 means rails+vim users) world and the odds are you will find the plugin you
 want to add on github. Actually, there is even a
-[http://vim-scripts.org/](http://vim-scripts.org/) project. It's _sweet_.
+[vim-scripts](https://github.com/vim-scripts) project. It's _sweet_.
 Another great reason to adopt pathogen.vim is the natural integration with
 [git submodules](http://book.git-scm.com/5_submodules.html). With submodules
 and pathogen.vim you can get a lazy modern vim configuration. Now, I want to

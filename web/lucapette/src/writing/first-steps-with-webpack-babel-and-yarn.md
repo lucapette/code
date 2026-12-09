@@ -37,7 +37,7 @@ Here is the list of technologies I intend to explore:
 - [ES6](http://es6-features.org/)
 - [Webpack](https://webpack.js.org/)
 - [Babel](http://babeljs.io/)
-- [Flow](https://flowtype.org)
+- [Flow](https://flow.org)
 - [Electron](http://electron.atom.io/)
 - [React native](https://facebook.github.io/react-native/)
 
