@@ -17,7 +17,7 @@ about how I'm dealing with [comprehension debt](https://x.com/jeremytwei/status/
 > often quite tedious to review all the code and AI has written so over time you
 > understand less and less of the code in your codebase?
 
-Before I share my understanding of of the problem and  how I'm coping with it,
+Before I share my understanding of of the problem and how I'm coping with it,
 let me provide some general context.
 
 First off, we're talking about "[automatic

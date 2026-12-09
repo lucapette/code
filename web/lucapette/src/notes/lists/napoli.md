@@ -30,7 +30,7 @@ A list of places I recommend to people that have never been to my hometown.
 - [Salita della pedamentina](http://www.napoliunplugged.com/salita-della-pedamentina-naples.html)
 
   Very nice walk down the city centre. My favourite path: get off at "piazza vanvitelli" metro station and go up to "
-  Castel sant'elmo" (which is a beautiful place and a very good spot for 
+  Castel sant'elmo" (which is a beautiful place and a very good spot for
   seeing the whole city from above. Pictures from
   this vantage point are famous). The path starts right down the terrace in front of the castle.
 

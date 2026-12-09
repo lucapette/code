@@ -23,7 +23,10 @@
     content="{% if description %}{{ description | escape }}{% else %}{{ site.description }}{% endif %}"
   >
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <meta property="og:type" content="{% if page.url contains '/writing/' or page.url contains '/notes/' %}article{% else %}website{% endif %}">
+  <meta
+    property="og:type"
+    content="{% if page.url contains '/writing/' or page.url contains '/notes/' %}article{% else %}website{% endif %}"
+  >
   <meta property="og:site_name" content="Luca Pette">
   {% assign has_cover = '' | hasCover %}
   {% if has_cover %}
@@ -44,7 +47,7 @@
     <meta property="og:image:secure_url" content="{{ site.url }}{{ jpeg_url }}">
     <meta name="twitter:image" content="{{ site.url }}{{ webp_url }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ "css/main.css" | asset }}">
+  <link rel="stylesheet" href="{{ 'css/main.css' | asset }}">
 
   {% comment %}TODO why do we need this?{% endcomment %}
   {% if node_env != 'production' %}
@@ -54,6 +57,6 @@
   <link href="/atom.xml" rel="alternate" title="Luca Pette" type="application/atom+xml">
   <meta
     name="keywords"
-    content="{% if keywords %}{{ keywords }}{% else %}{% if tags %}{{ tags | join: ", " }}{% endif %}{% endif %}"
+    content="{% if keywords %}{{ keywords }}{% else %}{% if tags %}{{ tags | join: ', ' }}{% endif %}{% endif %}"
   >
 </head>

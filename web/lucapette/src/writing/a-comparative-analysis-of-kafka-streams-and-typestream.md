@@ -139,7 +139,7 @@ like to play around with this code, I have an example repo on GitHub:
 ## TypeStream
 
 TypeStream is an open-source streaming platform that allows you to write and
-run *typed* data pipelines with a minimal, familiar UNIX-like syntax. I wrote
+run _typed_ data pipelines with a minimal, familiar UNIX-like syntax. I wrote
 about the fundamental ideas that drive the project in [they're called streaming
 data "pipe"lines... right?](/writing/they-are-called-streaming-data-pipelines-right).
 
