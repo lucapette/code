@@ -1,0 +1,120 @@
+.book-landing {
+  max-width: var(--wrap-width);
+}
+
+.book-landing-hero {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.book-landing-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-image);
+}
+
+.book-landing-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+}
+
+.book-landing h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+.book-landing-subtitle {
+  margin: 0 0 1.5rem;
+  font-size: 1.2rem;
+  color: var(--author-color);
+}
+
+.book-landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.book-landing-cta,
+.book-landing-secondary {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.book-landing-cta {
+  background: var(--accent-color);
+  color: var(--white);
+}
+
+.book-landing-cta:hover {
+  opacity: 0.85;
+}
+
+.book-landing-secondary {
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+.book-landing-secondary:hover {
+  background: var(--hover-bg);
+}
+
+.book-landing h2 {
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.book-landing ul {
+  padding-left: 1.25rem;
+}
+
+.book-landing li {
+  margin-bottom: 0.75rem;
+}
+
+.book-landing-toc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.5rem 2rem;
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.book-landing-note {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--author-color);
+}
+
+@media (max-width: 700px) {
+  .book-landing-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .book-landing-cover {
+    max-width: 220px;
+  }
+
+  .book-landing h1 {
+    font-size: 2rem;
+  }
+}

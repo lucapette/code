@@ -16,7 +16,7 @@ keywords:
   - self-publishing
 ---
 
-[Leading developers](https://leadthe.dev) is a short book about engineering
+[Leading developers](/leading-developers/) is a short book about engineering
 management I self-published on 21 February 2023.
 
 In the process of writing and publishing it, I took notes. I knew I would want
@@ -305,12 +305,13 @@ The only customization I had to do here is about the file structure. My one
 chapter per markdown file approach didn't produce a navigable structure (I'm not
 complaining, I understand the mdBook approach). So I wrote a small Ruby script
 to convert the structure of the input files. You can check out the HTML version
-at [https://book.leadthe.dev](https://book.leadthe.dev).
+at [https://leading-developers.lucapette.me](https://leading-developers.lucapette.me).
 
 ## Marketing the book
 
-Writing a bit of copy on [https://leadthe.dev](https://leadthe.dev) to convince
-readers to buy something I wrote proved to be quite the psychological challenge.
+Writing a bit of copy for the [book landing page](/leading-developers/) to
+convince readers to buy something I wrote proved to be quite the psychological
+challenge.
 
 The context is obvious to me now: I wrote a book about a job I don't really look
 forward to having again. That's awkward.
