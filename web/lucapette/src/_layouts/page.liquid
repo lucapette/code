@@ -3,7 +3,7 @@ layout: base.liquid
 ---
 {% assign showMeta = author or tags or date or page.url contains '/notes/' %}
 {% assign isArticleStyle = date %}
-{% assign isNoteStyle = page.url contains '/notes/' and date %}
+{% assign isNoteStyle = page.url contains '/notes/' %}
 
 <article>
   <header>
@@ -27,7 +27,7 @@ layout: base.liquid
 
             {% if tags %}
               {% for tag in tags %}
-                <a href="/tags/{{ tag }}">#{{ tag }}</a>
+                <a href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
                 {%- unless forloop.last %}, {% endunless %}
               {% endfor %}
             {% endif %}

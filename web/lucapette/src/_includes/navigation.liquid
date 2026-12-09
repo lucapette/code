@@ -35,6 +35,15 @@
       </li>
       <li>
         <a
+          href="/tags/"
+          {% if section == 'tags' %}
+            aria-current="page"
+          {% endif %}
+          >Tags</a
+        >
+      </li>
+      <li>
+        <a
           href="/about/"
           {% if section == 'about' or section == 'credits' or section == 'hire-me' %}
             aria-current="page"

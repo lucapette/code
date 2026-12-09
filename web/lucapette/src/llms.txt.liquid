@@ -5,23 +5,33 @@ eleventyExcludeFromCollections: true
 ---
 # lucapette.me
 
-> Personal website of Luca Pette, an independent software developer. The site features blog posts about software engineering, engineering management, programming languages (Go, Ruby, Rust, Kotlin), streaming data systems (Kafka Streams), developer tools (Vim, tmux), book reviews, and personal notes on various topics.
+> Personal website of Luca Pette, an independent software developer. The site features blog posts about software
+engineering, engineering management, programming languages (Go, Ruby, Rust, Kotlin), streaming data systems (Kafka
+Streams), developer tools (Vim, tmux), book reviews, and personal notes on various topics.
 
 Built with Eleventy (11ty). Content includes blog posts, programming notes, book notes, recipes, and lists.
 
 ## Writing
 
 {% for item in collections.writings -%}
-- [{{ item.data.title }}]({{ site.url }}{{ item.url }}): {{ item.data.description | default: item.data.title }}
+  - [{{ item.data.title }}]({{ site.url -}}
+  {{- item.url }}): {{ item.data.description | default: item.data.title }}
 {% endfor %}
 ## Notes
 
 {% for item in collections.notes -%}
-- [{{ item.data.title }}]({{ site.url }}{{ item.url }}): {{ item.data.description | default: item.data.title }}
+  - [{{ item.data.title }}]({{ site.url -}}
+  {{- item.url }}): {{ item.data.description | default: item.data.title }}
 {% endfor %}
-## Optional
+## Pages
 
-- [About]({{ site.url }}/about/): About Luca Pette
-- [Credits]({{ site.url }}/credits/): Tools and libraries used on this site
-- [Hire me]({{ site.url }}/hire/): Consulting and availability
-- [All tags]({{ site.url }}/tags/): All tags used on the site
+- [Home]({{ site.url }}/): Latest writing, highlights and notes - [Writing]({{ site.url }}/writing/): All blog posts -
+[Notes]({{ site.url }}/notes/): Permanent notes organised by category - [Programming notes](
+{{- site.url -}}
+/notes/programming/): Notes on programming topics - [Book notes]({{ site.url }}/notes/books/): Notes on books I have
+read - [Recipes]({{ site.url }}/notes/recipes/): Recipes I keep coming back to - [Lists]({{ site.url }}/notes/lists/):
+Curated lists - [Tags]({{ site.url }}/tags/): All tags used on the site - [Leading developers](
+{{- site.url -}}
+/leading-developers/): My book about engineering management - [About]({{ site.url }}/about/): About Luca Pette - [Hire
+me]({{ site.url }}/hire-me/): Consulting and availability - [Credits]({{ site.url }}/credits/): Tools and libraries used
+on this site

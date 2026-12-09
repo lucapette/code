@@ -326,3 +326,25 @@ p code {
 .tag:hover {
   color: var(--accent-color);
 }
+
+.tag-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.35rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tag-index li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tag-index .tag-count {
+  color: var(--author-color);
+  font-size: small;
+}

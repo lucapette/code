@@ -14,7 +14,7 @@ This project has been archived.
 
 `deloominator` is a data visualization application for SQL users I published a
 few weeks ago. You can read the announcement
-[here](/deloominator-a-data-visualization-tool-for-sql-users). This article is
+[here](/writing/deloominator-a-data-visualization-tool-for-sql-users/). This article is
 meant to be an overview of the technologies with basic information about why I
 chose them. Here is a list of technologies that `deloominator` uses at the
 moment:

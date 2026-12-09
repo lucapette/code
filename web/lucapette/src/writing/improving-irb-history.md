@@ -11,7 +11,7 @@ title: Improving IRB history
 ---
 
 I’ve started to work on IRB
-[configurations](/why-you-should-spend-some-time-configuring-irb/)
+[configurations](/writing/why-you-should-spend-some-time-configuring-irb/)
 as a way to improve my productivity. Following this path I got some nice
 stuff in my [irbrc](https://github.com/lucapette/dotfiles/blob/master/irbrc).
 Recently, I was thinking about how to make irb history closer to the way bash

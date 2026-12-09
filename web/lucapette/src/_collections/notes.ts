@@ -1,11 +1,19 @@
 import { CollectionItem } from "./index";
 
+function toTime(value: unknown): number {
+  if (!value) return 0;
+  const time = new Date(value as string).getTime();
+  return Number.isNaN(time) ? 0 : time;
+}
+
 export function notes(collectionApi: {
   getFilteredByGlob: (path: string) => CollectionItem[];
 }) {
-  return collectionApi
-    .getFilteredByGlob("./src/notes/**/*.md")
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return collectionApi.getFilteredByGlob("./src/notes/**/*.md").sort((a, b) => {
+    const byDate = toTime(b.date) - toTime(a.date);
+    if (byDate !== 0) return byDate;
+    return String(a.data.title ?? "").localeCompare(String(b.data.title ?? ""));
+  });
 }
 
 function buildNotesByCategory(collectionApi: {

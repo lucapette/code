@@ -2,6 +2,7 @@ import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { IdAttributePlugin } from "@11ty/eleventy";
 import { formatDate, dateToRfc3339 } from "./src/_filters/date.js";
 import { asset } from "./src/_filters/asset.js";
+import { slug } from "./src/_filters/slug.js";
 import {
   coverImageFilter,
   coverImageWebp,
@@ -16,6 +17,7 @@ import {
 } from "./src/_collections/writings.js";
 import { notes, notesByCategory } from "./src/_collections/notes.js";
 import { tagList, tagPosts } from "./src/_collections/tags.js";
+import { redirects, redirectsFile } from "./src/_collections/redirects.js";
 import { drafts } from "./src/_preprocessors/drafts.js";
 import { lucideShortcode } from "./src/_shortcodes/lucide.js";
 import { messageShortcode } from "./src/_shortcodes/message.js";
@@ -59,6 +61,8 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addFilter("formatDate", formatDate);
   eleventyConfig.addFilter("dateToRfc3339", dateToRfc3339);
   eleventyConfig.addFilter("asset", asset);
+  eleventyConfig.addFilter("slug", slug);
+  eleventyConfig.addFilter("redirectsFile", redirectsFile);
   eleventyConfig.addFilter("coverImage", coverImageFilter);
   eleventyConfig.addFilter("coverImageWebp", coverImageWebp);
   eleventyConfig.addFilter("coverImageJpeg", coverImageJpeg);
@@ -70,7 +74,6 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addPassthroughCopy("./src/assets/css/prism-line-numbers.css");
   eleventyConfig.addPassthroughCopy("./src/assets/img");
   eleventyConfig.addPassthroughCopy("./src/assets/notes/reading");
-  eleventyConfig.addPassthroughCopy("./src/static");
 
   eleventyConfig.addWatchTarget("./src/assets/css/");
   eleventyConfig.addWatchTarget("./src/assets/js/");
@@ -104,6 +107,7 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addCollection("notesByCategory", notesByCategory);
   eleventyConfig.addCollection("tagList", tagList);
   eleventyConfig.addCollection("tagPosts", tagPosts);
+  eleventyConfig.addCollection("redirects", redirects);
 
   return {
     dir: {

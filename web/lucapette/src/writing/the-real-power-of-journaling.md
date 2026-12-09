@@ -9,7 +9,7 @@ keywords: journaling, day one, writing
 title: The real power of journaling
 ---
 
-I wrote about journaling a [while ago](/what-im-learning-with-journaling). At
+I wrote about journaling a [while ago](/writing/what-im-learning-with-journaling/). At
 the time, I did it because I wanted to go back to writing and share something.
 It was a way of unblocking myself. Back then, I did not know where journaling
 would take me. I think I did not even know if I wanted to keep doing it.

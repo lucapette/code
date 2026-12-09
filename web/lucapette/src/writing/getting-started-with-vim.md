@@ -108,7 +108,7 @@ Links:
 Vim does not ship with all you need and finding your way around the ecosystem
 can be hard. There are many plugins that try to solve the same problems and it's
 difficult to pick one. I wrote about how to
-[configure](/vim-for-rails-developers-lazy-modern-configuration) Vim in the past
+[configure](/writing/vim-for-rails-developers-lazy-modern-configuration/) Vim in the past
 and I still agree with the approach of doing things on your own so you can learn
 about Vim. However, if I'd be writing the same article today, I would focus more
 on plugin management; things became easier in that regard. Now I use

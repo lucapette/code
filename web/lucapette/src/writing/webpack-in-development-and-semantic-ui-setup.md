@@ -31,7 +31,7 @@ It did the trick for me and I had working source maps in this
 I had to do it that way, but I assumed the documentation was out of sync and
 moved on to flow.
 
-I had wanted to learn more about [flow](flowtype.org) for a long time before I
+I had wanted to learn more about [flow](https://flowtype.org) for a long time before I
 started my journey. I like the way flow is designed and I have always wondered
 how it would feel to set it up and work with it. The setup was easy, I
 encountered only minor issues:

@@ -1,0 +1,20 @@
+---
+layout: section.liquid
+title: Tags
+permalink: /tags/
+---
+<section>
+  <p>Everything I have published, grouped by tag.</p>
+</section>
+
+<section>
+  <ul class="tag-index">
+    {% for tag in collections.tagList %}
+      {% assign posts = collections.tagPosts[tag] %}
+      <li>
+        <a href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
+        <span class="tag-count">{{ posts.size }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

@@ -7,19 +7,21 @@ eleventyExcludeFromCollections: true
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {% for item in collections.all %}
-{% unless item.url contains "/_index/" %}
+{% assign is_tag_page = false %}
+{% if item.url contains "/tags/" %}{% assign is_tag_page = true %}{% endif %}
+{% if item.url == "/tags/" %}{% assign is_tag_page = false %}{% endif %}
+{% unless is_tag_page or item.url contains "/_index/" %}
   <url>
     <loc>{{ site.url }}{{ item.url }}</loc>
-    <lastmod>{{ today }}</lastmod>
+    {% if item.date %}<lastmod>{{ item.date | dateToRfc3339 }}</lastmod>{% endif %}
     <xhtml:link rel="canonical" href="{{ site.url }}{{ item.url }}"/>
   </url>
 {% endunless %}
 {% endfor %}
 {% for tag in collections.tagList %}
   <url>
-    <loc>{{ site.url }}/tags/{{ tag }}/</loc>
-    <lastmod>{{ today }}</lastmod>
-    <xhtml:link rel="canonical" href="{{ site.url }}/tags/{{ tag }}/"/>
+    <loc>{{ site.url }}/tags/{{ tag | slug }}/</loc>
+    <xhtml:link rel="canonical" href="{{ site.url }}/tags/{{ tag | slug }}/"/>
   </url>
 {% endfor %}
 </urlset>

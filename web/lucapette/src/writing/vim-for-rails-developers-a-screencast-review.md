@@ -9,7 +9,7 @@ title: "Vim for rails developers: a screencast review"
 ---
 
 I have recently published my first
-[article](/vim-for-rails-developers-what-you-cant-miss/) of this series. It got
+[article](/writing/vim-for-rails-developers-what-you-cant-miss/) of this series. It got
 nice feedback which encourages me to keep writing. As part of the feedback I got
 a very nice email from [Ben Orenstein](http://codeulate.com/). He was so kind to
 send me a copy of his screencast [Vim for

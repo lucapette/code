@@ -3,11 +3,10 @@ pagination:
   data: collections.tagList
   size: 1
   alias: tag
-permalink: /tags/{{ tag }}/
+permalink: /tags/{{ tag | slug }}/
 layout: base.liquid
 eleventyComputed:
   title: "{{ tag | capitalize }}"
-  posts: "{{ collections.tagPosts[tag] }}"
 ---
 <section>
   <h1>{{ title }}</h1>
@@ -16,5 +15,7 @@ eleventyComputed:
 <section class="section">
   {% if collections.tagPosts[tag] %}
     {% include 'feed.liquid', items: collections.tagPosts[tag], showTags: true %}
+  {% else %}
+    <p>Nothing has this tag yet.</p>
   {% endif %}
 </section>

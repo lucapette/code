@@ -1,0 +1,28 @@
+---
+pagination:
+  data: collections.redirects
+  size: 1
+  alias: redirect
+permalink: "{{ redirect.from }}/index.html"
+eleventyExcludeFromCollections: true
+layout: false
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ site.url }}{{ redirect.to }}">
+    <meta http-equiv="refresh" content="0; url={{ site.url }}{{ redirect.to }}">
+    <title>Redirecting…</title>
+  </head>
+  <body>
+    <p>
+      This page moved to
+      <a href="{{ site.url }}{{ redirect.to }}">
+        {{- site.url -}}
+        {{- redirect.to -}}</a
+      >.
+    </p>
+  </body>
+</html>
