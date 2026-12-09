@@ -185,3 +185,15 @@ present from 22.18 on). They register `tsx` through
 
 Verified with `NODE_ENV=production npm ci && npm run build` in a clean checkout
 on Node 22.19 and 22.15: 39 pages, same output as before.
+
+### Legacy landing page removed
+
+`leading-developers/web/` was the React + Bulma landing page for `leadthe.dev`:
+a Plausible script hardcoded to `data-domain="leadthe.dev"`, a table of contents
+linking `https://book.leadthe.dev/…`, and the Gumroad CTA. The landing page now
+lives at `lucapette.me/leading-developers/` and the book at
+`leading-developers.lucapette.me`, so the app is deleted (git history keeps it).
+
+The only behaviour that went with it is `?discount=CODE`, which rewrote the
+Gumroad link to `gum.co/leading-developers/CODE`. Promo links can use that URL
+directly.

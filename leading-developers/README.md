@@ -18,9 +18,6 @@ Practical insights into engineering leadership across six key areas:
   the single source of truth; everything else is generated or legacy.
 - [`site/`](site/) — the free web edition, an Eleventy site served at
   <https://leading-developers.lucapette.me>. See [site/README.md](site/README.md).
-- `web/` — legacy React landing page for the retired `leadthe.dev` domain. The
-  landing page now lives on the website at
-  <https://lucapette.me/leading-developers/>.
 - `bin/`, `filters/`, `theme/`, `book.toml`, `assets/` — the old mdBook + Pandoc
   pipeline. Parked: it is not used by the web edition and needs `mdbook`,
   `mdbook-mermaid`, `pandoc` and Node.js (`npm run css`) to run.
