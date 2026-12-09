@@ -1,10 +1,11 @@
 # lucapette.me
 
-Personal website built with 11ty. Serves as my blog (writing), notes, and reading tracker.
+Personal website built with 11ty. Serves as my blog (writing), notes, reading
+tracker, and the landing page for my book.
 
 ## Stack
 
-- **11ty** - Static site generator
+- **11ty 3** - Static site generator
 - **Liquid** - Templating engine
 - **TypeScript** - Shortcodes, filters, and build scripts
 - **PostCSS + esbuild** - CSS/JS bundling
@@ -15,56 +16,70 @@ Personal website built with 11ty. Serves as my blog (writing), notes, and readin
 
 ```
 src/
-├── _collections/     # Eleventy collections (writings, notes, tags)
-├── _filters/         # Liquid filters (dates, assets)
-├── _includes/       # Page includes (head, navigation, footer)
-├── _layouts/         # Page templates (base, article, section, home, note)
+├── _collections/     # Eleventy collections (writings, notes, tags, redirects)
+├── _filters/         # Liquid filters (dates, assets, covers, slugs)
+├── _includes/        # Page includes (head, navigation, footer, feed)
+├── _layouts/         # Page templates (base, page, list-page, section)
 ├── _preprocessors/   # Content preprocessors (drafts)
 ├── _shortcodes/      # Custom Liquid shortcodes
 ├── assets/           # Static assets (CSS, JS, images)
 │   └── notes/
-│       └── reading/  # Reading notes (books read)
-├── credits/          # Credits page
-├── notes/            # Notes organized by category
-│   └── programming/  # Programming notes
-├── static/           # Static files (robots.txt, etc.)
-├── writing/          # Blog posts
-├── *.liquid          # Page templates (index, writing, notes, etc.)
+│       └── reading/  # Reading note covers (books)
+├── leading-developers/ # Book landing page (/leading-developers/)
+├── notes/            # Notes organised by category
+├── tags/             # Tag pages template
+├── writing/          # Blog posts (writing.11tydata.js sets layout + permalink)
+├── 404.liquid        # Not found page
+├── redirects.liquid  # Stubs for legacy URLs
+└── *.liquid          # Page templates (index, writing, notes, tags, feed, sitemap, llms.txt)
 ```
 
 ## Content
 
 ### Writing (Blog)
 
-Articles in `src/writing/*.md` (or directories with `index.md` for image-heavy posts) with frontmatter:
+Articles in `src/writing/*.md` (or directories with `index.md` for image-heavy
+posts) with frontmatter:
 
 - `title` - Article title
 - `date` - Publication date
 - `tags` - Array of tags
 - `draft` - Set to true to exclude from build
 - `favourite` - Mark as favorite
+- `aliases` - Old URLs that should redirect here
 
 ### Notes
 
-Notes organized by category (e.g., `src/notes/programming/`). Each note has frontmatter:
+Notes organized by category (e.g., `src/notes/programming/`). Each note has
+frontmatter:
 
 - `title` - Note title
-- `date` - Creation date
+- `date` - Creation date (optional; undated notes sort by title)
 - `tags` - Array of tags
 - `author` - Author (if referencing external content)
 
 ### Reading
 
-Notes on books I've read. Each book is a separate markdown file in `src/assets/notes/reading/*.md` with frontmatter containing book metadata (author, ISBN, etc.). The body contains quotes and commentary organized by page numbers.
+Notes on books I've read. Each book is a separate markdown file in
+`src/notes/books/` with frontmatter containing book metadata (author, ISBN,
+etc.). The body contains quotes and commentary organized by page numbers. Covers
+live in `src/assets/notes/reading/`.
+
+### Legacy URLs
+
+`aliases` in writing frontmatter generates a redirect stub page and a
+`_redirects` rule for every old URL. Tag pages are slugified; the old
+space-bearing tag URLs redirect too. See
+[`src/_collections/redirects.ts`](src/_collections/redirects.ts).
 
 ## Shortcodes
 
-- `{% book %}` - Embed book cover with link to Goodreads
+- `{% book %}` - Embed book cover with link to The StoryGraph
 - `{% image %}` - Optimized image with srcset
 - `{% lucide %}` - SVG icon
 - `{% message %}` - Callout box
 - `{% leaddevbook %}` - Leading Developers book card
-- `{% typestream %}` - Typestream embed
+- `{% typestream %}` - TypeStream embed
 
 ## Collections
 
@@ -72,10 +87,11 @@ Notes on books I've read. Each book is a separate markdown file in `src/assets/n
 - `writingsByYear` - Blog posts grouped by year
 - `favouriteWritings` - Favorited posts
 - `relatedWritings` - Posts with matching tags
-- `notes` - All notes sorted by date
+- `notes` - All notes sorted by date, then title
 - `notesByCategory` - Notes grouped by category
 - `tagList` - All unique tags
 - `tagPosts` - Posts grouped by tag
+- `redirects` - Legacy URLs (aliases + old tag URLs)
 
 ## Dev
 
@@ -86,8 +102,22 @@ npm run dev
 npm run typecheck
 npm run lint
 npm run prettier:write
+npm run writing:new
 ```
+
+`npm run build` sets `NODE_ENV=production`; only then are the sitemap, feed and
+Open Graph URLs absolute (in development they stay relative).
+
+## Deployment
+
+Pushes to `main` are built by Cloudflare and served from `_site`; a working
+`npm run build` is the only contract. There is no CI in the repository.
+
+The book's free web edition lives in
+[`/leading-developers/site`](/leading-developers/site) and deploys separately to
+<https://leading-developers.lucapette.me>.
 
 ## Credits
 
-See [src/credits/credits.md](src/credits/credits.md) for a list of tools and libraries used.
+See [src/credits/credits.md](src/credits/credits.md) for a list of tools and
+libraries used.

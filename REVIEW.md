@@ -1,0 +1,163 @@
+# Website + book review — 2026-12-09
+
+Scope: `web/lucapette` (lucapette.me), `leading-developers` (the book), and the
+live deployment. Evidence gathered with `npm run build`, `typecheck`, `prettier`,
+`npm outdated`/`audit`, live HTTP probes, registry RDAP, and a link crawl of the
+built output. No source files were modified for the review itself.
+
+## TL;DR
+
+The site builds and deploys (push to `main` → Cloudflare, `npm run build`). What
+is broken is invisible: no 404 page, so every bad URL returns the homepage with a
+200; the book domain is gone to a parking service; tags/notes are ~80% done;
+dependencies are pinned to a version with a critical advisory.
+
+## 1. Site status
+
+| | state |
+|---|---|
+| Stack | Eleventy 3.1.2, TypeScript, Liquid, PostCSS + esbuild |
+| Content | 66 writings, 10 notes, 41 generated tag pages, 126 pages |
+| Build | `npm run build` ✅ (~6s, 130 files); `typecheck` ✅; `prettier --check` ❌ 6 files |
+| CI | none (no `.github/`) |
+| Activity | 142 commits Feb 2026 (Hugo→11ty migration), 7 Mar, 7 Apr, 1 Jun, 1 Aug |
+| Deploy | Cloudflare, auto on push to `main`; config not in repo |
+| Missing pages | no `404.html`; no `/tags/` index |
+
+**Soft 404s.** Unknown paths — and missing `.js`/`.css` — return `200` + the
+homepage (14 KB). The host also 308s `/tags/ai` → `/tags/ai/`, which looks like
+Workers static assets with an SPA fallback. Adding a `404.html` is the fix on
+Pages; on Workers it needs `not_found_handling = "404-page"`.
+
+## 2. The book
+
+**The domain is gone.** RDAP: `leadthe.dev` is at Namecheap, created 2023-01-17,
+**expires 2027-01-17**, last changed **2026-03-18**, transfer-locked, nameservers
+`ns1/ns2.brainydns.com` (Bodis parking). It serves a 473-byte JS shell with a JWT
+redirect and a `sid` cookie; `book.leadthe.dev` does the same; `ww547.leadthe.dev`
+fails TLS. `.dev` is HSTS-preloaded, so it looks legitimate until it redirects.
+Wayback shows `leadthe.dev` answering 200 in Jan 2026.
+
+**Blast radius.** 12 built pages:
+`src/_shortcodes/leading-developers.ts:12` (injected into 8 posts),
+`src/hire/hire.liquid:43`, `src/writing/leading-developers.md:19,308,312`.
+Sales still work: `gum.co/leading-developers` → `lucapette.gumroad.com` 200.
+
+**Tooling.** The mdBook pipeline needs `mdbook` + `mdbook-mermaid` + `yarn`, none
+of which are installed; the Ruby `bin/mdbookify` step rewrites links with Pandoc
+filters; the React splash app (`web/`) is 2023-era (React 18, TS 4.9, Vite 4,
+Bulma 0.9 vs 1.0). Content is small: 8 files, ~3.4k lines, 33 sections, **no
+images**, 1 mermaid diagram, 5 cross-chapter links.
+
+## 3. Notes and tags
+
+**Notes** — 10 files in 4 categories; same count as the old Hugo site, so content
+parity is complete. Problems: 7/10 notes have no `date`, so `notes()` sorts on
+`NaN` (glob order) and `page.liquid:3` requires `date`, so note pages show no date
+and no "in Category" link. Categories are four hand-written `index.liquid` files;
+there is no `note:new` script.
+
+**Tags** — pages are generated and correct, but orphaned:
+
+- no `/tags/` index, yet sitemap, atom `scheme` and llms.txt all advertise it
+  (→ soft-404 homepage);
+- not in the nav; `_includes/feed.liquid` renders `#tag` as a span, not a link;
+- no slugification: `/tags/engineering management/` puts raw spaces in sitemap
+  `<loc>`, in `og:url` and in every href (each paying a 308);
+- `tags/tag-page.liquid:9` computes an unused `posts`; titles capitalize to "Ai";
+- `/tags/ai/` appears twice in the sitemap (`collections.all` + tag loop).
+
+## 4. Dependencies
+
+| package | current | latest | risk |
+|---|---|---|---|
+| @11ty/eleventy | **3.1.2 (exact pin)** | 3.1.8 | drags liquidjs 10.24.0 = 1 **critical** advisory (RCE, `root` bypass); also markdown-it high |
+| postcss | 8.5.6 | 8.5.34 | high (sourceMappingURL file read) |
+| @11ty/eleventy-img | 6.0.4 | 7.1.1 | major (sharp 0.33→0.36+) |
+| esbuild | 0.27.3 | 0.28.2 | low |
+| lucide-static | 0.563.0 | 1.89.0 | major |
+| postcss-import | 16.1.1 | 17.0.1 | major |
+| typescript | 5.9.3 | 7.0.2 | hold |
+| others | prettier, tsx, @types/* | patch | routine |
+
+Also: `markdown-it` is imported by two shortcodes but not declared (resolves via
+eleventy); no `engines`/`packageManager`/`.nvmrc` on Node 26.13.1 (hence the
+`module.register()` deprecation).
+
+## 5. Link and SEO debt
+
+- **17 articles have `aliases:` frontmatter and nothing reads it.** Every old
+  Hugo URL (`/a-few-words-about-hiring`, …) returns the homepage with a 200.
+- 6 internal links missing the `/writing/` prefix:
+  `deloominator-tech-stack.md:17`, `getting-started-with-vim.md:111`,
+  `vim-for-rails-developers-a-screencast-review.md:12`,
+  `the-real-power-of-journaling.md:12`, `improving-irb-history.md:14`, and a
+  scheme-less `flowtype.org` href in
+  `webpack-in-development-and-semantic-ui-setup.md:34`.
+- Atom `<updated>` = `collections.all[0].date` = **2011-01-24**
+  (`feed.xml.liquid:11`) while the newest entry is 2026-04.
+- Sitemap: all 127 `lastmod` = build date; 3 locs with raw spaces; 1 duplicate.
+- `llms.txt` links `/hire/` (page is `/hire-me/`) and `/tags/`; omits `/`,
+  `/writing/`, `/notes/` and the category indexes.
+- Dead hosts in old posts: `twitter.github.com`, `rails.vim.tpope.net`,
+  `flowtype.org`, `vim-scripts.org`, one Goodreads yearly-challenge 404, and 520
+  legacy `twitter.com/#!/…` links.
+
+## 6. Repo hygiene
+
+- Root `README.md:19` says the site is **Hugo** and links `notes.lucapette.me`
+  (NXDOMAIN).
+- `web/lucapette/README.md` points reading notes at
+  `src/assets/notes/reading/*.md` (now covers only) and calls `{% book %}`
+  Goodreads (now StoryGraph).
+- `eleventy.config.ts:73` copies `./src/static`, which no longer exists;
+  `postcss.config.js` is dead config.
+- ~1.8 MB of `.playwright-cli` page dumps (gitignored).
+- Only dirty file in the monorepo: `timer/README.md` (+13), unrelated.
+
+## 7. Decisions (2026-12-09)
+
+1. Deployment is push-to-`main` → Cloudflare; a working `npm run build` is the
+   contract. No server-side work.
+2. `leadthe.dev` is not coming back; the landing page moves to
+   `lucapette.me/leading-developers/`.
+3. The free book gets its own subdomain, `leading-developers.lucapette.me`.
+4. Changing tag URLs to slugs is fine, with redirects from the current ones.
+5. The web book is rebuilt with Eleventy in `leading-developers/site/`, dropping
+   mdBook/Ruby/Pandoc. Page paths keep the mdBook URLs (`/people.html`,
+   `/people/hiring.html`). PDF/EPUB generation is parked, not deleted.
+
+## 8. Work plan and progress
+
+Done in this pass:
+
+- [x] Review saved (this file).
+- [x] Book: 11ty site in [`leading-developers/site`](leading-developers/site)
+      (39 pages), landing page at `/leading-developers/`, all 12 built pages
+      repointed, old Vite splash app marked legacy.
+- [x] `404.html` + a `_redirects` file; HTML stubs for 18 legacy article URLs
+      and the old space-bearing tag URLs.
+- [x] Fixed the 6 internal links, llms.txt page list, atom `<updated>` (now the
+      newest post), sitemap duplicates/spaces/`lastmod`.
+- [x] Tags: slugified URLs, `/tags/` index, nav link, article tag links fixed.
+- [x] Notes: deterministic ordering without dates, category link always shown.
+- [x] Deps: eleventy 3.1.8 (liquidjs critical advisory gone), postcss 8.5.34,
+      declared `markdown-it`, prettier/tsx/plugin bumps, `engines` set.
+- [x] Docs: root README, site README, book README.
+- [x] Verified: both projects build, typecheck and `prettier --check` pass, 1,478
+      internal links in the built site resolve.
+
+Still open:
+
+- [ ] Create the Cloudflare Pages project for the book (root
+      `leading-developers/site`, build `npm ci && npm run build`, output
+      `_site`) and point `leading-developers.lucapette.me` at it.
+- [ ] `@11ty/eleventy-img` 6 → 7: the only path to clear the 5 remaining high
+      advisories (sharp/librsvg). Needs its own pass over the image shortcodes.
+- [ ] Tags inside feeds are still plain spans: linking them means restructuring
+      the feed row markup and CSS.
+- [ ] No CI: add a typecheck + build workflow if a second guard is wanted.
+- [ ] Content TODOs: two "TODO link" placeholders in the draft
+      `my-product-development-principles.md`; dead external hosts in old posts
+      (`twitter.github.com`, `rails.vim.tpope.net`, `flowtype.org`,
+      `vim-scripts.org`, 520 legacy `twitter.com/#!/` links).

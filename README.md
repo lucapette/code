@@ -16,8 +16,8 @@ My personal monorepo. A collection of projects, experiments, and tools I've buil
 | Project                                   | Stack                                                                                    | Description                                                                                          |
 |-------------------------------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
 | [dotfiles](/dotfiles)                     | ![Shell](https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash&logoColor=white)       | Shell configuration (zsh, tmux, vim)                                                                 |
-| [web](/web)                               | ![Hugo](https://img.shields.io/badge/-Hugo-FF4088?logo=hugo&logoColor=white)             | My websites ([lucapette.me](https://lucapette.me), [notes.lucapette.me](https://notes.lucapette.me)) |
-| [leading-developers](/leading-developers) | ![Markdown](https://img.shields.io/badge/-Markdown-000000?logo=markdown&logoColor=white) | Engineering leadership book with multi-format publishing (web, PDF, EPUB)                            |
+| [web](/web)                               | ![Eleventy](https://img.shields.io/badge/-Eleventy-222222?logo=eleventy&logoColor=white) | My website ([lucapette.me](https://lucapette.me)) and my notes                      |
+| [leading-developers](/leading-developers) | ![Markdown](https://img.shields.io/badge/-Markdown-000000?logo=markdown&logoColor=white) | Engineering leadership book, free web edition at [leading-developers.lucapette.me](https://leading-developers.lucapette.me)        |
 
 ## Applications
 
