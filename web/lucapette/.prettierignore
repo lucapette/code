@@ -5,3 +5,4 @@ dist
 *.xml
 src/feed.xml.liquid
 src/sitemap.xml.liquid
+src/llms.txt.liquid
