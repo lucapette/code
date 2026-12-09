@@ -110,6 +110,19 @@ unlocked on the Start tap; on iOS 16.4+ the page also claims the `playback`
 audio session for the length of a session, because the ambient category
 WebKit defaults to is muted by the Ring/Silent switch.
 
+## Known issues
+
+- **Firefox for macOS clicks loudly after every voice announcement.** The
+  click is Firefox's, not the timer's: Apple's `TextToSpeech` reuses a freed
+  buffer for the utterance's fade-out sample and Firefox's allocator fills it
+  with a `0xE5` pattern, which the engine then plays — see [Mozilla bug
+  2057741](https://bugzilla.mozilla.org/show_bug.cgi?id=2057741) (macOS 27;
+  Chrome and `say` on the same Mac are clean). A bare
+  `speechSynthesis.speak()` on a plain page reproduces it, and a page cannot
+  suppress it, because the speech audio never passes through Web Audio. Until
+  it is fixed upstream, turn **Voice** off in the editor: the tick tones and
+  the countdown are unaffected.
+
 ## Project layout
 
 | File                  | Purpose                                    |
