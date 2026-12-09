@@ -158,6 +158,10 @@ Still open:
 - [ ] Tags inside feeds are still plain spans: linking them means restructuring
       the feed row markup and CSS.
 - [ ] No CI: add a typecheck + build workflow if a second guard is wanted.
+- [ ] Mermaid in the PDF/EPUB build: `mermaid-filter` needs Chromium, and if it
+      breaks the ebook cannot be regenerated. Ignored on purpose for now
+      (2026-12-09). When it bites, the fix is a committed pre-rendered image or
+      dropping the filter and letting the diagram go.
 - [ ] Content TODOs: two "TODO link" placeholders in the draft
       `my-product-development-principles.md`; dead external hosts in old posts
       (`twitter.github.com`, `rails.vim.tpope.net`, `flowtype.org`,
