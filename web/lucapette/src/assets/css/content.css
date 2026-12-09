@@ -348,3 +348,8 @@ p code {
   color: var(--author-color);
   font-size: small;
 }
+
+.all-tags {
+  margin-top: 2rem;
+  font-size: small;
+}

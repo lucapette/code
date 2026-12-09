@@ -139,7 +139,8 @@ Done in this pass:
       and the old space-bearing tag URLs.
 - [x] Fixed the 6 internal links, llms.txt page list, atom `<updated>` (now the
       newest post), sitemap duplicates/spaces/`lastmod`.
-- [x] Tags: slugified URLs, `/tags/` index, nav link, article tag links fixed.
+- [x] Tags: slugified URLs, `/tags/` index (linked from tag pages, kept out of
+      the main nav), article tag links fixed.
 - [x] Notes: deterministic ordering without dates, category link always shown.
 - [x] Deps: eleventy 3.1.8 (liquidjs critical advisory gone), postcss 8.5.34,
       declared `markdown-it`, prettier/tsx/plugin bumps, `engines` set.
