@@ -100,8 +100,9 @@ eleventy); no `engines`/`packageManager`/`.nvmrc` on Node 26.13.1 (hence the
 - `llms.txt` links `/hire/` (page is `/hire-me/`) and `/tags/`; omits `/`,
   `/writing/`, `/notes/` and the category indexes.
 - Dead hosts in old posts: `twitter.github.com`, `rails.vim.tpope.net`,
-  `flowtype.org`, `vim-scripts.org`, one Goodreads yearly-challenge 404, and 520
-  legacy `twitter.com/#!/…` links.
+  `flowtype.org`, `vim-scripts.org`, one Goodreads yearly-challenge 404, and 2
+  legacy `twitter.com/#!/…` links (26 `twitter.com` links in total). All
+  repointed, see §11.
 
 ## 6. Repo hygiene
 
@@ -153,19 +154,19 @@ Still open:
 - [ ] Create the Cloudflare Pages project for the book (root
       `leading-developers/site`, build `npm ci && npm run build`, output
       `_site`) and point `leading-developers.lucapette.me` at it.
-- [ ] `@11ty/eleventy-img` 6 → 7: the only path to clear the 5 remaining high
-      advisories (sharp/librsvg). Needs its own pass over the image shortcodes.
+- [ ] Seven of the ten notes have no `date` (`baroque`, `napoli`,
+      `before-after-books`, `tomato-soup`, `kotlin`, `cli`, `cdc`), so they sort
+      by title. Needs real dates, or a decision that title order is fine.
 - [ ] Tags inside feeds are still plain spans: linking them means restructuring
       the feed row markup and CSS.
+- [ ] `lucide-static` is held at 0.563: version 1.x dropped the `twitter`,
+      `github` and `linkedin` brand icons the footer uses. Upgrading means
+      inlining those three marks or dropping them.
 - [ ] No CI: add a typecheck + build workflow if a second guard is wanted.
 - [ ] Mermaid in the PDF/EPUB build: `mermaid-filter` needs Chromium, and if it
       breaks the ebook cannot be regenerated. Ignored on purpose for now
       (2026-12-09). When it bites, the fix is a committed pre-rendered image or
       dropping the filter and letting the diagram go.
-- [ ] Content TODOs: two "TODO link" placeholders in the draft
-      `my-product-development-principles.md`; dead external hosts in old posts
-      (`twitter.github.com`, `rails.vim.tpope.net`, `flowtype.org`,
-      `vim-scripts.org`, 520 legacy `twitter.com/#!/` links).
 
 ## 9. The Cloudflare build failure (2026-12-09)
 
@@ -230,3 +231,42 @@ an 82 KB EPUB with that stylesheet embedded. Two limits of this machine, not of
 the pipeline: `mermaid-filter` needs Chromium, which the sandbox kills, so the
 EPUB was verified with the filter removed; `weasyprint` is not installed, so
 `make pdf` is untested.
+
+## 11. Content and dependency pass (2026-12-09)
+
+**Draft dropped.** `src/writing/my-product-development-principles.md` was
+`draft: true` and never built, so deleting it removes no published URL and
+breaks no inbound link; the only reference was this file.
+
+**13 dead links repointed across 9 posts.**
+
+| was | now |
+|---|---|
+| `flowtype.org` (×4) | `flow.org` |
+| `flowtype.org/docs/third-party.html#using-flow-typed` | `github.com/flow-typed/flow-typed` |
+| `rails.vim.tpope.net` (×3) | `github.com/tpope/vim-rails` |
+| `vim-scripts.org` | `github.com/vim-scripts` |
+| `twitter.github.com/bootstrap` (×3) | `getbootstrap.com` |
+| `twitter.com/#!/user/…` (×2) | `twitter.com/user/…` |
+| `www.twitter.com/g2d` | `twitter.com/g2d` |
+
+Every replacement target was checked for a 200 before swapping, and every dead
+host was checked for absence of a redirect. The one leftover sits in a code
+block, not a link: `twitter.github.com/bootstrap/1.3.0/bootstrap.min.css` in
+`twitter-bootstrap-on-rails.md` is a 2011-era snippet.
+
+**Dependencies: 6 advisories → 0.**
+
+- `js-yaml` 4.1.1 → 4.3.3 via `npm audit fix`: transitive through Eleventy, four
+  DoS advisories gone, no breaking change.
+- `@11ty/eleventy-img` 6.0.4 → 7.1.1 (sharp 0.35.6). No API change was needed in
+  `image.ts`, `book.ts` or the `coverImage` filter.
+- `esbuild` 0.27.7 → 0.28.2, which also dedupes with the copy `tsx` depends on.
+- `postcss-import` 16.1.1 → 17.0.1.
+- Held on purpose: `lucide-static` 0.563 (1.x dropped the brand icons) and
+  `typescript` 5.9.3.
+
+Proof the dependency work changed no output: a full build was snapshotted before
+touching any package, and `diff -rq` against `_site` after every bump is empty.
+Also `npm ci`, `npm run typecheck`, `prettier --check`, 155 files built, and all
+internal `href`s in the 150 built pages resolve.
