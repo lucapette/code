@@ -102,7 +102,7 @@ eleventy); no `engines`/`packageManager`/`.nvmrc` on Node 26.13.1 (hence the
 - Dead hosts in old posts: `twitter.github.com`, `rails.vim.tpope.net`,
   `flowtype.org`, `vim-scripts.org`, one Goodreads yearly-challenge 404, and 2
   legacy `twitter.com/#!/…` links (26 `twitter.com` links in total). All
-  repointed, see §11.
+  repointed, see §11 and §12.
 
 ## 6. Repo hygiene
 
@@ -151,9 +151,6 @@ Done in this pass:
 
 Still open:
 
-- [ ] Create the Cloudflare Pages project for the book (root
-      `leading-developers/site`, build `npm ci && npm run build`, output
-      `_site`) and point `leading-developers.lucapette.me` at it.
 - [ ] Seven of the ten notes have no `date` (`baroque`, `napoli`,
       `before-after-books`, `tomato-soup`, `kotlin`, `cli`, `cdc`), so they sort
       by title. Needs real dates, or a decision that title order is fine.
@@ -270,3 +267,25 @@ Proof the dependency work changed no output: a full build was snapshotted before
 touching any package, and `diff -rq` against `_site` after every bump is empty.
 Also `npm ci`, `npm run typecheck`, `prettier --check`, 155 files built, and all
 internal `href`s in the 150 built pages resolve.
+
+## 12. Dev/prod divergence and the last 404 (2026-12-09)
+
+**The `head.liquid` TODO is answered and gone.** Production appended
+`prism-nord.css` and `prism-line-numbers.css` to the stylesheet inside
+`scripts/build.ts`, but the development branch never did, so `head.liquid` linked
+both files raw whenever `node_env != 'production'` — the only use of the
+`node_env` global. `buildCss` now assembles the same stylesheet for both builds;
+the links, the `node_env` global and the two passthrough copies are gone, and the
+raw files are no longer published. Production HTML changes only by two blank
+lines, the CSS bundle keeps its hash and its 35 `.token` rules, and development
+now serves `/assets/css/main.css` carrying the same rules.
+
+**The 2022 reading page's Goodreads link was still a 404**, which §11 wrongly
+claimed had been fixed. It now points at
+`goodreads.com/user/year_in_books/2022/41861912` (verified 200), the page the
+post describes.
+
+**The book is live.** `leading-developers.lucapette.me` serves the Eleventy
+build. Pages answers `/` and redirects the `.html` paths to extensionless ones
+with a 307 while the canonical stays `.html`, so the links printed in the
+PDF/EPUB editions keep resolving. The sitemap lists 35 URLs.

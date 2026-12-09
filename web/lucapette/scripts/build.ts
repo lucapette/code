@@ -20,34 +20,27 @@ function ensureDir(dir: string): void {
 }
 
 export async function buildCss(): Promise<void> {
-  if (isDev) {
-    ensureDir(cssDistDir);
-    const mainCss = path.join(cssSrcDir, "main.css");
-    const css = fs.readFileSync(mainCss, "utf8");
-    const result = await postcss([postcssImport()]).process(css, {
-      from: mainCss,
-    });
-    fs.writeFileSync(path.join(cssDistDir, "main.css"), result.css);
-    console.log("css built for development");
-    return;
-  }
-
   const mainCss = path.join(cssSrcDir, "main.css");
   const css = fs.readFileSync(mainCss, "utf8");
   const result = await postcss([postcssImport()]).process(css, {
     from: mainCss,
   });
 
-  const prismNord = fs.readFileSync(
-    path.join(cssSrcDir, "prism-nord.css"),
-    "utf8",
-  );
-  const prismLineNumbers = fs.readFileSync(
-    path.join(cssSrcDir, "prism-line-numbers.css"),
-    "utf8",
-  );
+  // The Prism themes are not imported by main.css, so both builds append them:
+  // code blocks need them in development too.
+  const prism = ["prism-nord.css", "prism-line-numbers.css"]
+    .map((file) => fs.readFileSync(path.join(cssSrcDir, file), "utf8"))
+    .join("\n");
 
-  const combined = result.css + "\n" + prismNord + "\n" + prismLineNumbers;
+  const combined = result.css + "\n" + prism;
+
+  if (isDev) {
+    ensureDir(cssDistDir);
+    fs.writeFileSync(path.join(cssDistDir, "main.css"), combined);
+    console.log("css built for development");
+    return;
+  }
+
   const tempFile = path.join(process.cwd(), "main.css");
   fs.writeFileSync(tempFile, combined);
 

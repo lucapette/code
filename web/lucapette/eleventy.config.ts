@@ -53,11 +53,6 @@ export default function (eleventyConfig: EleventyConfig) {
     () => new Date().toISOString().split("T")[0],
   );
 
-  eleventyConfig.addGlobalData(
-    "node_env",
-    () => process.env.NODE_ENV || "development",
-  );
-
   eleventyConfig.addFilter("formatDate", formatDate);
   eleventyConfig.addFilter("dateToRfc3339", dateToRfc3339);
   eleventyConfig.addFilter("asset", asset);
@@ -70,8 +65,6 @@ export default function (eleventyConfig: EleventyConfig) {
 
   eleventyConfig.addPreprocessor("drafts", "md,liquid", drafts);
 
-  eleventyConfig.addPassthroughCopy("./src/assets/css/prism-nord.css");
-  eleventyConfig.addPassthroughCopy("./src/assets/css/prism-line-numbers.css");
   eleventyConfig.addPassthroughCopy("./src/assets/img");
   eleventyConfig.addPassthroughCopy("./src/assets/notes/reading");
 

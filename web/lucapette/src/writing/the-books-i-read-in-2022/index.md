@@ -695,7 +695,7 @@ A trivial problem which I had to hack through because goodreads doesn't provide
 a public API (🙄).
 
 Naturally, I wrote a "script" to export the data from my [year in
-book](https://www.goodreads.com/user/year_in_41861912) page.
+book](https://www.goodreads.com/user/year_in_books/2022/41861912) page.
 
 I quoted script because here's what I mean:
 
