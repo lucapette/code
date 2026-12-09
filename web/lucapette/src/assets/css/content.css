@@ -101,16 +101,6 @@ pre {
   position: relative;
 }
 
-.anchor a {
-  opacity: 0;
-  transition: opacity 0.2s ease-in;
-}
-
-.anchor:hover a {
-  opacity: 1;
-  transition: opacity 0.2s ease-in;
-}
-
 h4.subtitle {
   font-size: 1em;
 }
@@ -140,6 +130,18 @@ h4.subtitle {
 
 .content h3:not(:first-child) {
   margin-top: 1.3333em;
+}
+
+.content h4:not(:first-child) {
+  margin-top: 1.6em;
+}
+
+.content h5:not(:first-child) {
+  margin-top: 1.7778em;
+}
+
+.content h6:not(:first-child) {
+  margin-top: 2em;
 }
 
 .content h4 {
@@ -174,7 +176,7 @@ h4.subtitle {
 .content h5,
 .content h6 {
   color: var(--text-color);
-  margin-bottom: 0.5rem;
+  text-wrap: balance;
 }
 
 .content blockquote {
@@ -195,6 +197,27 @@ h4.subtitle {
   list-style: circle outside;
   margin-left: 1em;
   margin-top: 0;
+}
+
+.content ol {
+  list-style: decimal outside;
+  margin-left: 2em;
+  margin-top: 1em;
+  padding-left: 0;
+}
+
+.content ol li ol {
+  list-style: lower-alpha outside;
+  margin-left: 1em;
+  margin-top: 0;
+}
+
+.content:not(.list-note) li + li {
+  margin-top: 0.4em;
+}
+
+.content p {
+  text-wrap: pretty;
 }
 
 .content.list-note ul {
@@ -233,6 +256,7 @@ pre {
 p code {
   background-color: var(--code-bg);
   color: light-dark(var(--black), var(--white));
+  font-size: 0.9em;
   font-weight: 700;
   padding: 0.25em;
   border-radius: var(--radius);

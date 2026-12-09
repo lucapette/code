@@ -1,6 +1,6 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   :root {
-    --wrap-width: 740px;
+    --wrap-width: 660px;
   }
 
   .hero .description {
@@ -257,7 +257,6 @@
 
   .content {
     margin: 0 auto;
-    max-width: 95%;
   }
 
   .content > *:first-child {

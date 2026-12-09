@@ -1,13 +1,15 @@
 :root {
-  --wrap-width: 780px;
+  --wrap-width: 680px;
   --radius: 4px;
 
-  --font-family-primary: "Iowan Old Style", "Palatino Linotype";
+  --font-family-primary:
+    "Iowan Old Style", "Palatino Linotype", "Charter", "Sitka Text", Palatino,
+    "Book Antiqua", Georgia;
   --font-size-primary: 1.2em;
   --font-family-monospace:
     ui-monospace, "Cascadia Code", "Source Code Pro", menlo, consola,
     "DejaVu Sans Mono";
-  --font-size-code: 1em;
+  --font-size-code: 0.9em;
   --font-weight-normal: 500;
 
   --shadow-card: 0 4px 8px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
