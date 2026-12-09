@@ -4,8 +4,8 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "taskName": "toc",
-            "command": "make",
+            "label": "build",
+            "command": "make all",
             "type": "shell",
             "group": {
                 "kind": "build",

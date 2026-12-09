@@ -1,9 +1,6 @@
 spell:
 	@codespell *.md
 
-toc:
-	@bin/toc > TOC.md
-
 css:
 	@npm run css
 
@@ -13,8 +10,4 @@ pdf: css
 epub: css
 	@bin/epub
 
-html:
-	@bin/mdbookify
-	@mdbook build
-
-all: spell css pdf epub html
+all: spell css pdf epub

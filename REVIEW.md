@@ -197,3 +197,32 @@ lives at `lucapette.me/leading-developers/` and the book at
 The only behaviour that went with it is `?discount=CODE`, which rewrote the
 Gumroad link to `gum.co/leading-developers/CODE`. Promo links can use that URL
 directly.
+
+## 10. Toolchain cleanup (2026-12-09)
+
+`leading-developers/` now holds only what is live: the 8 chapter files, `site/`
+for the web edition, and the Pandoc pipeline that builds the PDF and EPUB sold
+on Gumroad.
+
+Deleted:
+
+- `theme/`, `book.toml`, `assets/mermaid.min.js`, `assets/mermaid-init.js` — the
+  mdBook theme and its browser Mermaid bundle. The PDF uses `mermaid-filter`.
+- `bin/mdbookify`, `bin/toc`, `bin/html`, `filters/html-links.lua` — the mdBook
+  build, plus the Ruby generator that wrote a React `Toc.tsx` into the deleted
+  `web/` app with `book.leadthe.dev` hardcoded in it. `bin/mdbookify` already
+  pointed at `web/public/_redirects`, so it was broken before this pass.
+- `toc.json`, `assets/example.md` — referenced by nothing.
+- `book/` — stale mdBook output, untracked and gitignored.
+- `Makefile`: the `toc` and `html` targets left with their scripts; the VS Code
+  build task now runs `make all` instead of the removed `toc`.
+
+`make pdf` and `make epub` were also broken: they run from the repository root,
+where `source common` cannot resolve `bin/common`. Both scripts now `cd` to the
+directory root, source `bin/common` by path and run under `set -e`.
+
+Verified: `npm ci && npm run css` produces `assets/styles.css`, and Pandoc builds
+an 82 KB EPUB with that stylesheet embedded. Two limits of this machine, not of
+the pipeline: `mermaid-filter` needs Chromium, which the sandbox kills, so the
+EPUB was verified with the filter removed; `weasyprint` is not installed, so
+`make pdf` is untested.

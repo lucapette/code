@@ -1,9 +1,12 @@
 #!/bin/bash
 
-source common
+set -e
+
+cd "$(dirname "$0")/.."
+source bin/common
 
 echo "building pdf"
 
-pandoc $(echo $commonOptions) --lua-filter filters/toc.lua -t html5 --template assets/html.template --pdf-engine=weasyprint -o leading-developers-${date}.pdf *-*.md
+pandoc --from markdown $(echo $commonOptions) --lua-filter filters/toc.lua -t html5 --template assets/html.template --pdf-engine=weasyprint -o leading-developers-${date}.pdf *-*.md
 
 echo "done"

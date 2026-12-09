@@ -15,15 +15,14 @@ Practical insights into engineering leadership across six key areas:
 ## Layout
 
 - `0-introduction.md` … `7-appendix.md` — the book, one file per chapter. This is
-  the single source of truth; everything else is generated or legacy.
+  the single source of truth; everything else is generated.
 - [`site/`](site/) — the free web edition, an Eleventy site served at
   <https://leading-developers.lucapette.me>. See [site/README.md](site/README.md).
-- `bin/`, `filters/`, `theme/`, `book.toml`, `assets/` — the old mdBook + Pandoc
-  pipeline. Parked: it is not used by the web edition and needs `mdbook`,
-  `mdbook-mermaid`, `pandoc` and Node.js (`npm run css`) to run.
+- `bin/`, `filters/`, `assets/`, `metadata.yml`, `Makefile` — the Pandoc pipeline
+  that builds the PDF and EPUB. `package.json` holds the one CSS step it needs.
 
-`npm` is the only package manager in this directory: the lockfiles are
-`package-lock.json`, and the `yarn.lock` files are gone.
+`npm` is the only package manager in this directory, and `package-lock.json` is
+the lockfile.
 
 ## The free web edition
 
@@ -36,11 +35,19 @@ and page paths keep the old mdBook URLs (`/people.html`,
 
 The ebook is sold through Gumroad: <https://gum.co/leading-developers>.
 
-## Legacy formats
+## PDF and EPUB
 
-PDF and EPUB are generated from the same Markdown via the old Pandoc pipeline
-(`make pdf`, `make epub`). The web version used to come from mdBook and is now
-built by `site/` instead.
+Generated from the same Markdown with Pandoc:
+
+```bash
+npm install && npm run css   # styles, needed by both
+make pdf                     # -> leading-developers-YYYY-MM-DD.pdf
+make epub                    # -> leading-developers-YYYY-MM-DD.epub
+```
+
+Both targets need `pandoc`; `make pdf` also needs `weasyprint` and the
+`mermaid-filter` executable, and the CSS step needs `postcss-cli`. The generated
+files are gitignored.
 
 ## License
 

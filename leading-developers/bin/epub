@@ -1,7 +1,12 @@
-#!/bin/sh
+#!/bin/bash
 
-source common
+set -e
 
-pandoc $(echo $commonOptions) -o leading-developers-${date}.epub *-*.md
+cd "$(dirname "$0")/.."
+source bin/common
+
+echo "building epub"
+
+pandoc --from markdown $(echo $commonOptions) -o leading-developers-${date}.epub *-*.md
 
 echo "done"

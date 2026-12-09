@@ -1,9 +1,0 @@
-#!/bin/bash
-
-source common
-
-echo "building html"
-
-pandoc $(echo $commonOptions) -s -o leading-developers-${date}.html *-*.md
-
-echo "done"
