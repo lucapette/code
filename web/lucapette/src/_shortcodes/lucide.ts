@@ -1,10 +1,17 @@
-import icons from "lucide-static/icon-nodes.json";
+import lucideIcons from "lucide-static/icon-nodes.json";
+import { brandIcons } from "./brand-icons.js";
 
 interface IconPath {
   [key: string]: string | number;
 }
 
 type IconData = [string, IconPath][];
+
+// The set lucide ships, plus the three brand marks it no longer has.
+const icons: Record<string, IconData> = {
+  ...(lucideIcons as Record<string, IconData>),
+  ...brandIcons,
+};
 
 interface Options {
   size?: number;
@@ -81,8 +88,8 @@ function validateIconName(iconName: string): string {
   }
 
   const safeIconName = iconName.toLowerCase();
-  if (!icons[safeIconName as keyof typeof icons]) {
-    throw new Error(`[lucide] the iconName is not correct`);
+  if (!icons[safeIconName]) {
+    throw new Error(`[lucide] the iconName is not correct: ${iconName}`);
   }
 
   return safeIconName;
@@ -106,8 +113,6 @@ export function lucideShortcode(
     string | number
   >;
 
-  const svgContent = createSvg(
-    icons[safeIconName as keyof typeof icons] as IconData,
-  );
+  const svgContent = createSvg(icons[safeIconName]);
   return `<svg ${attrsToString(svgProps)}>${svgContent.join("")}</svg>`;
 }

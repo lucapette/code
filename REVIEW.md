@@ -441,3 +441,21 @@ style and cut the install from 42 MB to 1.7 MB, but it has not been published
 since 2024-05-01 and depends on `core-js`, 15 MB of it that nothing here uses.
 Trading one unmaintained dependency for another is not a fix, so the swap was
 backed out (it is `e418dff` in the reflog if it is ever wanted again).
+
+**Resolution (2026-12-10): lucide stays, upgraded, and the three marks are
+vendored.** `lucide-static` moves 0.563.0 → 1.89.0, and
+`src/_shortcodes/lucide.ts` merges the package's node map with
+`src/_shortcodes/brand-icons.ts`, which carries the six SVG nodes for GitHub,
+Twitter and LinkedIn exactly as lucide shipped them up to 0.563.0 (ISC, same
+project, already credited). The pin is gone; the icon set can now move on its
+own.
+
+Verified against what production serves today, icon by icon: the four footer
+marks are **byte-identical**, and so are `sticky-note`, `moon`, `sun` and
+`mail`. `star` differs only by `2.123` → `2.12` in one arc radius, which is
+invisible. `pen-tool` was genuinely redrawn upstream — same nib, rounder grip —
+and is the one visible change, on the "Latest writing" heading.
+
+Cost of staying on lucide: the package is the largest on the list at 60 MB
+unpacked (it was 42 MB), which is only a `node_modules` concern. Nothing in the
+browser bundle changes: icons are rendered at build time.
