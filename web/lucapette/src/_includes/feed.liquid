@@ -3,26 +3,26 @@
     {% assign url = item.url | default: item.postUrl %}
     {% assign title = item.title | default: item.data.title %}
     <li class="entry">
-      <a href="{{ url }}">
+      <a class="entry-link" href="{{ url }}">
         <span class="title">{{ title }}</span>
-        {% if showDate or showTags %}
-          <span class="entry-details">
-            {% if showDate %}
-              {% if item.formattedDate %}
-                <span class="date">{{ item.formattedDate }}</span>
-              {% elsif item.date %}
-                <span class="date">{{ item.date | formatDate }}</span>
-              {% endif %}
-            {% endif %}
-            {% if showTags %}
-              {% assign tags = item.tags | default: item.data.tags %}
-              {% for tag in tags limit: 2 %}
-                <span class="tag">#{{ tag }}</span>
-              {% endfor %}
-            {% endif %}
-          </span>
-        {% endif %}
       </a>
+      {% if showDate or showTags %}
+        <span class="entry-details">
+          {% if showDate %}
+            {% if item.formattedDate %}
+              <span class="date">{{ item.formattedDate }}</span>
+            {% elsif item.date %}
+              <span class="date">{{ item.date | formatDate }}</span>
+            {% endif %}
+          {% endif %}
+          {% if showTags %}
+            {% assign tags = item.tags | default: item.data.tags %}
+            {% for tag in tags limit: 2 %}
+              <a class="tag" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
+            {% endfor %}
+          {% endif %}
+        </span>
+      {% endif %}
     </li>
   {% endfor %}
 </ul>

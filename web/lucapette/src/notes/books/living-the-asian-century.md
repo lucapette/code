@@ -3,7 +3,6 @@ layout: page.liquid
 title: "Living the asian century"
 
 description: "excerpts from Living the asian century"
-date: 2024-01-12T06:12:55+01:00
 tags:
   - reading
   - book

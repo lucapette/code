@@ -36,30 +36,41 @@ ul.feed {
   list-style: none;
 }
 
-ul.feed li a {
+ul.feed li.entry {
   display: flex;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
   align-items: center;
   justify-content: space-between;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   border-bottom: 1px solid var(--border-color);
   transition: background-color 0.15s ease;
 }
 
-ul.feed li a:hover {
+ul.feed li.entry:hover {
   background-color: var(--hover-bg);
 }
 
-ul.feed li:last-child a {
+ul.feed li.entry:last-child {
   border-bottom: none;
 }
 
-ul.feed li a .date,
-ul.feed li a .entry-details {
+/* The row is no longer a link on its own: the tags inside it have to be
+   real links, and a link cannot live inside a link. */
+ul.feed li a.entry-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+ul.feed li .entry-details {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 0 auto;
   font-size: small;
+  color: var(--text-color);
 }
 
 .highlight {

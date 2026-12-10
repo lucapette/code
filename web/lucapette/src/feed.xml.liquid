@@ -26,7 +26,10 @@ eleventyExcludeFromCollections: true
         {% endif %}
     </entry>
     {% endfor %}
-    {% for item in collections.notes %}
+    {% comment %}Notes are atemporal: Eleventy would hand us the file's own
+    timestamp, which is a checkout artefact, not a publication date. Only feed
+    the ones that carry a date somebody actually wrote.{% endcomment %}
+    {% for item in collections.notes %}{% if item.data.date %}
     <entry>
         <title>{{ item.data.title }}</title>
         <link href="{{ site.url }}{{ item.url }}?utm_source=atom_feed" rel="alternate" type="text/html"/>
@@ -40,5 +43,5 @@ eleventyExcludeFromCollections: true
         {% endfor %}
         {% endif %}
     </entry>
-    {% endfor %}
+    {% endif %}{% endfor %}
 </feed>

@@ -187,7 +187,7 @@
     display: inline;
   }
 
-  ul.feed li a {
+  ul.feed li.entry {
     flex-direction: column;
     align-items: flex-start;
     white-space: normal;
@@ -195,13 +195,19 @@
     gap: 0.25rem;
   }
 
-  ul.feed li a .title {
+  ul.feed li a.entry-link {
+    white-space: normal;
+  }
+
+  ul.feed li.entry .title {
     font-size: 1.125rem;
     line-height: 1.4;
   }
 
-  ul.feed li a .entry-details {
+  ul.feed li.entry .entry-details {
     display: flex;
+    flex-wrap: wrap;
+    white-space: normal;
     gap: 0.75rem;
     font-size: 0.875rem;
     color: var(--text-color);

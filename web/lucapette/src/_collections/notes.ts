@@ -1,18 +1,15 @@
 import { CollectionItem } from "./index";
 
-function toTime(value: unknown): number {
-  if (!value) return 0;
-  const time = new Date(value as string).getTime();
-  return Number.isNaN(time) ? 0 : time;
-}
-
+// Notes are atemporal: they are not dated, so there is nothing to sort them by
+// other than their title. Keep this the single source of ordering; the note
+// pages and the feeds must not invent a date for them either.
 export function notes(collectionApi: {
   getFilteredByGlob: (path: string) => CollectionItem[];
 }) {
   return collectionApi.getFilteredByGlob("./src/notes/**/*.md").sort((a, b) => {
-    const byDate = toTime(b.date) - toTime(a.date);
-    if (byDate !== 0) return byDate;
-    return String(a.data.title ?? "").localeCompare(String(b.data.title ?? ""));
+    const left = String(a.data.title ?? "").toLocaleLowerCase();
+    const right = String(b.data.title ?? "").toLocaleLowerCase();
+    return left.localeCompare(right);
   });
 }
 
