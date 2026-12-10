@@ -7,8 +7,6 @@ tags:
   - napoli
 ---
 
-A list of places I recommend to people that have never been to my hometown.
-
 - [Nennella](https://www.tripadvisor.com/Restaurant_Review-g187785-d785643-Reviews-Da_Nennella-Naples_Province_of_Naples_Campania.html)
 
   Traditional, cheap, super funny. Max 15 euro per person. If they have it, try "pasta e patate", it's incredible.

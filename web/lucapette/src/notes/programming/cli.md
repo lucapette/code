@@ -7,8 +7,6 @@ tags:
   - tooling
 ---
 
-A collection of command line related notes. Mostly things I can't quite remember.
-
 ## Check rate by line
 
 ```sh

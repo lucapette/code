@@ -239,37 +239,19 @@ h4.subtitle {
   margin-top: 0;
 }
 
-.content:not(.list-note) li + li {
+.content li + li {
   margin-top: 0.4em;
+}
+
+/* A second paragraph inside an item (a link, then its description, in the list
+   notes) continues that item, so it has to sit closer to it than the next item
+   does. */
+.content li > p:not(:last-child) {
+  margin-bottom: 0.25em;
 }
 
 .content p {
   text-wrap: pretty;
-}
-
-.content.list-note ul {
-  list-style: none;
-  margin-left: 0;
-  padding: 0;
-}
-
-.content.list-note ul > li {
-  padding-bottom: 1.5rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.content.list-note ul > li:last-child {
-  border-bottom: none;
-}
-
-.content.list-note ul > li > p {
-  margin: 0.5rem 0 0 0;
-  font-size: 1.2rem;
-}
-
-.content.list-note ul > li ul {
-  margin-top: 0.5rem;
 }
 
 pre {
