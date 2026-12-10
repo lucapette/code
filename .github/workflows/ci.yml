@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: lucapette.me
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/lucapette
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: web/lucapette/.nvmrc
+          cache: npm
+          cache-dependency-path: web/lucapette/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  book:
+    name: leading-developers
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: leading-developers/site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: leading-developers/site/.nvmrc
+          cache: npm
+          cache-dependency-path: leading-developers/site/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
