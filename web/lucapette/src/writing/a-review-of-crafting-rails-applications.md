@@ -38,7 +38,7 @@ explanation of what is the view_context object and how it works. Then, he
 introduces you to the resolver API and will show you how you can use that API to
 write a sqlresolver. The last part of the chapter describes how to run your
 resolver in production. This part contains an enjoyable and detailed explanation
-of ruby hashes. A [nice guy](http://andreapavoni.com/) created a
+of ruby hashes. A [nice guy](https://web.archive.org/web/20260312172155/http://andreapavoni.com/) created a
 [gem](https://github.com/apeacox/panoramic) after reading this chapter.
 
 ### Sending Multipart Emails Using Template Handlers

@@ -12,7 +12,7 @@ title: A review of Ruby Best Practices
 
 ## Introduction
 
-[Ruby Best Practices](http://rubybestpractices.com/) is the latest book of a
+[Ruby Best Practices](https://web.archive.org/web/20120903063928/http://rubybestpractices.com/) is the latest book of a
 Ruby-related series I have read in the past weeks. In this period, I’m
 focusing myself on learning real Ruby, I mean there is a big difference
 between _using Ruby to write code_ and _coding in Ruby to solve problems_. I

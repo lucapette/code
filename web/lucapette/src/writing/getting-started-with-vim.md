@@ -98,7 +98,7 @@ Vim being a small language and text objects:
 Links:
 
 - [Vim Text Objects: the definitive
-  guide](https://blog.carbonfive.com/2011/10/17/vim-text-objects-the-definitive-guide/)
+  guide](https://web.archive.org/web/20200427064042/https://blog.carbonfive.com/2011/10/17/vim-text-objects-the-definitive-guide/)
 - [:h text-objects](https://vimdoc.sourceforge.net/htmldoc/motion.html#object-select)
 - [Your problem with Vim is that you don't grok
   vi.](https://stackoverflow.com/questions/1218390/what-is-your-most-productive-shortcut-with-vim/1220118#1220118)

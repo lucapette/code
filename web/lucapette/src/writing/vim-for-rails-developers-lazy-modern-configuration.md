@@ -43,7 +43,7 @@ new installations and plugins updating. So modern means "do not copy and paste
 files over configurations directories, do not try to update plugins by hand".
 It's 2011 and we need a good way of managing all this stuff. As many of you
 already imagined, I deliberately steal the modern adjective from a good nice
-[article](http://tammersaleh.com/posts/the-modern-vim-config-with-pathogen).
+[article](https://web.archive.org/web/20251106013048/http://tammersaleh.com/posts/the-modern-vim-config-with-pathogen).
 
 ## Lazy
 

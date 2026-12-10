@@ -152,7 +152,7 @@ $('.active').removeClass('active')
     $('a[href=#'+$id+']').click()
 ```
 
-As you can see from this [demo](http://twitter-bootstrap-on-rails.heroku.com/)
+As you can see from this [demo](https://web.archive.org/web/20141010175256/http://twitter-bootstrap-on-rails.heroku.com/)
 with a minimum effort I was able to get a very nice integration with the
 twitter bootstrap framework and the Rails ecosystem. Obviously, this is just a
 way of doing it and I'd like to read about other ways of getting twitter

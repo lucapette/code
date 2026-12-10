@@ -13,7 +13,7 @@ Fernandez](http://obiefernandez.com/) has done an incredibly awesome work with
 this book, many of us already knew it. Generally, my reviews start with a tiny
 description of the reviewed book, then go on with considerations grouped by
 chapter and finish with a general consideration about what I liked and
-disliked most in the book. But… [The Rails 3 way](http://tr3w.com/) deserves
+disliked most in the book. But… [The Rails 3 way](https://web.archive.org/web/20250320131807/http://www.tr3w.com/) deserves
 an exception. This book should live on your desktop if you’re a Rails
 developer. Indeed, I could stop the review with the previous sentence. Really.
 I mean, only if you are Obie Fernandez or “put a name of a Rails core team

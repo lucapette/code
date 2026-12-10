@@ -13,7 +13,7 @@ I have recently published my first
 nice feedback which encourages me to keep writing. As part of the feedback I got
 a very nice email from [Ben Orenstein](http://codeulate.com/). He was so kind to
 send me a copy of his screencast [Vim for
-rails](http://www.codeulatescreencasts.com/products/vim-for-rails-developers),
+rails](https://web.archive.org/web/20140713234752/http://www.codeulatescreencasts.com/products/vim-for-rails-developers),
 asking me for feedback. So, here we are. I was already familiar with most of the
 topics covered in the screencast and I think this is a good point if you were
 asked for feedback. I would like to cover it in an article because Ben’s work is

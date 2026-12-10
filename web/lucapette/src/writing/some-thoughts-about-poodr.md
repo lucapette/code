@@ -96,7 +96,7 @@ behind OOD techniques and concrete enough to show you good pieces of code. It
 feels like a new new thing in the world of Ruby books.
 
 There is another very good book out there about OOD in the Ruby community -
-[Objects on Rails](http://objectsonrails.com/). The book is great and I
+[Objects on Rails](https://web.archive.org/web/20200510233830/https://objectsonrails.com/). The book is great and I
 recommend it heartily. Unfortunately it uses a blog as an example. I talked to a
 lot of people about the book and I got this sad response from many of them:
 "Yeah, it's cool but man it's too much complicated for a blog". Of course,
