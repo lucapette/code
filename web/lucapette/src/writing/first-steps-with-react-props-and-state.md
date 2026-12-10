@@ -102,7 +102,7 @@ tutorials and the
   re-render themselves accordingly with the current state of the main component.
 
 As soon as I started playing around with the layout, I ran into an issue with
-semantic-ui [React components](http://react.semantic-ui.com/introduction). I had
+semantic-ui [React components](https://react.semantic-ui.com/). I had
 to install `babel-plugin-transform-class-properties` so I could use class
 properties syntax for React components. I couldn't find any reference to this
 plugin in semantic-ui docs; it was probably just my ignorance. I installed the
@@ -142,7 +142,7 @@ can. It pays off most of the time.
 At that point, I thought I understood the basics of React state and props.
 However, I knew then as well as I know now that the "use state" vs "use props"
 dilemma will stick with me for a while. The [React semantic-ui
-documentation](http://react.semantic-ui.com/collections/menu) for the Menu
+documentation](https://react.semantic-ui.com/collections/menu/) for the Menu
 component helped me realise I could simplify the menu using arrays of props
 instead of writing each `Menu.Item` by hand in the JSX code. That's a nice and
 friendly API: it offers you several possibilities without being intrusive. I'm

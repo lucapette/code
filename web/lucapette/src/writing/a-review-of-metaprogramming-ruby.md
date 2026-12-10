@@ -16,7 +16,7 @@ be good enough to explain how good this book is.
 ## The book
 
 The aim of [Metaprogramming
-Ruby](http://pragprog.com/titles/ppmetr/metaprogramming-ruby) is very clear and
+Ruby](https://pragprog.com/titles/ppmetr2/metaprogramming-ruby-2/) is very clear and
 simple. One of its goals is to cover all the aspects of metaprogramming related
 to Ruby. Furthermore it aims to cover some of the most interesting techniques
 that make Ruby so fascinating. The book starts with a nice introduction on the

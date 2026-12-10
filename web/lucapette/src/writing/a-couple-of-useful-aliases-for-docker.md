@@ -11,7 +11,7 @@ Writing [Dockerfiles](http://docs.docker.io/reference/builder/) is pretty funny
 experience. I like the idea of writing the minimum amount of instructions that
 will make it possible to run
 [kafka](http://wurstmeister.github.io/kafka-docker/),
-[redis](http://docs.docker.io/examples/running_redis_service/),
+[redis](https://hub.docker.com/_/redis),
 [influxdb](https://index.docker.io/u/lucapette/influxdb/) or whatever. While
 taking my first steps in developing a Dockerfile I noticed I keep typing the
 same commands over and over. Since I'm a bit lazy I started looking into aliases

@@ -168,7 +168,7 @@ different levels:
   calculations with giant spreadsheets are needed if changing a report or a data
   visualization doesn't take a month (or two sprints, but you shouldn't do
   sprints. Once again, that's a [different
-  story](http://lucapette.me/my-experience-with-kanban)).
+  story](/writing/my-experience-with-kanban/)).
 
 As everyone needs data, people from different departments use whatever source
 they can: CSV exports based on the actual data, handmade charts in Excel and

@@ -164,6 +164,8 @@ Still open:
       breaks the ebook cannot be regenerated. Ignored on purpose for now
       (2026-12-09). When it bites, the fix is a committed pre-rendered image or
       dropping the filter and letting the diagram go.
+- [ ] Nine outbound links are dead with no live successor (§13). They need a
+      decision: archive link, or drop the link and keep the text.
 
 ## 9. The Cloudflare build failure (2026-12-09)
 
@@ -289,3 +291,65 @@ post describes.
 build. Pages answers `/` and redirects the `.html` paths to extensionless ones
 with a 307 while the canonical stays `.html`, so the links printed in the
 PDF/EPUB editions keep resolving. The sitemap lists 35 URLs.
+
+## 13. Outbound link audit (2026-12-10)
+
+The link work in §5 and §11 only covered the hosts already known to be dead.
+This pass fetched all **734 unique outbound `href`s** in the 150 built pages
+(following redirects, with a browser user agent), and found 16 more.
+
+27 requests answered 403 and are bot blocks, not rot: `vimdoc.sourceforge.net`
+(15), `vimeo.com`, `stackoverflow.com`, `blog.hawkhost.com`,
+`unix.stackexchange.com`, `tmux.sourceforge.net`, `ctags.sourceforge.net`,
+`mutelight.org`, `influxdb.org`, `elizarov.medium.com`. Two answer 202 by
+design (`chat.deepseek.com`, a DuckDuckGo query). Every other link returns 200.
+
+**16 fixed**, each replacement fetched for a 200 first:
+
+| was | now |
+|---|---|
+| `pry.github.com` | `pry.github.io` |
+| `rdoc.info/github/banister/pry/…#Gist_integration` | `github.com/pry/pry#gist-integration` |
+| `docs.docker.io/en/latest/reference/builder/#entrypoint` | `docs.docker.com/reference/dockerfile/#entrypoint` |
+| `docs.docker.io/en/latest/use/working_with_links_names/` | `docs.docker.com/network/links/` |
+| `docs.docker.io/examples/running_redis_service/` | `hub.docker.com/_/redis` |
+| `drnicutilities.rubyforge.org` | `rubygems.org/gems/map_by_method` |
+| `survivejs.com/webpack/handling-styles/loading/` | `survivejs.com/webpack/styling/loading/` |
+| `react.semantic-ui.com/introduction` (×2) | `react.semantic-ui.com/` |
+| `react.semantic-ui.com/collections/menu` | `…/collections/menu/` |
+| `datasette.io/plugins/datasette-vega` | `github.com/simonw/datasette-vega` |
+| `pragprog.com/titles/ppmetr/metaprogramming-ruby` | `pragprog.com/titles/ppmetr2/metaprogramming-ruby-2/` |
+| `pragprog.com/book/bhtmux/tmux` | `pragprog.com/titles/bhtmux2/tmux-2/` |
+| `pragprog.com/book/dnvim/practical-vim` | `pragprog.com/titles/dnvim2/practical-vim-second-edition/` |
+| `museocapodimonte.beniculturali.it` | `capodimonte.cultura.gov.it` |
+| `silkandspinach.net/2011/…faster-rails-controller-specs/` | 2022 Wayback snapshot |
+| `lucapette.me/my-experience-with-kanban` (own site) | `/writing/my-experience-with-kanban/` |
+
+Two of those were worse than a 404. `pragprog.com/book/dnvim/practical-vim`
+silently lands on a Pragmatic Bookshelf **search results page**, so it looked
+like a live link. `silkandspinach.net` is **squatted**: it 301s the article to
+`ufa007s.site`, a gambling site, so every reader who followed it from the
+sorcery post was sent there. That is the one link now pointing at an archive
+instead of the live web.
+
+Left alone on purpose: `http://docs.docker.io/reference/builder/` still 200s
+through a redirect to `docs.docker.com/reference/dockerfile`.
+
+**Nine are dead with no live successor** — every one of them is an author site,
+book site or conference demo that simply went away, and every one has an
+Archive.org snapshot:
+
+| link | used by |
+|---|---|
+| `andreapavoni.com` | the Crafting Rails Applications review |
+| `objectsonrails.com` | the PoodR notes |
+| `rubybestpractices.com` | the Ruby Best Practices review |
+| `tr3w.com` | the Rails 3 Way review |
+| `twitter-bootstrap-on-rails.heroku.com` | the Bootstrap on Rails demo |
+| `codeulatescreencasts.com/products/…` | the vim screencast review |
+| `engineering.kapost.com/2016/01/…` | the webpack + semantic-ui post |
+| `tammersaleh.com/posts/the-modern-vim-config-with-pathogen` | the Pathogen config post |
+| `blog.carbonfive.com/2011/10/17/vim-text-objects-…` | Getting started with Vim |
+
+These need a decision rather than a fix: point them at the archive, or drop the
+link and keep the text.

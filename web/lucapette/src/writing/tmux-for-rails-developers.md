@@ -10,7 +10,7 @@ title: Tmux for rails developers
 
 There has been a lot of buzz about [tmux](http://tmux.sourceforge.net/)
 recently. The fine pragmatic programmers folks published a very good
-[book](http://pragprog.com/book/bhtmux/tmux) about it and on twitter, at least
+[book](https://pragprog.com/titles/bhtmux2/tmux-2/) about it and on twitter, at least
 on my stream, there are a lot people in love with it. Actually, I run into it
 for a _real word_ need (I'll explain this later) and I found it incredible
 useful in a lot of other situations. So, I would like to share them with you.

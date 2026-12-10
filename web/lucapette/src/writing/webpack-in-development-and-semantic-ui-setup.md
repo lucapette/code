@@ -86,7 +86,7 @@ going, but I was very happy with the experience and with what I learned.
 At the time, I did not even know you can load CSS via JavaScript nowadays, so I
 had no idea how to make it work in practise. I read webpack documentation and
 understood I needed a new rule and a new loader. I stumbled upon a
-[survivejs.com](http://survivejs.com/webpack/handling-styles/loading/) article
+[survivejs.com](https://survivejs.com/webpack/styling/loading/) article
 and liked the website, I thought I would be consulting it often from then on.
 Then I realised I needed two loaders to load images and fonts too, and I made it
 work [here](https://github.com/lucapette/passata/commit/ec05cd1). It's not much
@@ -111,7 +111,7 @@ discovered there's an incredible number of open source [UI
 components](https://github.com/facebook/react/wiki/Complementary-Tools#ui-components)
 and I found [semantic-ui](http://semantic-ui.com/). I decided to give it a try
 as it looked well-maintained, the [react
-components](http://react.semantic-ui.com/introduction) got me excited.
+components](https://react.semantic-ui.com/) got me excited.
 
 Getting everything to work was the first roadblock of my experience with React
 and its ecosystem. It was hard to correctly import the library, the examples in

@@ -62,7 +62,7 @@ Personally, I adore this feature :)
 I think the above mentioned features are the only ones I would consider
 generally unmissable but, consider it a matter of taste if you want, there is
 a little gem I also consider unmissable and it’s
-[map_by_method](http://drnicutilities.rubyforge.org/). Our dear drnic wrote it
+[map_by_method](https://rubygems.org/gems/map_by_method). Our dear drnic wrote it
 some time ago and it’s still [a
 classic](https://twitter.com/drnic/status/42710458326728704). I think it’s
 simpler to show a few examples that explain how it works with words. Here we

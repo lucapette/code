@@ -17,7 +17,7 @@ features blew my mind_. When I wrote [about IRB
 customization](/writing/why-you-should-spend-some-time-configuring-irb), I was
 doing what I always do when I like a tool: customize it in order to make it more
 familiar with my way of thinking. So, when I run into
-[Pry](http://pry.github.com/), some of its features blew my mind because they
+[Pry](https://pry.github.io/), some of its features blew my mind because they
 were exactly what I really wanted in IRB. For example, sometimes I like to
 quickly explore a class or an object. The way you can do it with Pry feels
 natural and intuitive:
@@ -47,7 +47,7 @@ or instance methods (-M option). And a very long list of other terrific
 features as [editor
 integration](https://github.com/pry/pry/wiki/Editor-integration), [shell
 integration](https://github.com/pry/pry/wiki/Shell-Integration) or [gist
-integration](http://rdoc.info/github/banister/pry/master/file/README.markdown#Gist_integration).
+integration](https://github.com/pry/pry#gist-integration).
 But I don't need to persuade you to use Pry because I'm sure you will use it
 after taking a look at [these](https://github.com/pry/pry/wiki)
 [wonderful](http://vimeo.com/26391171)

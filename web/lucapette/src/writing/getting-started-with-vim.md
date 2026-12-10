@@ -155,7 +155,7 @@ Links:
 ## Practical Vim
 
 [Drew Neil](https://twitter.com/nelstrom) wrote [Practical
-Vim](https://pragprog.com/book/dnvim/practical-vim) and I recommend it every
+Vim](https://pragprog.com/titles/dnvim2/practical-vim-second-edition/) and I recommend it every
 time I can. It's a perfect book for people that want to deepen their Vim
 knowledge. As soon as you get comfortable using Vim on a daily basis, I
 suggest you read this book. It's a wonderful collection of tips, and it will

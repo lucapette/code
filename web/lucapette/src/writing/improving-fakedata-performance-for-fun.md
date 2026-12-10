@@ -390,7 +390,7 @@ that does the following:
   about this in a second.
 
 I plotted the data using
-[datasette-vega](https://datasette.io/plugins/datasette-vega), a little plugin
+[datasette-vega](https://github.com/simonw/datasette-vega), a little plugin
 that uses the amazing [Vega](https://vega.github.io/) library to plot data.
 
 The graphs look like this:

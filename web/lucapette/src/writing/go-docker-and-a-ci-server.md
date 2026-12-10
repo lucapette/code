@@ -143,7 +143,7 @@ ENTRYPOINT ["go"]
 ```
 
 That is very short because all the magic is contained in the
-[ENTRYPOINT](http://docs.docker.io/en/latest/reference/builder/#entrypoint)
+[ENTRYPOINT](https://docs.docker.com/reference/dockerfile/#entrypoint)
 instruction. In short, this instruction makes the container act as an
 executable, in this case the `go` command. Now, let's keep the assumption my
 project is called `awesome-go-project`, my CI script is something like the
@@ -188,5 +188,5 @@ docker itself. I think this is a very good trade-off. The next step, which I'm
 currently working in, is making the test suite more robust. That will result in
 having more dependencies like a real influxdb server. Moreover, I can already
 foresee how funny it will be to
-[link](http://docs.docker.io/en/latest/use/working_with_links_names/) my
+[link](https://docs.docker.com/network/links/) my
 containers for running the tests.

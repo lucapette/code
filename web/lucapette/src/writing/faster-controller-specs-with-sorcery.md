@@ -24,7 +24,7 @@ users can or cannot do. The controllers specs were a bit slow. I wanted to speed
 them up a bit and remembered that I'd read somewhere about faster controller
 specs with devise. Actually, [Kevin
 Rutherford](http://www.kevinrutherford.co.uk/) wrote a great
-[article](http://silkandspinach.net/2011/08/07/faster-rails-controller-specs/)
+[article](https://web.archive.org/web/20220702081810/https://silkandspinach.net/2011/08/07/faster-rails-controller-specs/)
 on the topic and I said to myself I could have reproduced the technique with
 sorcery.
 

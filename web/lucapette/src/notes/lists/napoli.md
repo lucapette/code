@@ -38,7 +38,7 @@ A list of places I recommend to people that have never been to my hometown.
 
   The most beautiful sculpture I have ever seen. Breathtaking, highly recommended.
 
-- [Museo Capodimonte](http://www.museocapodimonte.beniculturali.it/)
+- [Museo Capodimonte](https://capodimonte.cultura.gov.it/)
 
   Beautiful place, nice and interesting museum. You can see Napoli from an interesting position and there's
   pretty good lemon based granita around.
