@@ -459,3 +459,45 @@ and is the one visible change, on the "Latest writing" heading.
 Cost of staying on lucide: the package is the largest on the list at 60 MB
 unpacked (it was 42 MB), which is only a `node_modules` concern. Nothing in the
 browser bundle changes: icons are rendered at build time.
+
+## 16. The homepage rhythm (2026-12-10)
+
+The homepage read as one table rather than three blocks, and the typography
+pass in `f90d0a8` is only half the reason. Its feed headings are the site's
+only headings outside `.content` — `<main>` holds the sections directly — so
+every heading rule in `content.css` misses them, `reset.css`'s `margin: 0` wins,
+and the page's entire rhythm was `section { margin-bottom: 1rem }`. Measured at
+1280px before the fix: a heading sat **0px** above its own list, and the gap to
+the section above was **16px** — exactly what a row gives itself with its 8px
+of padding. Nothing in the page said "a new block starts here".
+
+What the typography pass changed on top of that: headings went from inherited
+`line-height: 1.5` to `1.2`, so an h2 box shrank from 57.6px to 38.4px and the
+three of them lost 19.2px of optical air each, and the measure dropped 780px →
+680px (740 → 660 in the tablet range), which brought the date column up against
+the longest titles.
+
+**The fix, and why the space went above the headings.** Each section now owns
+the list under it: `main > section` loses its bottom margin and the following
+section takes `margin-top: 3.25rem`, so a heading is 52px from the previous
+block and ~21px from its first row (10px margin plus the row's own padding), a
+2.5:1 ratio instead of 1:1 inverted. Rows went from 45.8px to 52.2px
+(`padding: 0.7rem 0.75rem`), and the list bleeds by its horizontal padding
+(`margin-inline: -0.75rem`) so the row text lines up with the heading at x=300
+instead of sitting 12px inside it; the bleed is off under 768px, where the
+column is already 95% of the viewport. Dates get `tabular-nums`, and the hero's
+gap went 1rem → 1.25rem, because 48px type on 1.2 leading was sitting 16px off
+its own paragraph.
+
+**`.year` had the same bug.** `/writing/` groups rows by year and `/notes/` by
+category with `h2.year`, and the `h3.year` "See also" in two layouts — all
+inside the article, all outside `.content`, all with zero margins, so the year
+was welded to the row above and below it. They now get 2.5rem above and
+0.625rem below; "See also" takes 1.25rem because the `<hr>` above it already
+separates.
+
+Two larger redesigns were built and previewed before this was chosen: a wider
+760px index with ruled headings and tabular dates, and a front page with a lead
+story (cover, description, date), uppercase section labels and tags under note
+titles. Both are recorded here only as rejected: the complaint was spacing, and
+this fixes the homepage and the three list pages in about fifteen lines.

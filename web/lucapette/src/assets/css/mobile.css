@@ -187,6 +187,12 @@
     display: inline;
   }
 
+  /* The column is already 95% of the viewport here, so the negative margin the
+     desktop rows use would push them past the right edge. */
+  ul.feed {
+    margin-inline: 0;
+  }
+
   ul.feed li.entry {
     flex-direction: column;
     align-items: flex-start;
