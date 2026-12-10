@@ -64,4 +64,8 @@ Pushes to `main` rebuild it, same as the main site.
 
 - PDF/EPUB generation is parked. The old `bin/` + Pandoc pipeline still exists in
   the parent directory but is not used here.
+- Of that pipeline, only `make epub` has been seen working end to end: 82 KB,
+  stylesheet embedded, but with the Mermaid filter removed, because
+  `mermaid-filter` needs a Chromium this environment cannot run. `make pdf` has
+  never been run — `weasyprint` is not installed.
 - The one Mermaid diagram loads Mermaid from jsDelivr on the pages that need it.
