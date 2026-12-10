@@ -435,3 +435,9 @@ and it is a bet: the brands are there because the Iconify mirror lags upstream
 lucide, and a regeneration can drop them.
 
 Nothing here has been changed; the dependency stays at 0.563.0.
+
+**Feather was tried and reverted (2026-10).** `feather-icons@4.29.2` matched the
+style and cut the install from 42 MB to 1.7 MB, but it has not been published
+since 2024-05-01 and depends on `core-js`, 15 MB of it that nothing here uses.
+Trading one unmaintained dependency for another is not a fix, so the swap was
+backed out (it is `e418dff` in the reflog if it is ever wanted again).
