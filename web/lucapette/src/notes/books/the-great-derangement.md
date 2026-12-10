@@ -1,5 +1,4 @@
 ---
-layout: page.liquid
 title: "The great derangement"
 description: "excerpts from the great derangement"
 tags:

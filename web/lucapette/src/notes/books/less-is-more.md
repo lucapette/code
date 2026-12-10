@@ -1,5 +1,4 @@
 ---
-layout: page.liquid
 title: "Less is More"
 description: "excerpts from Less is More"
 tags:

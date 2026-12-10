@@ -1,5 +1,4 @@
 ---
-layout: list-page.liquid
 title: Before and after books
 description: A list of books that actually changed my life
 tags:
