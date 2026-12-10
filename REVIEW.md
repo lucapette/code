@@ -151,21 +151,13 @@ Done in this pass:
 
 Still open:
 
-- [ ] Seven of the ten notes have no `date` (`baroque`, `napoli`,
-      `before-after-books`, `tomato-soup`, `kotlin`, `cli`, `cdc`), so they sort
-      by title. Needs real dates, or a decision that title order is fine.
-- [ ] Tags inside feeds are still plain spans: linking them means restructuring
-      the feed row markup and CSS.
 - [ ] `lucide-static` is held at 0.563: version 1.x dropped the `twitter`,
       `github` and `linkedin` brand icons the footer uses. Upgrading means
-      inlining those three marks or dropping them.
-- [ ] No CI: add a typecheck + build workflow if a second guard is wanted.
+      inlining those three marks or swapping the icon package (§15).
 - [ ] Mermaid in the PDF/EPUB build: `mermaid-filter` needs Chromium, and if it
       breaks the ebook cannot be regenerated. Ignored on purpose for now
       (2026-12-09). When it bites, the fix is a committed pre-rendered image or
       dropping the filter and letting the diagram go.
-- [ ] Nine outbound links are dead with no live successor (§13). They need a
-      decision: archive link, or drop the link and keep the text.
 
 ## 9. The Cloudflare build failure (2026-12-09)
 
@@ -351,5 +343,95 @@ Archive.org snapshot:
 | `tammersaleh.com/posts/the-modern-vim-config-with-pathogen` | the Pathogen config post |
 | `blog.carbonfive.com/2011/10/17/vim-text-objects-…` | Getting started with Vim |
 
-These need a decision rather than a fix: point them at the archive, or drop the
-link and keep the text.
+These nine now point at their Archive.org snapshot, in each case the newest one
+that actually served the page. The link text is unchanged, so the prose still
+reads the same; only the destination is an archive.
+
+While in there: the webpack post listed two of those articles as
+`-[Organize…](…) -[How to better…](…)` on one line, with no space after either
+dash, so it had been rendering as a paragraph with two literal hyphens instead
+of a list since it was written. Now a real two-item list.
+
+## 14. Notes are atemporal, feeds link their tags, CI (2026-12-10)
+
+**Notes carry no dates, and no part of the site invents one.** Notes are
+reference material, not a diary, so the ordering question in §8 is settled as
+"there is no date to order by": `notes()` now sorts by title, and the three
+notes that had one (`less-is-more`, `living-the-asian-century`,
+`the-great-derangement`) had the *same* timestamp to the second —
+`2024-01-12T06:12:55+01:00`, a bulk-import artefact — so those are gone too.
+
+The atom feed was quietly fabricating dates for notes: Eleventy hands a page
+its own file timestamp, so `kotlin` was published as `2026-02-16T21:21:01.640Z`,
+which is a checkout artefact and changes whenever the file is touched or the
+repository is cloned again. The feed now emits a note only if its frontmatter
+carries a date somebody actually wrote, and no note does, so `atom.xml` goes
+from 75 entries to 65 — the writings, in real date order. Notes remain on the
+site, still reachable from `/notes/` and from their tags, and still render
+"Published in …" plus their category.
+
+**Tags in feeds are links.** A feed row used to be one `<a>` around everything,
+so the tags inside it could only be spans: a link cannot live inside a link.
+The row is now `<li class="entry">` with a title link and a sibling detail
+block, which lets each tag render as `/tags/<slug>/`. The layout moved with it:
+the flex row, padding and hover live on the `li` now, the title keeps the
+ellipsis, and the compact/mobile rules follow the same structure. The cost is
+that the whole row is no longer clickable — the title and the tags are.
+
+**CI.** `.github/workflows/ci.yml` runs two jobs, `lucapette.me` and
+`leading-developers`, each `npm ci` → `npm run lint` (typecheck + `prettier
+--check`) → `npm run build`. Node comes from `.nvmrc` (22, added for the site;
+the book already had one), dependencies are cached on each lockfile, and a new
+push cancels the run it superseded. Actions are pinned to `checkout@v7` and
+`setup-node@v7`, which are the current majors (verified against the releases
+API, not assumed). Cloudflare still owns the deploy; CI is only a guard.
+
+**PDF is still untested, EPUB still needs a workaround.** `pandoc` and
+`mermaid-filter` are installed on this machine, but Chromium is not usable
+under the sandbox and `weasyprint` is not installed at all, so `make pdf` has
+never run end to end. Nothing in the repository changed for either.
+
+## 15. The icon package (research only, 2026-12-10)
+
+The footer's `github`, `twitter` and `linkedin` come from `lucide-static`, which
+sits at 0.563 because 1.x dropped brand icons entirely: at 1.89.0
+`icon-nodes.json` holds 2181 icons, none of them those three, and
+`icons/github.svg` is a 404. `mail` and the eight other icons the site uses
+(`menu`, `x`, `moon`, `sun`, `star`, `pen-tool`, `sticky-note`) are unaffected.
+
+The constraint is bigger than the footer: the `{% lucide %}` shortcode is used
+for **11** icons, four in the footer and seven elsewhere, so a replacement has
+to cover all of them or alias them.
+
+Candidates, verified against the registry and unpkg on 2026-12-10:
+
+| package | latest | license | dl/wk | unpacked | brands | style | drop-in |
+|---|---|---|---|---|---|---|---|
+| `lucide-static` (pinned) | 0.563.0 | ISC | 2.5M | 42 MB | yes | stroke 2/24 | it is the source |
+| `lucide-static` | 1.89.0 | ISC | — | 60 MB | **no** | stroke 2/24 | same data, brands gone |
+| `@tabler/icons` | 3.56.0 | MIT | 6.8M | 12.6 MB | yes | stroke 2/24 | **yes**, same node tuple shape |
+| `@iconify-json/lucide` | 1.2.165 | ISC | 1.9M | 0.7 MB | yes | stroke 2/24 | no, body strings |
+| `@iconify-json/tabler` | 1.2.50 | MIT | 353k | 2.4 MB | yes | stroke 2/24 | no, body strings |
+| `feather-icons` | 4.29.2 | MIT | 306k | 0.6 MB | yes | stroke 2/24 | partial, unmaintained since 2024-05 |
+| `simple-icons` | 16.40.0 | CC0 | 3.0M | 16 MB | github only | filled | no |
+| `bootstrap-icons` | 1.13.2 | MIT | 1.2M | 3.0 MB | yes | filled, 16px | no |
+| `iconoir` | 7.12.2 | MIT | 69k | 7.1 MB | yes | stroke **1.5**/24 | no |
+| `@primer/octicons` | 19.43.0 | MIT | 591k | 1.5 MB | github only | filled | no |
+| `@fortawesome/free-brands-svg-icons` | 7.3.1 | CC-BY-4.0 AND MIT | 1.5M | 2.5 MB | yes | filled, 512 grid | no |
+
+**Recommendation, if this is worth changing at all:** `@tabler/icons`, importing
+`tabler-nodes-outline.json`. It is the same `{name: [["path", {d}]]}` data the
+shortcode already renders, so `createSvg()` needs no change, and `brand-github`,
+`brand-twitter`, `brand-linkedin` are there in the 24×24 stroke-2 language of
+the rest. Two wrinkles: `pen-tool` and `sticky-note` do not exist under those
+names (closest: `writing`, `note`), and `brand-linkedin` is the *boxed* mark
+rather than lucide's bare "in", so LinkedIn changes shape while GitHub, Twitter
+and mail only change by a hair. Install drops from 42 MB to 12.6 MB.
+
+**Cheapest option, zero visual change:** `@iconify-json/lucide` (0.7 MB) still
+carries all eleven names including the brands. It returns pre-rendered
+`<g>…</g>` body strings instead of node tuples, so the shortcode needs a branch,
+and it is a bet: the brands are there because the Iconify mirror lags upstream
+lucide, and a regeneration can drop them.
+
+Nothing here has been changed; the dependency stays at 0.563.0.
