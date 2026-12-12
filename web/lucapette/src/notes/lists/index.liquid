@@ -2,6 +2,9 @@
 layout: section.liquid
 title: Lists
 permalink: /notes/lists/
+description: Things that do not make a blog post, but are still worth sharing.
+icon: list
+theme: theme-list
 ---
 <p>
   Inspired by <a href="https://lists.eatonphil.com/">Phil Eaton's</a> lists, I've decided to start my own. He's right,
@@ -10,4 +13,4 @@ permalink: /notes/lists/
 <p>These notes will probably be even more random than the rest.</p>
 
 {% assign category = collections.notesByCategory.lists %}
-{% include 'feed.liquid', items: category.notes, showTags: true %}
+{% include 'feed.liquid', items: category.notes, showDescription: true, showTags: true %}
