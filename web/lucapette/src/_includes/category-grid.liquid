@@ -1,0 +1,20 @@
+<div class="category-grid">
+  {% for category in noteCategories %}
+    {% assign grouped = collections.notesByCategory[category.slug] %}
+    {% assign count = grouped.notes | size %}
+    <a class="category-tile {{ category.theme }}" href="/notes/{{ category.slug }}/">
+      <span class="category-tile-icon" aria-hidden="true">{% lucide category.icon %}</span>
+      <span class="category-tile-body">
+        <span class="category-tile-title">{{ category.title }}</span>
+        <span class="category-tile-summary">{{ category.summary }}</span>
+      </span>
+      <span class="category-tile-count">
+        {%- if count == 1 -%}
+          1 entry
+        {%- else -%}
+          {{ count }} entries
+        {%- endif -%}
+      </span>
+    </a>
+  {% endfor %}
+</div>
