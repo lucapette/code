@@ -1,6 +1,6 @@
 import { CollectionItem } from "./index";
 import { formatDate } from "../_filters/date";
-import { readingTime } from "../_filters/reading";
+import { wordCount } from "../_filters/words";
 
 export function writings(collectionApi: {
   getFilteredByGlob: (path: string) => CollectionItem[];
@@ -23,7 +23,7 @@ export function writingsByYear(collectionApi: {
       description: string;
       fileSlug: string;
       formattedDate: string;
-      readingTime: string;
+      words: string;
       tags: string[];
     }[]
   > = {};
@@ -47,7 +47,7 @@ export function writingsByYear(collectionApi: {
       description: (article.data.description as string) || "",
       fileSlug: article.fileSlug,
       formattedDate: formatDate(article.date),
-      readingTime: readingTime(article.data.page?.rawInput),
+      words: wordCount(article.data.page?.rawInput),
       tags: tags as string[],
     });
   });

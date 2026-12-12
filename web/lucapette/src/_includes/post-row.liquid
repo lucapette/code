@@ -8,12 +8,12 @@
   {% assign item_date = item.date | formatDate %}
 {% endif %}
 {% assign item_datetime = item.date | dateToRfc3339 %}
-{% assign item_reading = item.readingTime %}
+{% assign item_words = item.words %}
 
-{% unless item_reading %}
+{% unless item_words %}
   {% assign raw_input = item.data.page.rawInput %}
   {% if raw_input %}
-    {% assign item_reading = raw_input | readingTime %}
+    {% assign item_words = raw_input | wordCount %}
   {% endif %}
 {% endunless %}
 
@@ -56,9 +56,9 @@
             {{- item_date -}}
           </time>
         {% endif %}
-        {% if item_reading %}
+        {% if item_words %}
           <span class="meta-dot" aria-hidden="true">·</span>
-          <span>{{ item_reading }}</span>
+          <span>{{ item_words }}</span>
         {% endif %}
       {% endif %}
       {% if showTags %}

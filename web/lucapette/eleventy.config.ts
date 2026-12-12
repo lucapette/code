@@ -3,7 +3,7 @@ import { IdAttributePlugin } from "@11ty/eleventy";
 import { formatDate, dateToRfc3339 } from "./src/_filters/date.js";
 import { asset } from "./src/_filters/asset.js";
 import { slug } from "./src/_filters/slug.js";
-import { readingTime } from "./src/_filters/reading.js";
+import { wordCount } from "./src/_filters/words.js";
 import { visualTheme, visualIcon, visualLabel } from "./src/_filters/visual.js";
 import {
   writings,
@@ -54,7 +54,7 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addFilter("asset", asset);
   eleventyConfig.addFilter("slug", slug);
   eleventyConfig.addFilter("redirectsFile", redirectsFile);
-  eleventyConfig.addFilter("readingTime", readingTime);
+  eleventyConfig.addFilter("wordCount", wordCount);
   eleventyConfig.addFilter("visualTheme", visualTheme);
   eleventyConfig.addFilter("visualIcon", visualIcon);
   eleventyConfig.addFilter("visualLabel", visualLabel);

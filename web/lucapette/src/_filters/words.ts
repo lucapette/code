@@ -1,4 +1,4 @@
-const WORDS_PER_MINUTE = 220;
+const WORD_FORMAT = new Intl.NumberFormat("en-US");
 
 function plainText(content: string): string {
   return content
@@ -14,14 +14,20 @@ function plainText(content: string): string {
     .trim();
 }
 
-export function wordCount(content: string | undefined): number {
-  if (!content) return 0;
+function countWords(content: string): number {
   return plainText(content).split(" ").filter(Boolean).length;
 }
 
-export function readingTime(content: string | undefined): string {
-  const words = wordCount(content);
+/**
+ * Count the words in an article and return a display-ready label, because
+ * people read at very different speeds.
+ */
+export function wordCount(content: string | undefined): string {
+  if (!content) return "";
+
+  const words = countWords(content);
   if (words === 0) return "";
-  const minutes = Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
-  return `${minutes} min read`;
+
+  const label = words === 1 ? "word" : "words";
+  return `${WORD_FORMAT.format(words)} ${label}`;
 }

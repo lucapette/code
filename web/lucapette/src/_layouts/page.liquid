@@ -19,7 +19,7 @@ layout: base.liquid
 {% assign category = noteCategories | where: 'slug', category_slug | first %}
 {% assign theme = tags | visualTheme: title %}
 {% assign label = tags | visualLabel: title %}
-{% assign reading_time = content | readingTime %}
+{% assign word_count = page.rawInput | wordCount %}
 {% assign cover = covers[page.fileSlug] %}
 
 <article class="article{% if is_writing %} article--writing{% endif %}{% if is_note %} article--note{% endif %}{% if is_recipe %} article--recipe{% endif %} {{ theme }}">
@@ -37,9 +37,9 @@ layout: base.liquid
           <span class="meta-dot" aria-hidden="true">·</span>
           <time datetime="{{ date | dateToRfc3339 }}">{{ date | formatDate }}</time>
         {% endif %}
-        {% if reading_time %}
+        {% if word_count %}
           <span class="meta-dot" aria-hidden="true">·</span>
-          <span>{{ reading_time }}</span>
+          <span>{{ word_count }}</span>
         {% endif %}
       </div>
     {% endif %}
