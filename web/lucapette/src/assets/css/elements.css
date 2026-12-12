@@ -140,25 +140,30 @@ main {
 .site-brand {
   flex: 0 0 auto;
   margin-right: auto;
-  color: var(--text-strong);
-  font-family: var(--font-family-primary);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.17em;
+  color: transparent;
+  font-family: "Archivo Black", var(--font-family-ui), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.005em;
   line-height: 1;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-}
-
-.site-brand::after {
-  content: ".";
-  margin-left: 0.1em;
-  color: var(--accent-color);
+  background-image: linear-gradient(
+    180deg,
+    light-dark(#e8b86f, #ffe5ae) 0%,
+    light-dark(#c06f45, #efa579) 58%,
+    light-dark(#8f422a, #d47958) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(2px 2px 0 light-dark(#5e2d1d, #4a3038));
+  transform: translateY(-1px);
 }
 
 .site-brand:hover {
-  color: var(--accent-color);
+  color: transparent;
+  filter: brightness(1.08) drop-shadow(2px 2px 0 light-dark(#5e2d1d, #4a3038));
 }
 
 .site-nav ul {
