@@ -1,10 +1,21 @@
 ---
 layout: base.liquid
 ---
-<article>
-  <header>
+<article class="section-page">
+  <header class="page-header {{ theme }}">
+    {% if icon %}
+      <span class="page-header-icon" aria-hidden="true">{% lucide icon %}</span>
+    {% endif %}
+    {% if kicker %}
+      <p class="kicker">{{ kicker }}</p>
+    {% endif %}
     <h1>{{ title }}</h1>
+    {% if description %}
+      <p class="page-lede">{{ description }}</p>
+    {% endif %}
   </header>
 
-  {{ content }}
+  <div class="page-content">
+    {{ content }}
+  </div>
 </article>
