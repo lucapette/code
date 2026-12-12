@@ -1,4 +1,3 @@
-/* remove next two, inline styles */
 .has-text-weight-bold {
   font-weight: 700;
 }
@@ -7,105 +6,251 @@
   font-style: italic;
 }
 
-.feed-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.625rem;
+.content {
+  max-width: var(--content-width);
+  margin-right: auto;
+  margin-left: auto;
 }
 
-.feed-title .lucide-icon {
-  width: 1.25rem;
-  height: 1.25rem;
+.content > *:first-child {
+  margin-top: 0;
 }
 
-.feed-title.writing-icon .lucide-icon {
-  color: var(--blue);
+.content h1,
+.content h2,
+.content h3,
+.content h4,
+.content h5,
+.content h6 {
+  scroll-margin-top: 6rem;
+  text-wrap: balance;
 }
 
-.feed-title.notes-icon .lucide-icon {
-  color: var(--orange);
+.content h1 {
+  margin-bottom: 0.5em;
+  font-size: 2em;
 }
 
-.feed-title.highlights-icon .lucide-icon {
-  color: var(--yellow);
+.content h1:not(:first-child) {
+  margin-top: 1.4em;
 }
 
-ul.feed {
-  padding: 0;
-  /* The rows bleed by their own horizontal padding so their text lines up with
-     the heading above them, which the padding would otherwise inset. */
-  margin-block: 0;
-  margin-inline: -0.75rem;
-  list-style: none;
+.content h2 {
+  margin-bottom: 0.55em;
+  font-size: 1.6em;
 }
 
-ul.feed li.entry {
-  display: flex;
-  gap: 0.5rem;
-  padding: 0.7rem 0.75rem;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border-color);
-  transition: background-color 0.15s ease;
+.content h2:not(:first-child) {
+  margin-top: 2.1em;
 }
 
-ul.feed li.entry:hover {
-  background-color: var(--hover-bg);
+.content h3 {
+  margin-bottom: 0.6em;
+  font-size: 1.28em;
 }
 
-ul.feed li.entry:last-child {
-  border-bottom: none;
+.content h3:not(:first-child) {
+  margin-top: 1.8em;
 }
 
-/* The row is no longer a link on its own: the tags inside it have to be
-   real links, and a link cannot live inside a link. */
-ul.feed li a.entry-link {
-  flex: 1 1 auto;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.content h4 {
+  margin-bottom: 0.7em;
+  font-size: 1.12em;
 }
 
-ul.feed li .entry-details {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex: 0 0 auto;
-  font-size: small;
-  color: var(--text-color);
+.content h4:not(:first-child) {
+  margin-top: 1.6em;
 }
 
-/* Year and category headings introduce a list the way a .feed-title does, but
-   they live in the article rather than in a section of their own. */
-.year {
-  margin-top: 2.5rem;
-  margin-bottom: 0.625rem;
+.content h5 {
+  margin-bottom: 0.8em;
+  font-size: 1.02em;
 }
 
-/* "See also" already has a rule above it doing the separating. */
-h3.year {
-  margin-top: 1.25rem;
+.content h5:not(:first-child) {
+  margin-top: 1.5em;
+}
+
+.content h6 {
+  margin-bottom: 1em;
+  font-size: 1em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.content h6:not(:first-child) {
+  margin-top: 1.5em;
+}
+
+.content p:not(:last-child),
+.content dl:not(:last-child),
+.content ol:not(:last-child),
+.content ul:not(:last-child),
+.content blockquote:not(:last-child),
+.content pre:not(:last-child),
+.content table:not(:last-child) {
+  margin-bottom: 1.15em;
+}
+
+.content p {
+  line-height: 1.72;
+}
+
+.article--writing .content > p:first-of-type {
+  color: var(--text-strong);
+  font-size: 1.16em;
+  line-height: 1.6;
+}
+
+.content a {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link-color) 38%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.content a:hover {
+  color: var(--accent-color);
+  text-decoration-color: currentColor;
+}
+
+.content ul {
+  margin-top: 0.75em;
+  margin-left: 1.4em;
+  list-style: disc outside;
+}
+
+.content ul li ul {
+  margin-top: 0;
+  margin-left: 1em;
+  list-style: circle outside;
+}
+
+.content ol {
+  margin-top: 0.75em;
+  margin-left: 1.4em;
+  padding-left: 0;
+  list-style: decimal outside;
+}
+
+.content ol li ol {
+  margin-top: 0;
+  margin-left: 1em;
+  list-style: lower-alpha outside;
+}
+
+.content li + li {
+  margin-top: 0.45em;
+}
+
+.content li::marker {
+  color: var(--accent-color);
+}
+
+.content li > p:not(:last-child) {
+  margin-bottom: 0.25em;
+}
+
+.content blockquote {
+  position: relative;
+  margin: 1.6em 0;
+  padding: 1.1rem 1.35rem 1.1rem 3rem;
+  border-left: 3px solid var(--accent-color);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background-color: var(--blockquote-bg);
+  font-style: italic;
+}
+
+.content blockquote::before {
+  content: "“";
+  position: absolute;
+  top: 0.15rem;
+  left: 0.75rem;
+  color: var(--accent-color);
+  font-family: var(--font-family-primary), serif;
+  font-size: 2.8rem;
+  font-style: normal;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.content blockquote p {
+  line-height: 1.6;
+}
+
+.content blockquote p:not(:last-child) {
+  margin-bottom: 0.6em;
+}
+
+.content blockquote em {
+  color: inherit;
+  font-weight: 400;
+}
+
+.content figure {
+  margin: 1.75em 0;
+}
+
+.content figure img,
+.content > img,
+.content p > img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.content figcaption {
+  margin-top: 0.55rem;
+  color: var(--text-muted);
+  font-family: var(--font-family-ui), sans-serif;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.content hr {
+  margin: 2.5em 0;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  white-space: pre;
+  word-wrap: normal;
+}
+
+p code {
+  padding: 0.14em 0.35em;
+  border-radius: 4px;
+  background-color: var(--code-bg);
+  color: var(--text-strong);
+  font-size: 0.88em;
+  font-weight: 500;
 }
 
 .highlight {
-  margin-bottom: 1em;
+  position: relative;
+  margin-bottom: 1.3em;
+}
+
+.highlight pre {
+  border-radius: var(--radius);
 }
 
 .copy-code {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  border-radius: var(--radius);
-  user-select: none;
-  background: light-dark(var(--black-quad), var(--white-ter));
-  color: light-dark(var(--white), var(--black));
-  border: none;
-  padding: 4px 8px;
-  font-size: 12px;
-  cursor: pointer;
+  top: 0.5rem;
+  right: 0.5rem;
   z-index: 10;
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: 4px;
+  background: light-dark(rgb(46 52 64 / 0.9), rgb(231 223 210 / 0.9));
+  color: light-dark(var(--white-ter), var(--black));
+  font-family: var(--font-family-ui), sans-serif;
+  font-size: 0.7rem;
+  cursor: pointer;
   opacity: 0;
   transition: opacity 0.2s ease;
 }
@@ -119,172 +264,29 @@ pre[class*="language-"] {
   position: relative;
 }
 
-.highlight pre {
-  border-radius: var(--radius);
-}
-
-.highlight,
-pre {
-  position: relative;
-}
-
-h4.subtitle {
-  font-size: 1em;
-}
-
-.content h1 {
-  font-size: 2em;
-  margin-bottom: 0.5em;
-}
-
-.content h1:not(:first-child) {
-  margin-top: 1em;
-}
-
-.content h2 {
-  font-size: 1.75em;
-  margin-bottom: 0.5714em;
-}
-
-.content h2:not(:first-child) {
-  margin-top: 1.1428em;
-}
-
-.content h3 {
-  font-size: 1.5em;
-  margin-bottom: 0.6666em;
-}
-
-.content h3:not(:first-child) {
-  margin-top: 1.3333em;
-}
-
-.content h4:not(:first-child) {
-  margin-top: 1.6em;
-}
-
-.content h5:not(:first-child) {
-  margin-top: 1.7778em;
-}
-
-.content h6:not(:first-child) {
-  margin-top: 2em;
-}
-
-.content h4 {
-  font-size: 1.25em;
-  margin-bottom: 0.8em;
-}
-
-.content h5 {
-  font-size: 1.125em;
-  margin-bottom: 0.8888em;
-}
-
-.content h6 {
-  font-size: 1em;
-  margin-bottom: 1em;
-}
-
-.content p:not(:last-child),
-.content dl:not(:last-child),
-.content ol:not(:last-child),
-.content ul:not(:last-child),
-.content blockquote:not(:last-child),
-.content pre:not(:last-child),
-.content table:not(:last-child) {
-  margin-bottom: 1em;
-}
-
-.content h1,
-.content h2,
-.content h3,
-.content h4,
-.content h5,
-.content h6 {
-  color: var(--text-color);
-  text-wrap: balance;
-}
-
-.content blockquote {
-  background-color: var(--blockquote-bg);
-  border-left: 8px solid var(--white-ter);
-  border-radius: var(--radius);
-  padding: 1rem;
-  font-style: italic;
-}
-
-.content ul {
-  list-style: disc outside;
-  margin-left: 2em;
-  margin-top: 1em;
-}
-
-.content ul li ul {
-  list-style: circle outside;
-  margin-left: 1em;
-  margin-top: 0;
-}
-
-.content ol {
-  list-style: decimal outside;
-  margin-left: 2em;
-  margin-top: 1em;
-  padding-left: 0;
-}
-
-.content ol li ol {
-  list-style: lower-alpha outside;
-  margin-left: 1em;
-  margin-top: 0;
-}
-
-.content li + li {
-  margin-top: 0.4em;
-}
-
-/* A second paragraph inside an item (a link, then its description, in the list
-   notes) continues that item, so it has to sit closer to it than the next item
-   does. */
-.content li > p:not(:last-child) {
-  margin-bottom: 0.25em;
-}
-
-.content p {
-  text-wrap: pretty;
-}
-
-pre {
-  overflow-x: auto;
-  padding: 1.25em 1.5em;
-  white-space: pre;
-  word-wrap: normal;
-  max-width: 100%;
-}
-
-p code {
-  background-color: var(--code-bg);
-  color: light-dark(var(--black), var(--white));
-  font-size: 0.9em;
-  font-weight: 700;
-  padding: 0.25em;
-  border-radius: var(--radius);
+@media (hover: none) {
+  .copy-code {
+    opacity: 0.85;
+  }
 }
 
 .message {
+  margin: 1.75em 0;
   border-radius: var(--radius);
-  margin-bottom: 1.5rem;
-  font-size: 1rem;
+  background-color: var(--message-bg);
+  font-size: 0.95rem;
 }
 
 .message .message-body {
-  padding: 1em 1.5em;
+  padding: 1em 1.35em;
+  border-left: 4px solid var(--border-strong);
   border-radius: var(--radius);
-  border-style: solid;
-  border-width: 0 0 0 6px;
-  border-color: var(--white-ter);
   background-color: var(--message-bg);
   color: var(--message-color);
+}
+
+.message .message-body > *:last-child {
+  margin-bottom: 0;
 }
 
 .message .message-body em,
@@ -293,33 +295,38 @@ p code {
 }
 
 .is-info .message-body {
-  border-color: var(--turquoise);
+  border-left-color: var(--turquoise);
   background-color: var(--info-bg);
-  color: var(--black);
+  color: var(--text-color);
 }
 
 .is-warning .message-body {
-  border-color: var(--yellow);
+  border-left-color: var(--amber);
   background-color: var(--warning-bg);
-  color: var(--black);
+  color: var(--text-color);
 }
 
-.accent,
-.dropcap {
-  background-image: linear-gradient(-90deg, var(--purple), var(--turquoise));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.accent {
+  background-image: linear-gradient(
+    120deg,
+    var(--accent-color),
+    var(--plum) 70%,
+    var(--sky)
+  );
   background-clip: text;
   color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .dropcap {
   float: left;
-  font-size: 6rem;
+  margin: 0.1em 0.1em 0.2em 0;
+  padding: 0.05em;
+  color: var(--accent-color);
+  font-size: 5.5rem;
   font-weight: 700;
   line-height: 1;
-  margin: 0.1em 0.1em 0.2em 0;
-  padding: 0.1em;
 }
 
 .dropcap:before,
@@ -334,55 +341,4 @@ p code {
 
 .dropcap:after {
   margin-bottom: -0.15em;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.content a {
-  color: light-dark(var(--black), var(--yellow));
-  text-decoration: underline;
-}
-
-.content a:hover {
-  color: var(--accent-color);
-}
-
-.tag {
-  color: var(--link-color);
-  white-space: nowrap;
-}
-
-.tag:hover {
-  color: var(--accent-color);
-}
-
-.tag-index {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 0.35rem 1.5rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.tag-index li {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.35rem 0;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.tag-index .tag-count {
-  color: var(--author-color);
-  font-size: small;
-}
-
-.all-tags {
-  margin-top: 2rem;
-  font-size: small;
 }
