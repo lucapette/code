@@ -3,6 +3,7 @@ title: Tomato Soup
 description: A spicy-sweet tomato soup perfect for winter evenings.
 tags:
   - soup
+servings: 4
 ---
 
 I invented this recipe after playing around with a few blog posts I found on tomato soups. I like that it's neither too

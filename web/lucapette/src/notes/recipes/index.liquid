@@ -2,8 +2,26 @@
 layout: section.liquid
 title: Recipes
 permalink: /notes/recipes/
+description: Recipes I have perfected over time.
+icon: soup
+theme: theme-food
 ---
-<p>I love cooking so here I'm noting down recipes I perfected over time.</p>
+<p>I love cooking, so here I'm noting down recipes I have perfected over time.</p>
 
 {% assign category = collections.notesByCategory.recipes %}
-{% include 'feed.liquid', items: category.notes, showTags: true %}
+<div class="recipe-grid">
+  {% for item in category.notes %}
+    <a class="recipe-card theme-food" href="{{ item.postUrl }}">
+      <span class="recipe-card-visual" aria-hidden="true">{% lucide "soup" %}</span>
+      <span class="recipe-card-body">
+        <span class="recipe-card-title">{{ item.title }}</span>
+        <span class="recipe-card-description">{{ item.description }}</span>
+        <span class="recipe-card-meta">
+          {% for tag in item.tags limit: 2 %}
+            #{{ tag }}
+          {% endfor %}
+        </span>
+      </span>
+    </a>
+  {% endfor %}
+</div>
