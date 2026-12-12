@@ -7,9 +7,14 @@
   margin: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 img,
@@ -42,4 +47,15 @@ ul {
   list-style-type: none;
   padding: 0;
   margin: 0;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
