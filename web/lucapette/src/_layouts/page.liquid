@@ -1,63 +1,147 @@
 ---
 layout: base.liquid
 ---
-{% assign showMeta = author or tags or date or page.url contains '/notes/' %}
-{% assign isNoteStyle = page.url contains '/notes/' %}
+{% assign is_writing = false %}
+{% assign is_note = false %}
+{% assign is_recipe = false %}
+{% if page.url contains '/writing/' %}
+  {% assign is_writing = true %}
+{% endif %}
+{% if page.url contains '/notes/' %}
+  {% assign is_note = true %}
+{% endif %}
+{% if page.url contains '/notes/recipes/' %}
+  {% assign is_recipe = true %}
+{% endif %}
 
-<article>
-  <header>
+{% assign url_parts = page.url | split: '/' %}
+{% assign category_slug = url_parts[2] %}
+{% assign category = noteCategories | where: 'slug', category_slug | first %}
+{% assign theme = tags | visualTheme: title %}
+{% assign label = tags | visualLabel: title %}
+{% assign reading_time = content | readingTime %}
+{% assign cover = covers[page.fileSlug] %}
+
+<article class="article{% if is_writing %} article--writing{% endif %}{% if is_note %} article--note{% endif %}{% if is_recipe %} article--recipe{% endif %} {{ theme }}">
+  <header class="article-header">
+    {% if is_writing or is_note %}
+      <div class="article-kicker">
+        {% if is_writing %}
+          <a href="/writing/">Writing</a>
+        {% else %}
+          <a href="/notes/">Notes</a>
+          <span aria-hidden="true">/</span>
+          <a href="/notes/{{ category_slug }}/">{{ category.title | default: category_slug | capitalize }}</a>
+        {% endif %}
+        {% if date %}
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <time datetime="{{ date | dateToRfc3339 }}">{{ date | formatDate }}</time>
+        {% endif %}
+        {% if reading_time %}
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>{{ reading_time }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+
     <h1 class="title">{{ title }}</h1>
     {% if description %}
       <p class="subtitle">{{ description }}</p>
     {% endif %}
 
-    {% if showMeta %}
-      <nav class="meta">
-        <div class="left">
-          <p>
-            {% if author %}
-              By {{ author -}}
-              <br>
-            {% endif %}
+    {% if tags %}
+      <div class="tags">
+        {% for tag in tags %}
+          <a class="tag" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
 
-            {% if tags %}
-              Published in
-            {% endif %}
+    {% if is_recipe %}
+      <div class="recipe-meta">
+        {% if servings %}
+          <span class="recipe-meta-item">{% lucide "users" %} Serves {{ servings }}</span>
+        {% endif %}
+        {% if time %}
+          <span class="recipe-meta-item">
+            {%- lucide "clock" %}
+            {{ time -}}
+          </span>
+        {% endif %}
+        <button class="button button-ghost print-button" type="button" data-print-recipe>
+          {% lucide "printer" %} Print recipe
+        </button>
+      </div>
+    {% endif %}
 
-            {% if tags %}
-              {% for tag in tags %}
-                <a href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
-                {%- unless forloop.last %}, {% endunless %}
-              {% endfor %}
-            {% endif %}
-
-            {% if date %}
-              in {{ date | formatDate }}
-            {% endif %}
-
-            {% if isNoteStyle %}
-              {% assign parts = page.url | split: '/' %}
-              in <a href="/notes/{{ parts[2] }}/">{{ parts[2] | capitalize }}</a>
-            {% endif %}
-          </p>
-        </div>
-      </nav>
-      <hr>
+    {% if is_writing or is_recipe %}
+      <div class="article-visual">
+        {% include 'post-visual.liquid',
+          slug: page.fileSlug,
+          tags: tags,
+          title: title,
+          label: label,
+          showLabel: true,
+          eager: true,
+          sizes: '(max-width: 767px) 100vw, 760px'
+        %}
+      </div>
     {% endif %}
   </header>
 
   <section class="content">
     {{ content }}
   </section>
+
+  {% if is_writing %}
+    {% assign related = collections.relatedWritings[page.url] %}
+    <footer class="article-footer">
+      {% if related %}
+        <aside class="related">
+          <div class="section-heading">
+            <h2>Keep reading</h2>
+            <a href="/writing/">All writing {% lucide "arrow-up-right" %}</a>
+          </div>
+          <div class="post-grid post-grid--two">
+            {% for item in related limit: 2 %}
+              {% include 'post-card.liquid', item: item %}
+            {% endfor %}
+          </div>
+        </aside>
+      {% endif %}
+      <p class="article-signoff">
+        Thanks for reading. If you want to say hi, <a href="mailto:ciao@lucapette.me">send me an email</a>.
+      </p>
+    </footer>
+  {% endif %}
+
+  {% if is_note %}
+    {% assign group = collections.notesByCategory[category_slug] %}
+    <footer class="article-footer">
+      {% if group.notes.size > 1 %}
+        <aside class="related">
+          <div class="section-heading">
+            <h2>More in {{ category.title | default: category_slug | capitalize }}</h2>
+            <a href="/notes/{{ category_slug }}/">See all {% lucide "arrow-up-right" %}</a>
+          </div>
+          <ul class="post-list">
+            {% for note in group.notes limit: 6 %}
+              {% unless note.postUrl == page.url %}
+                {% include 'post-row.liquid', item: note, compact: true %}
+              {% endunless %}
+            {% endfor %}
+          </ul>
+        </aside>
+      {% endif %}
+      <p class="article-signoff"><a href="/notes/">Browse all notes</a>.</p>
+    </footer>
+  {% endif %}
+
+  {% unless is_writing or is_note %}
+    <footer class="article-footer">
+      <p class="article-signoff">
+        <a href="/">Back home</a>
+      </p>
+    </footer>
+  {% endunless %}
 </article>
-
-{% assign related = collections.relatedWritings[page.url] %}
-{% if related %}
-  <aside>
-    <hr>
-    <h3 class="year">See also</h3>
-    {% include 'feed.liquid', items: related, showDate: true %}
-  </aside>
-{% endif %}
-
-{% include 'copy-code.liquid' %}
