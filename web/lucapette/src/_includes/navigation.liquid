@@ -1,11 +1,25 @@
-<header>
-  <nav aria-label="Main navigation">
-    <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    {% assign section = page.url | split: '/' | shift | first %}
+    {% assign is_recipes = false %}
+    {% if page.url contains '/notes/recipes/' %}
+      {% assign is_recipes = true %}
+    {% endif %}
+
+    <a class="site-brand" href="/" aria-label="Luca Pette, home"> Luca<span>Pette</span> </a>
+
+    <button
+      id="mobile-menu-toggle"
+      class="mobile-menu-toggle"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+    >
       <span class="menu-icon" aria-hidden="true">{% lucide "menu" %}</span>
       <span class="close-icon" aria-hidden="true">{% lucide "x" %}</span>
     </button>
+
     <ul id="nav-menu">
-      {% assign section = page.url | split: '/' | shift | first %}
       <li>
         <a
           href="/"
@@ -27,10 +41,19 @@
       <li>
         <a
           href="/notes/"
-          {% if section == 'notes' %}
+          {% if section == 'notes' and is_recipes == false %}
             aria-current="page"
           {% endif %}
           >Notes</a
+        >
+      </li>
+      <li>
+        <a
+          href="/notes/recipes/"
+          {% if is_recipes %}
+            aria-current="page"
+          {% endif %}
+          >Recipes</a
         >
       </li>
       <li>
@@ -43,7 +66,8 @@
         >
       </li>
     </ul>
-    <button id="toggle">
+
+    <button id="toggle" class="theme-toggle">
       <span class="moon" aria-hidden="true">{% lucide "moon" %}</span>
       <span class="sun" aria-hidden="true">{% lucide "sun" %}</span>
       <span class="sr-only">toggle theme</span>
