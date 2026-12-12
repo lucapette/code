@@ -1,20 +1,38 @@
 :root {
-  --wrap-width: 680px;
-  --radius: 4px;
+  --wrap-width: 760px;
+  --content-width: 680px;
+  --radius: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
 
   --font-family-primary:
     "Iowan Old Style", "Palatino Linotype", "Charter", "Sitka Text", Palatino,
-    "Book Antiqua", Georgia;
-  --font-size-primary: 1.2em;
+    "Book Antiqua", Georgia, serif;
+  --font-family-ui:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
   --font-family-monospace:
-    ui-monospace, "Cascadia Code", "Source Code Pro", menlo, consola,
+    ui-monospace, "Cascadia Code", "Source Code Pro", menlo, consolas,
     "DejaVu Sans Mono";
-  --font-size-code: 0.9em;
-  --font-weight-normal: 500;
+  --font-size-primary: 1.15rem;
+  --font-size-code: 0.85em;
+  --font-size-small: 0.85rem;
+  --font-size-ui: 0.9rem;
+  --font-weight-normal: 400;
+  --line-height-body: 1.65;
+  --line-height-tight: 1.2;
 
-  --shadow-card: 0 4px 8px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
-  --shadow-image: 0 8px 24px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+  --space-1: 0.35rem;
+  --space-2: 0.65rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --space-6: 3.25rem;
 
-  --image-filter: brightness(0.8);
-  --book-cover-filter: brightness(1);
+  --shadow-card:
+    0 1px 2px rgb(45 38 29 / 0.05), 0 12px 30px -22px rgb(45 38 29 / 0.45);
+  --shadow-image: 0 18px 44px -24px rgb(45 38 29 / 0.5);
+  --shadow-lift: 0 18px 40px -24px rgb(45 38 29 / 0.5);
+
+  --book-cover-filter: none;
 }
