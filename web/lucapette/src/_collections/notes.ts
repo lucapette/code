@@ -20,7 +20,14 @@ function buildNotesByCategory(collectionApi: {
 
   const grouped: Record<
     string,
-    { postUrl: string; title: string; tags: string[]; author: string }[]
+    {
+      postUrl: string;
+      title: string;
+      description: string;
+      fileSlug: string;
+      tags: string[];
+      author: string;
+    }[]
   > = {};
 
   items.forEach((note) => {
@@ -40,6 +47,8 @@ function buildNotesByCategory(collectionApi: {
     grouped[category].push({
       postUrl: note.url,
       title: note.data.title as string,
+      description: (note.data.description as string) || "",
+      fileSlug: note.fileSlug,
       tags: tags as string[],
       author: (note.data.author as string) || "",
     });
@@ -59,7 +68,14 @@ type CollectionApi = {
 
 type CategoryNotes = {
   category: string;
-  notes: { postUrl: string; title: string; tags: string[]; author: string }[];
+  notes: {
+    postUrl: string;
+    title: string;
+    description: string;
+    fileSlug: string;
+    tags: string[];
+    author: string;
+  }[];
 };
 
 class NotesByCategory extends Array<CategoryNotes> {

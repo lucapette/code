@@ -3,6 +3,7 @@ import { IdAttributePlugin } from "@11ty/eleventy";
 import { formatDate, dateToRfc3339 } from "./src/_filters/date.js";
 import { asset } from "./src/_filters/asset.js";
 import { slug } from "./src/_filters/slug.js";
+import { readingTime } from "./src/_filters/reading.js";
 import {
   writings,
   writingsByYear,
@@ -52,6 +53,7 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addFilter("asset", asset);
   eleventyConfig.addFilter("slug", slug);
   eleventyConfig.addFilter("redirectsFile", redirectsFile);
+  eleventyConfig.addFilter("readingTime", readingTime);
 
   eleventyConfig.addPreprocessor("drafts", "md,liquid", drafts);
 

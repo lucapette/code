@@ -1,5 +1,6 @@
 import { CollectionItem } from "./index";
 import { formatDate } from "../_filters/date";
+import { readingTime } from "../_filters/reading";
 
 export function writings(collectionApi: {
   getFilteredByGlob: (path: string) => CollectionItem[];
@@ -16,7 +17,15 @@ export function writingsByYear(collectionApi: {
 
   const grouped: Record<
     string,
-    { postUrl: string; title: string; formattedDate: string; tags: string[] }[]
+    {
+      postUrl: string;
+      title: string;
+      description: string;
+      fileSlug: string;
+      formattedDate: string;
+      readingTime: string;
+      tags: string[];
+    }[]
   > = {};
   items.forEach((article) => {
     const date = new Date(article.date);
@@ -35,7 +44,10 @@ export function writingsByYear(collectionApi: {
     grouped[year].push({
       postUrl: article.url,
       title: article.data.title as string,
+      description: (article.data.description as string) || "",
+      fileSlug: article.fileSlug,
       formattedDate: formatDate(article.date),
+      readingTime: readingTime(article.data.page?.rawInput),
       tags: tags as string[],
     });
   });
