@@ -37,6 +37,7 @@ document.querySelectorAll("pre[class*='language-']").forEach((pre) => {
 
   const copyButton = document.createElement("button");
   copyButton.className = "copy-code";
+  copyButton.type = "button";
   copyButton.textContent = "copy";
 
   function copyingDone() {
@@ -50,8 +51,8 @@ document.querySelectorAll("pre[class*='language-']").forEach((pre) => {
     try {
       await navigator.clipboard.writeText(code.textContent || "");
       copyingDone();
-    } catch (err) {
-      console.error("Failed to copy:", err);
+    } catch (error) {
+      console.error("Failed to copy:", error);
     }
   });
 
