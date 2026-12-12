@@ -1,0 +1,34 @@
+{% assign visual_theme = tags | visualTheme: title %}
+{% assign visual_icon = tags | visualIcon: title %}
+{% assign visual_label = label %}
+{% unless visual_label %}
+  {% assign visual_label = tags | visualLabel: title %}
+{% endunless %}
+
+{% assign cover = covers[slug] %}
+{% if eager %}
+  {% assign image_loading = 'eager' %}
+{% else %}
+  {% assign image_loading = 'lazy' %}
+{% endif %}
+
+<div class="post-visual {{ visual_theme }}{% if cover %} post-visual--image{% endif %}">
+  {% if cover %}
+    <img
+      src="{{ cover.src }}"
+      srcset="{{ cover.srcset }}"
+      sizes="{{ sizes | default: '(max-width: 767px) 100vw, 50vw' }}"
+      width="{{ cover.width }}"
+      height="{{ cover.height }}"
+      alt=""
+      loading="{{ image_loading }}"
+      decoding="async"
+    >
+  {% else %}
+    <span class="post-visual-pattern" aria-hidden="true"></span>
+    <span class="post-visual-icon" aria-hidden="true">{% lucide visual_icon %}</span>
+    {% if showLabel %}
+      <span class="post-visual-label">{{ visual_label }}</span>
+    {% endif %}
+  {% endif %}
+</div>
