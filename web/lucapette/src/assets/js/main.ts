@@ -91,6 +91,10 @@ if (mobileMenuToggle && navMenu) {
   });
 }
 
+document.querySelectorAll("[data-print-recipe]").forEach((button) => {
+  button.addEventListener("click", () => window.print());
+});
+
 console.info(
   " 👋👋👋\n Grab the code here: https://github.com/lucapette/web/tree/main/main\n 👋👋👋",
 );
