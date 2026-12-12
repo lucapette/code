@@ -1,0 +1,71 @@
+{% assign item_url = item.url | default: item.postUrl %}
+{% assign item_title = item.title | default: item.data.title %}
+{% assign item_description = item.description | default: item.data.description %}
+{% assign item_tags = item.tags | default: item.data.tags %}
+{% assign item_slug = item.fileSlug | default: item.slug %}
+{% assign item_date = item.formattedDate %}
+{% if item_date == null %}
+  {% assign item_date = item.date | formatDate %}
+{% endif %}
+{% assign item_datetime = item.date | dateToRfc3339 %}
+{% assign item_reading = item.readingTime %}
+
+{% unless item_reading %}
+  {% assign raw_input = item.data.page.rawInput %}
+  {% if raw_input %}
+    {% assign item_reading = raw_input | readingTime %}
+  {% endif %}
+{% endunless %}
+
+{% assign is_note = false %}
+{% assign category_slug = '' %}
+{% if item_url contains '/notes/' %}
+  {% assign is_note = true %}
+  {% assign url_parts = item_url | split: '/' %}
+  {% assign category_slug = url_parts[2] %}
+  {% assign category = noteCategories | where: 'slug', category_slug | first %}
+{% endif %}
+
+{% assign theme = item_tags | visualTheme: item_title %}
+{% assign label = item_tags | visualLabel: item_title %}
+{% if is_note and category %}
+  {% assign label = category.title %}
+{% endif %}
+
+<li class="post-row {{ theme }}{% if compact %} post-row--compact{% endif %}">
+  <div class="post-row-visual" aria-hidden="true">
+    {% include 'post-visual.liquid', slug: item_slug, tags: item_tags, title: item_title, label: label, sizes: '96px' %}
+  </div>
+  <div class="post-row-body">
+    <a class="post-row-title" href="{{ item_url }}">{{ item_title }}</a>
+    {% if showDescription and item_description %}
+      <p class="post-row-description">{{ item_description }}</p>
+    {% endif %}
+    <p class="post-row-meta">
+      {% if is_note %}
+        {% if category %}
+          <span class="post-row-category">{{ category.title }}</span>
+        {% endif %}
+      {% else %}
+        {% if item_date %}
+          <time
+            {% if item_datetime %}
+              datetime="{{ item_datetime }}"
+            {% endif %}
+          >
+            {{- item_date -}}
+          </time>
+        {% endif %}
+        {% if item_reading %}
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>{{ item_reading }}</span>
+        {% endif %}
+      {% endif %}
+      {% if showTags %}
+        {% for tag in item_tags limit: 2 %}
+          <a class="tag" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
+        {% endfor %}
+      {% endif %}
+    </p>
+  </div>
+</li>

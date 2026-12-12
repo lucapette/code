@@ -1,28 +1,5 @@
-<ul class="feed">
+<ul class="post-list">
   {% for item in items limit: limit %}
-    {% assign url = item.url | default: item.postUrl %}
-    {% assign title = item.title | default: item.data.title %}
-    <li class="entry">
-      <a class="entry-link" href="{{ url }}">
-        <span class="title">{{ title }}</span>
-      </a>
-      {% if showDate or showTags %}
-        <span class="entry-details">
-          {% if showDate %}
-            {% if item.formattedDate %}
-              <span class="date">{{ item.formattedDate }}</span>
-            {% elsif item.date %}
-              <span class="date">{{ item.date | formatDate }}</span>
-            {% endif %}
-          {% endif %}
-          {% if showTags %}
-            {% assign tags = item.tags | default: item.data.tags %}
-            {% for tag in tags limit: 2 %}
-              <a class="tag" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
-            {% endfor %}
-          {% endif %}
-        </span>
-      {% endif %}
-    </li>
+    {% include 'post-row.liquid', item: item, showTags: showTags, showDescription: showDescription, compact: compact %}
   {% endfor %}
 </ul>

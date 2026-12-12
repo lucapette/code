@@ -1,0 +1,65 @@
+{% assign item_url = item.url | default: item.postUrl %}
+{% assign item_title = item.title | default: item.data.title %}
+{% assign item_description = item.description | default: item.data.description %}
+{% assign item_tags = item.tags | default: item.data.tags %}
+{% assign item_slug = item.fileSlug | default: item.slug %}
+{% assign item_date = item.formattedDate %}
+{% if item_date == null %}
+  {% assign item_date = item.date | formatDate %}
+{% endif %}
+{% assign item_datetime = item.date | dateToRfc3339 %}
+{% assign item_reading = item.readingTime %}
+
+{% unless item_reading %}
+  {% assign raw_input = item.data.page.rawInput %}
+  {% if raw_input %}
+    {% assign item_reading = raw_input | readingTime %}
+  {% endif %}
+{% endunless %}
+
+{% assign is_note = false %}
+{% if item_url contains '/notes/' %}
+  {% assign is_note = true %}
+{% endif %}
+
+{% assign theme = item_tags | visualTheme: item_title %}
+{% assign label = item_tags | visualLabel: item_title %}
+
+<article class="post-card {{ theme }}">
+  <a class="post-card-link" href="{{ item_url }}">
+    {% include 'post-visual.liquid',
+      slug: item_slug,
+      tags: item_tags,
+      title: item_title,
+      label: label,
+      showLabel: true,
+      sizes: '(max-width: 767px) 100vw, 360px'
+    %}
+    <div class="post-card-body">
+      <p class="post-card-kicker">{{ label }}</p>
+      <h3 class="post-card-title">{{ item_title }}</h3>
+      {% if item_description %}
+        <p class="post-card-description">{{ item_description }}</p>
+      {% endif %}
+      <p class="post-card-meta">
+        {% if is_note %}
+          <span>Note</span>
+        {% else %}
+          {% if item_date %}
+            <time
+              {% if item_datetime %}
+                datetime="{{ item_datetime }}"
+              {% endif %}
+            >
+              {{- item_date -}}
+            </time>
+          {% endif %}
+          {% if item_reading %}
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>{{ item_reading }}</span>
+          {% endif %}
+        {% endif %}
+      </p>
+    </div>
+  </a>
+</article>
