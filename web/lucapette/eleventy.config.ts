@@ -4,12 +4,6 @@ import { formatDate, dateToRfc3339 } from "./src/_filters/date.js";
 import { asset } from "./src/_filters/asset.js";
 import { slug } from "./src/_filters/slug.js";
 import {
-  coverImageFilter,
-  coverImageWebp,
-  coverImageJpeg,
-  hasCover,
-} from "./src/_filters/coverImage.js";
-import {
   writings,
   writingsByYear,
   favouriteWritings,
@@ -58,10 +52,6 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addFilter("asset", asset);
   eleventyConfig.addFilter("slug", slug);
   eleventyConfig.addFilter("redirectsFile", redirectsFile);
-  eleventyConfig.addFilter("coverImage", coverImageFilter);
-  eleventyConfig.addFilter("coverImageWebp", coverImageWebp);
-  eleventyConfig.addFilter("coverImageJpeg", coverImageJpeg);
-  eleventyConfig.addFilter("hasCover", hasCover);
 
   eleventyConfig.addPreprocessor("drafts", "md,liquid", drafts);
 
