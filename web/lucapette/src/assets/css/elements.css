@@ -141,19 +141,24 @@ main {
   flex: 0 0 auto;
   margin-right: auto;
   color: var(--text-strong);
-  font-size: 1.2rem;
+  font-family: var(--font-family-primary);
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.17em;
+  line-height: 1;
+  text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.site-brand span {
-  margin-left: 0.28em;
+.site-brand::after {
+  content: ".";
+  margin-left: 0.1em;
   color: var(--accent-color);
 }
 
 .site-brand:hover {
-  color: var(--text-strong);
+  color: var(--accent-color);
 }
 
 .site-nav ul {

@@ -68,7 +68,8 @@
   }
 
   .site-brand {
-    font-size: 1.05rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
   }
 
   .mobile-menu-toggle {
