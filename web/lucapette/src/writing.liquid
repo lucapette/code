@@ -2,12 +2,30 @@
 layout: section.liquid
 title: Writing
 permalink: /writing/
+description: Long-form essays on software, engineering management, books, and writing.
+icon: pen-tool
+theme: theme-writing
 ---
-<section>
-  <p>Mostly long–form writing.</p>
-</section>
+{% assign latest_year = collections.writingsByYear | first %}
+{% assign earliest_year = collections.writingsByYear | last %}
+<p class="section-meta">{{ collections.writings | size }} essays, {{ earliest_year.year }}–{{ latest_year.year }}.</p>
+
+<nav class="year-nav" aria-label="Jump to year">
+  {% for yearGroup in collections.writingsByYear %}
+    <a href="#year-{{ yearGroup.year }}">{{ yearGroup.year }}</a>
+  {% endfor %}
+</nav>
 
 {% for yearGroup in collections.writingsByYear %}
-  <h2 class="year">{{ yearGroup.year }}</h2>
-  {% include 'feed.liquid', items: yearGroup.articles, showDate: true %}
+  <section class="archive-year" aria-labelledby="year-{{ yearGroup.year }}">
+    <h2 class="year" id="year-{{ yearGroup.year }}">
+      {{ yearGroup.year }}
+      <span class="year-count">{{ yearGroup.articles | size }}</span>
+    </h2>
+    <ul class="post-list">
+      {% for article in yearGroup.articles %}
+        {% include 'post-row.liquid', item: article %}
+      {% endfor %}
+    </ul>
+  </section>
 {% endfor %}
