@@ -187,12 +187,28 @@ main {
 
 .site-nav ul a:hover {
   color: var(--text-strong);
-  background-color: var(--background-soft);
+  background-color: transparent;
 }
 
 .site-nav ul a[aria-current="page"] {
-  color: var(--accent-color);
-  background-color: var(--accent-soft);
+  color: var(--text-strong);
+  background-color: transparent;
+  font-weight: 600;
+}
+
+.site-nav ul a[aria-current="page"] .nav-label {
+  position: relative;
+}
+
+.site-nav ul a[aria-current="page"] .nav-label::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.28rem;
+  left: 0;
+  height: 3px;
+  background-color: var(--accent-color);
+  box-shadow: 0 2px 0 light-dark(#7f3d27, #4a3038);
 }
 
 .theme-toggle,
