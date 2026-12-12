@@ -8,16 +8,30 @@ layout: base.liquid
 eleventyComputed:
   title: "{{ tag | capitalize }}"
 ---
-<section>
-  <h1>{{ title }}</h1>
-</section>
+{% assign posts = collections.tagPosts[tag] %}
+{% assign page_theme = tag | visualTheme %}
+{% assign icon = tag | visualIcon %}
 
-<section class="section">
-  {% if collections.tagPosts[tag] %}
-    {% include 'feed.liquid', items: collections.tagPosts[tag], showTags: true %}
-  {% else %}
-    <p>Nothing has this tag yet.</p>
+<article class="section-page">
+  <header class="page-header {{ page_theme }}">
+    <span class="page-header-icon" aria-hidden="true">{% lucide icon %}</span>
+    <p class="kicker">Tag</p>
+    <h1>#{{ tag }}</h1>
+    <p class="page-lede">
+      {%- if posts -%}
+        {{ posts.size }}
+        {% if posts.size == 1 %}entry{% else %}entries{% endif %} tagged with #{{ tag }}.
+      {%- else -%}
+        Nothing has this tag yet.
+      {%- endif -%}
+    </p>
+  </header>
+
+  {% if posts %}
+    {% include 'feed.liquid', items: posts, showDescription: true, showTags: true %}
   {% endif %}
-</section>
 
-<p class="all-tags"><a href="/tags/">Browse all tags</a></p>
+  <p class="all-tags">
+    <a href="/tags/">Browse all tags {% lucide "arrow-up-right" %}</a>
+  </p>
+</article>
