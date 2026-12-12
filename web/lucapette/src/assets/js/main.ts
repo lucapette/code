@@ -95,6 +95,30 @@ document.querySelectorAll("[data-print-recipe]").forEach((button) => {
   button.addEventListener("click", () => window.print());
 });
 
+const articleContent = document.querySelector<HTMLElement>(".article .content");
+
+if (articleContent) {
+  const progress = document.createElement("div");
+  progress.className = "reading-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+
+  const updateProgress = () => {
+    const rect = articleContent.getBoundingClientRect();
+    const start = rect.top + window.scrollY;
+    const end = start + articleContent.offsetHeight - window.innerHeight;
+    const ratio =
+      end > start
+        ? Math.min(Math.max((window.scrollY - start) / (end - start), 0), 1)
+        : 0;
+    progress.style.transform = `scaleX(${ratio})`;
+  };
+
+  updateProgress();
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+}
+
 console.info(
   " 👋👋👋\n Grab the code here: https://github.com/lucapette/web/tree/main/main\n 👋👋👋",
 );
