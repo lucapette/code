@@ -2,17 +2,22 @@
 layout: section.liquid
 title: Notes
 permalink: /notes/
+description: A collection of permanent notes about things I'm learning, books I'm reading, and food I'm cooking. I keep them in public so I can refer back to them when I need to.
+icon: notebook-pen
+theme: theme-list
 ---
-<section>
-  <p>
-    A collection of permanent notes about things I'm learning. I keep them in public so I can refer back to them when I
-    need to.
-  </p>
-</section>
+<p class="section-meta">{{ collections.notes | size }} notes and recipes, organised in four shelves.</p>
 
-{% for group in collections.notesByCategory %}
-  <h2 class="year">
-    <a href="/notes/{{ group.category }}/">{{ group.category | capitalize }}</a>
-  </h2>
-  {% include 'feed.liquid', items: group.notes, showTags: true %}
-{% endfor %}
+{% include 'category-grid.liquid' %}
+
+<section class="notes-index" aria-labelledby="all-notes">
+  <div class="section-heading">
+    <h2 id="all-notes">All notes</h2>
+    <a href="/tags/">Browse by tag {% lucide "arrow-up-right" %}</a>
+  </div>
+  <ul class="post-list">
+    {% for item in collections.notes %}
+      {% include 'post-row.liquid', item: item, showDescription: true, showTags: true %}
+    {% endfor %}
+  </ul>
+</section>
