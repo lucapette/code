@@ -1,10 +1,6 @@
 <header class="site-header">
   <nav class="site-nav" aria-label="Main navigation">
     {% assign section = page.url | split: '/' | shift | first %}
-    {% assign is_recipes = false %}
-    {% if page.url contains '/notes/recipes/' %}
-      {% assign is_recipes = true %}
-    {% endif %}
 
     <a class="site-brand" href="/" aria-label="Luca Pette, home"> Luca<span>Pette</span> </a>
 
@@ -41,19 +37,10 @@
       <li>
         <a
           href="/notes/"
-          {% if section == 'notes' and is_recipes == false %}
+          {% if section == 'notes' %}
             aria-current="page"
           {% endif %}
           >Notes</a
-        >
-      </li>
-      <li>
-        <a
-          href="/notes/recipes/"
-          {% if is_recipes %}
-            aria-current="page"
-          {% endif %}
-          >Recipes</a
         >
       </li>
       <li>
