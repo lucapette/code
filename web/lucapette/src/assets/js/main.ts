@@ -1,10 +1,16 @@
 const toggle = document.getElementById("toggle");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function currentTheme(): "light" | "dark" {
+  const attribute = document.documentElement.getAttribute("data-theme");
+  if (attribute === "light" || attribute === "dark") return attribute;
+  return prefersDark.matches ? "dark" : "light";
+}
 
 if (toggle) {
-  toggle.addEventListener("click", function (e) {
-    e.preventDefault();
-    const newTheme =
-      localStorage.getItem("theme") === "light" ? "dark" : "light";
+  toggle.addEventListener("click", function (event) {
+    event.preventDefault();
+    const newTheme = currentTheme() === "light" ? "dark" : "light";
     localStorage.setItem("theme", newTheme);
     document.documentElement.style.setProperty("color-scheme", newTheme);
     document.documentElement.setAttribute("data-theme", newTheme);
