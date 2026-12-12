@@ -62,6 +62,7 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addPreprocessor("drafts", "md,liquid", drafts);
 
   eleventyConfig.addPassthroughCopy("./src/assets/img");
+  eleventyConfig.addPassthroughCopy("./src/assets/fonts");
   eleventyConfig.addPassthroughCopy("./src/assets/notes/reading");
 
   eleventyConfig.addWatchTarget("./src/assets/css/");

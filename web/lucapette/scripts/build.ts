@@ -50,6 +50,7 @@ export async function buildCss(): Promise<void> {
     minify: true,
     outdir: cssDistDir,
     entryNames: "main.min.[hash]",
+    external: ["/assets/fonts/*"],
   });
 
   fs.unlinkSync(tempFile);
