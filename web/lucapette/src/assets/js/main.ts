@@ -64,10 +64,30 @@ const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
 const navMenu = document.getElementById("nav-menu");
 
 if (mobileMenuToggle && navMenu) {
+  const closeMenu = () => {
+    navMenu.classList.remove("is-open");
+    mobileMenuToggle.setAttribute("aria-expanded", "false");
+  };
+
   mobileMenuToggle.addEventListener("click", function () {
     const isOpen = navMenu.classList.contains("is-open");
     navMenu.classList.toggle("is-open");
     mobileMenuToggle.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  navMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Node;
+    if (!navMenu.contains(target) && !mobileMenuToggle.contains(target)) {
+      closeMenu();
+    }
   });
 }
 
