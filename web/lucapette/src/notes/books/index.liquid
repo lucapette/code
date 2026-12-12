@@ -2,7 +2,9 @@
 layout: section.liquid
 title: Books
 permalink: /notes/books/
-description: Notes on books I've read
+description: Passages and thoughts from the books I read.
+icon: book-open
+theme: theme-books
 ---
 <p>
   I take a lot of notes about the books I read and I find myself often in a place where I'd like to share a particular
@@ -12,22 +14,22 @@ description: Notes on books I've read
 <div class="books-grid">
   {% assign category = collections.notesByCategory.books %}
   {% for item in category.notes %}
-    <a href="{{ item.postUrl }}">
-      <article class="book-card">
-        <div class="book-card-cover">
-          <img
-            src="/assets/notes/reading/{{ item.postUrl | split: '/' | last }}.jpg"
-            alt="Cover of {{ item.title }}"
-            loading="lazy"
-          >
-        </div>
-        <footer class="book-card-info">
-          <h3>{{ item.title }}</h3>
-          {% if item.author %}
-            <p class="book-card-author">{{ item.author }}</p>
-          {% endif %}
-        </footer>
-      </article>
+    <a class="book-card" href="{{ item.postUrl }}">
+      <span class="book-card-cover">
+        <img
+          src="/assets/notes/reading/{{ item.postUrl | split: '/' | last }}.jpg"
+          alt="Cover of {{ item.title }}"
+          loading="lazy"
+          width="300"
+          height="450"
+        >
+      </span>
+      <span class="book-card-info">
+        <span class="book-card-title">{{ item.title }}</span>
+        {% if item.author %}
+          <span class="book-card-author">{{ item.author }}</span>
+        {% endif %}
+      </span>
     </a>
   {% endfor %}
 </div>
