@@ -4,27 +4,81 @@ title: Home
 permalink: /
 description: Luca Pette's website
 ---
-<section class="hero" aria-label="Featured content">
-  <div class="description">
-    <h1>Hi, I'm Luca :)</h1>
-    <p>I'm an independent software developer. I use this website to share my writing.</p>
+<section class="hero" aria-label="Introduction">
+  <div class="hero-copy">
+    <p class="kicker">Essays, notes, and recipes</p>
+    <h1>Hi, I'm Luca <span class="hero-emoji">:)</span></h1>
+    <p class="hero-lede">
+      I'm an independent software developer. I use this website to share my writing, the books I read, and the things I
+      cook.
+    </p>
+    <ul class="hero-actions">
+      <li><a class="button button-primary" href="/writing/">Read the writing</a></li>
+      <li><a class="button button-ghost" href="/notes/">Browse notes</a></li>
+      <li>
+        <a class="hero-link" href="/notes/recipes/">Recipes {% lucide "arrow-up-right" %}</a>
+      </li>
+    </ul>
   </div>
-  <div class="decoration">
-    <figure class="me image">
-      {% image "assets/me.png", "Luca Pette", "(max-width: 600px) 128px, 800px", 128 %}
-    </figure>
-  </div>
+  <figure class="hero-portrait">
+    {% image "assets/me.png", "Luca Pette", "(max-width: 600px) 140px, 180px", 180 %}
+    <figcaption>Napoli, Italy</figcaption>
+  </figure>
 </section>
-<section aria-labelledby="latest-writing">
-  <h2 id="latest-writing" class="feed-title writing-icon">{% lucide "pen-tool" %} Latest writing</h2>
-  {% include 'feed.liquid', items: collections.writings, limit: 5, showDate: true %}
-</section>
-<section aria-labelledby="highlights">
-  <h2 id="highlights" class="feed-title highlights-icon">{% lucide "star" %} Highlights</h2>
 
-  {% include 'feed.liquid', items: collections.favouriteWritings, limit: 51 %}
+<section class="home-section" aria-labelledby="latest-writing">
+  <div class="section-heading">
+    <h2 id="latest-writing">Latest writing</h2>
+    <a href="/writing/">All writing {% lucide "arrow-up-right" %}</a>
+  </div>
+  <div class="post-grid">
+    {% for item in collections.writings limit: 3 %}
+      {% include 'post-card.liquid', item: item %}
+    {% endfor %}
+  </div>
 </section>
-<section aria-labelledby="latest-notes">
-  <h2 id="latest-notes" class="feed-title notes-icon">{% lucide "sticky-note" %} Latest notes</h2>
-  {% include 'feed.liquid', items: collections.notes, limit: 5, showTags: true %}
+
+<section class="home-section" aria-labelledby="highlights">
+  <div class="section-heading">
+    <h2 id="highlights">Highlights</h2>
+    <span class="section-note">Hand-picked pieces</span>
+  </div>
+  <ul class="post-list">
+    {% for item in collections.favouriteWritings limit: 5 %}
+      {% include 'post-row.liquid', item: item, compact: true %}
+    {% endfor %}
+  </ul>
 </section>
+
+<section class="home-section" aria-labelledby="notes-recipes">
+  <div class="section-heading">
+    <h2 id="notes-recipes">Notes & recipes</h2>
+    <a href="/notes/">All notes {% lucide "arrow-up-right" %}</a>
+  </div>
+  {% include 'category-grid.liquid' %}
+  <ul class="post-list post-list--spaced">
+    {% for item in collections.notes limit: 5 %}
+      {% include 'post-row.liquid', item: item, showDescription: true, showTags: true %}
+    {% endfor %}
+  </ul>
+</section>
+
+{% assign recipes = collections.notesByCategory.recipes %}
+{% if recipes.notes.size > 0 %}
+  {% assign recipe = recipes.notes.first %}
+  <section class="home-section" aria-labelledby="from-the-kitchen">
+    <div class="section-heading">
+      <h2 id="from-the-kitchen">From the kitchen</h2>
+      <a href="/notes/recipes/">All recipes {% lucide "arrow-up-right" %}</a>
+    </div>
+    <a class="recipe-spotlight theme-food" href="{{ recipe.postUrl }}">
+      <span class="recipe-spotlight-visual" aria-hidden="true">{% lucide "soup" %}</span>
+      <span class="recipe-spotlight-body">
+        <span class="kicker">Recipe</span>
+        <span class="recipe-spotlight-title">{{ recipe.title }}</span>
+        <span class="recipe-spotlight-description">{{ recipe.description }}</span>
+        <span class="recipe-spotlight-link">Read the recipe {% lucide "arrow-up-right" %}</span>
+      </span>
+    </a>
+  </section>
+{% endif %}
