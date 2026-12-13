@@ -2,6 +2,7 @@
 title: "Living the asian century"
 
 description: "excerpts from Living the asian century"
+lastUpdatedAt: 2026-02-18
 tags:
   - reading
   - book

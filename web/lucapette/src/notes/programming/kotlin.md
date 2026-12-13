@@ -1,6 +1,7 @@
 ---
 title: Kotlin
 description: Notes from learning Kotlin since March 2022.
+lastUpdatedAt: 2026-02-17
 tags:
   - kotlin
   - jvm

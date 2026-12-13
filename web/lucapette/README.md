@@ -55,6 +55,9 @@ frontmatter:
 
 - `title` - Note title
 - `date` - Creation date (optional; undated notes sort by title)
+- `lastUpdatedAt` - Date of the last real edit (`YYYY-MM-DD`). Orders the
+  latest notes on the home page and renders as "Updated <month year>"; it is
+  not a publication date, so it does not put the note in the feeds.
 - `tags` - Array of tags
 - `author` - Author (if referencing external content)
 
@@ -87,7 +90,8 @@ space-bearing tag URLs redirect too. See
 - `writingsByYear` - Blog posts grouped by year
 - `favouriteWritings` - Favorited posts
 - `relatedWritings` - Posts with matching tags
-- `notes` - All notes sorted by date, then title
+- `notes` - All notes sorted by title
+- `recentNotes` - Notes sorted by `lastUpdatedAt`, newest first
 - `notesByCategory` - Notes grouped by category
 - `tagList` - All unique tags
 - `tagPosts` - Posts grouped by tag

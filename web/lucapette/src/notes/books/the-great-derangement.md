@@ -1,6 +1,7 @@
 ---
 title: "The great derangement"
 description: "excerpts from the great derangement"
+lastUpdatedAt: 2026-02-18
 tags:
   - reading
   - book

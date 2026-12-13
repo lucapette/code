@@ -1,6 +1,7 @@
 ---
 title: Napoli
 description: A list of places I recommend to people that have never been to my hometown.
+lastUpdatedAt: 2026-12-10
 tags:
   - travel
   - napoli

@@ -1,6 +1,7 @@
 ---
 title: "Less is More"
 description: "excerpts from Less is More"
+lastUpdatedAt: 2026-02-18
 tags:
   - reading
   - book

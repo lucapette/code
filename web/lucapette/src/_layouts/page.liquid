@@ -33,7 +33,13 @@ layout: base.liquid
           <span aria-hidden="true">/</span>
           <a href="/notes/{{ category_slug }}/">{{ category.title | default: category_slug | capitalize }}</a>
         {% endif %}
-        {% if date %}
+        {% if is_note and lastUpdatedAt %}
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>
+            Updated
+            <time datetime="{{ lastUpdatedAt | dateToRfc3339 }}">{{ lastUpdatedAt | formatDate }}</time>
+          </span>
+        {% elsif date %}
           <span class="meta-dot" aria-hidden="true">·</span>
           <time datetime="{{ date | dateToRfc3339 }}">{{ date | formatDate }}</time>
         {% endif %}

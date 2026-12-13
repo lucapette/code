@@ -1,6 +1,7 @@
 ---
 title: Change Data Capture
 description: Notes on Change Data Capture with Debezium and Kafka.
+lastUpdatedAt: 2026-02-17
 tags:
   - kafka
   - debezium

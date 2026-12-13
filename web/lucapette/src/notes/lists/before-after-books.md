@@ -1,6 +1,7 @@
 ---
 title: Before and after books
 description: A list of books that actually changed my life
+lastUpdatedAt: 2026-08-29
 tags:
   - books
 ---

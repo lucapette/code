@@ -1,6 +1,7 @@
 ---
 title: Tomato Soup
 description: A spicy-sweet tomato soup perfect for winter evenings.
+lastUpdatedAt: 2026-02-17
 tags:
   - soup
 servings: 4

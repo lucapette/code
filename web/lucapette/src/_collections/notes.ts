@@ -3,6 +3,10 @@ import { CollectionItem } from "./index";
 // Notes are atemporal: they are not dated, so there is nothing to sort them by
 // other than their title. Keep this the single source of ordering; the note
 // pages and the feeds must not invent a date for them either.
+//
+// `lastUpdatedAt` is an explicit edit date, not a publication date. It orders
+// the latest notes on the home page and is shown as "Updated" on a note; the
+// feeds still only include a note when its frontmatter has a `date`.
 export function notes(collectionApi: {
   getFilteredByGlob: (path: string) => CollectionItem[];
 }) {
@@ -11,6 +15,27 @@ export function notes(collectionApi: {
     const right = String(b.data.title ?? "").toLocaleLowerCase();
     return left.localeCompare(right);
   });
+}
+
+export function recentNotes(collectionApi: {
+  getFilteredByGlob: (path: string) => CollectionItem[];
+}) {
+  return notes(collectionApi).sort((a, b) => {
+    const left = lastUpdatedTime(a.data.lastUpdatedAt);
+    const right = lastUpdatedTime(b.data.lastUpdatedAt);
+    if (left !== right) return right - left;
+
+    return String(a.data.title ?? "").localeCompare(String(b.data.title ?? ""));
+  });
+}
+
+// Frontmatter dates arrive as Date objects, so compare their timestamps rather
+// than their string form. Undated notes sort last.
+function lastUpdatedTime(value: unknown): number {
+  if (!value) return Number.NEGATIVE_INFINITY;
+
+  const time = new Date(value as string | Date).getTime();
+  return Number.isNaN(time) ? Number.NEGATIVE_INFINITY : time;
 }
 
 function buildNotesByCategory(collectionApi: {

@@ -8,6 +8,8 @@
   {% assign item_date = item.date | formatDate %}
 {% endif %}
 {% assign item_datetime = item.date | dateToRfc3339 %}
+{% assign item_last_updated = item.lastUpdatedAt | default: item.data.lastUpdatedAt %}
+{% assign item_last_updated_datetime = item_last_updated | dateToRfc3339 %}
 {% assign item_words = item.words %}
 
 {% unless item_words %}
@@ -44,7 +46,14 @@
       {% endif %}
       <p class="post-card-meta">
         {% if is_note %}
-          <span>Note</span>
+          {% if item_last_updated %}
+            <span>
+              Updated
+              <time datetime="{{ item_last_updated_datetime }}">{{ item_last_updated | formatDate }}</time>
+            </span>
+          {% else %}
+            <span>Note</span>
+          {% endif %}
         {% else %}
           {% if item_date %}
             <time

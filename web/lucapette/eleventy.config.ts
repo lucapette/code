@@ -11,7 +11,11 @@ import {
   favouriteWritings,
   relatedWritings,
 } from "./src/_collections/writings.js";
-import { notes, notesByCategory } from "./src/_collections/notes.js";
+import {
+  notes,
+  recentNotes,
+  notesByCategory,
+} from "./src/_collections/notes.js";
 import { tagList, tagPosts } from "./src/_collections/tags.js";
 import { redirects, redirectsFile } from "./src/_collections/redirects.js";
 import { drafts } from "./src/_preprocessors/drafts.js";
@@ -94,6 +98,7 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addCollection("favouriteWritings", favouriteWritings);
   eleventyConfig.addCollection("relatedWritings", relatedWritings);
   eleventyConfig.addCollection("notes", notes);
+  eleventyConfig.addCollection("recentNotes", recentNotes);
   eleventyConfig.addCollection("notesByCategory", notesByCategory);
   eleventyConfig.addCollection("tagList", tagList);
   eleventyConfig.addCollection("tagPosts", tagPosts);
