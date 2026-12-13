@@ -115,14 +115,17 @@ hand-edit the JPGs.
 - Montage: 2532×750.
 - Pad to 960 tall with 105px of paper above and below, then center-crop 6px on
   each side to exactly 2520×960.
+- The paper is `#fffdf8`, the card surface, not the page. The wide cover also
+  leads a post card, and a page-coloured mat makes the image area disappear into
+  the card's surroundings, so the card looks shorter than its neighbours.
 
 ImageMagick equivalent, after choosing the five covers (the script picks them
 evenly across the list):
 
 ```sh
 montage $(ls *.jpg | head -5) -tile 5x -geometry '500x750+8+8' \
-  -background '#f7f3eb' /tmp/wide.jpg
-magick /tmp/wide.jpg -background '#f7f3eb' -gravity center \
+  -background '#fffdf8' /tmp/wide.jpg
+magick /tmp/wide.jpg -background '#fffdf8' -gravity center \
   -extent 2532x960 -crop 2520x960+0+0 +repage cover-wide.jpg
 ```
 
@@ -131,13 +134,13 @@ magick /tmp/wide.jpg -background '#f7f3eb' -gravity center \
 - 5 columns × 5 rows (25 covers max); curate if the year has more.
 - Montage: 1532×2282.
 - Choose up to 25 covers, then fit the montage inside 1000×1500, center, and pad
-  with `#f7f3eb`:
+  with `#fffdf8`:
 
 ```sh
 montage $(ls *.jpg | head -25) -tile 5x -geometry '300x450+8+8' \
-  -background '#f7f3eb' /tmp/tall.jpg
+  -background '#fffdf8' /tmp/tall.jpg
 magick /tmp/tall.jpg -resize '1000x1500' -gravity center \
-  -background '#f7f3eb' -extent 1000x1500 cover-tall.jpg
+  -background '#fffdf8' -extent 1000x1500 cover-tall.jpg
 ```
 
 ## Everything else

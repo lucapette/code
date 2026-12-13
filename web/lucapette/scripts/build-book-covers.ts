@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const PAPER = "#f7f3eb";
+const PAPER = "#fffdf8";
 const GAP = 8;
 const COVERS_DIR = path.resolve("src/assets/covers");
 const WRITING_DIR = path.resolve("src/writing");
