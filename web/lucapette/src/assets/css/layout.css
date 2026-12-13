@@ -43,73 +43,25 @@
   line-height: 1.55;
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 0.4rem;
-}
-
-.hero-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-left: 0.35rem;
-  color: var(--text-muted);
-  font-family: var(--font-family-ui), sans-serif;
-  font-size: 0.82rem;
-}
-
-.hero-link:hover {
-  color: var(--accent-color);
-}
-
-.hero-link .lucide-icon {
-  width: 0.85rem;
-  height: 0.85rem;
-}
-
 .hero-portrait {
-  position: relative;
   width: 180px;
   justify-self: end;
-  text-align: center;
-}
-
-.hero-portrait::before {
-  content: "";
-  position: absolute;
-  inset: 14px -14px -14px 14px;
-  z-index: 0;
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    var(--accent-soft),
-    var(--background-soft)
-  );
 }
 
 .hero-portrait img {
-  position: relative;
-  z-index: 1;
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
   box-shadow: var(--shadow-image);
+  transform: scaleX(-1);
+  transition: transform 0.35s ease;
 }
 
-.hero-portrait figcaption {
-  position: relative;
-  z-index: 1;
-  margin-top: 0.75rem;
-  color: var(--text-muted);
-  font-family: var(--font-family-ui), sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+@media (hover: hover) {
+  .hero-portrait:hover img {
+    transform: scaleX(1);
+  }
 }
 
 /* Home sections */

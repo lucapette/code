@@ -135,34 +135,11 @@
     font-size: 1.05rem;
   }
 
-  .hero-actions {
-    justify-content: center;
-  }
-
-  .hero-link {
-    margin-left: 0;
-  }
-
   .hero-portrait {
     order: -1;
     justify-self: center;
     width: 140px;
   }
-
-  .hero-portrait::before {
-    inset: 10px -10px -10px 10px;
-    border-radius: 50%;
-  }
-
-  .hero-portrait img {
-    border-radius: 50%;
-  }
-
-  .hero-portrait figcaption {
-    margin-top: 0.6rem;
-    font-size: 0.65rem;
-  }
-
   .home-section {
     margin-top: 2.5rem;
   }
