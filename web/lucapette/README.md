@@ -108,6 +108,11 @@ npm run writing:new
 `npm run build` sets `NODE_ENV=production`; only then are the sitemap, feed and
 Open Graph URLs absolute (in development they stay relative).
 
+## Docs
+
+- [Post cover variants](docs/post-cover-variants.md) — the wide/tall image specs
+  and the rules for composing them.
+
 ## Deployment
 
 Pushes to `main` are built by Cloudflare and served from `_site`; a working
