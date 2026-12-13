@@ -66,18 +66,15 @@
 /* Post cards */
 .post-card {
   overflow: hidden;
-  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   background-color: var(--surface-1);
   box-shadow: var(--shadow-card);
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+    box-shadow 0.2s ease;
 }
 
 .post-card:hover {
-  border-color: var(--border-strong);
   box-shadow: var(--shadow-lift);
   transform: translateY(-3px);
 }
@@ -88,10 +85,6 @@
   height: 100%;
   color: inherit;
   text-decoration: none;
-}
-
-.post-card .post-visual {
-  border-bottom: 1px solid var(--border-color);
 }
 
 .post-card:hover .post-visual img {
@@ -176,7 +169,7 @@
   width: 4rem;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 3px;
   box-shadow: 0 8px 18px -14px rgb(45 38 29 / 0.7);
 }
 
@@ -347,19 +340,16 @@
   grid-template-columns: 2.6rem minmax(0, 1fr);
   gap: 0.75rem;
   padding: 1rem;
-  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   background: linear-gradient(135deg, var(--theme-bg), var(--surface-1) 78%);
   color: var(--theme-ink);
   text-decoration: none;
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+    box-shadow 0.2s ease;
 }
 
 .category-tile:hover {
-  border-color: var(--theme-2);
   box-shadow: var(--shadow-card);
   color: var(--theme-ink);
   transform: translateY(-2px);
@@ -418,7 +408,6 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   background-color: var(--surface-1);
   color: var(--text-color);
@@ -426,12 +415,10 @@
   box-shadow: var(--shadow-card);
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+    box-shadow 0.2s ease;
 }
 
 .recipe-card:hover {
-  border-color: var(--theme-2);
   box-shadow: var(--shadow-lift);
   color: var(--text-color);
   transform: translateY(-3px);
@@ -485,19 +472,16 @@
   gap: 1.5rem;
   align-items: stretch;
   padding: 1.25rem;
-  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   background: linear-gradient(120deg, var(--theme-bg), var(--surface-1) 70%);
   color: var(--theme-ink);
   text-decoration: none;
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+    box-shadow 0.2s ease;
 }
 
 .recipe-spotlight:hover {
-  border-color: var(--theme-2);
   box-shadow: var(--shadow-lift);
   color: var(--theme-ink);
   transform: translateY(-2px);
