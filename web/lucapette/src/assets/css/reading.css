@@ -17,8 +17,7 @@
   display: block;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
+  border-radius: var(--radius-cover);
   background-color: var(--surface-2);
   box-shadow: var(--shadow-card);
 }
@@ -58,11 +57,7 @@
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
   gap: 1.25rem;
-  margin: 1.75rem 0;
-  padding: 1.1rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  background-color: var(--surface-1);
+  margin: 1.25rem 0 0;
 }
 
 .book-cover {
@@ -72,7 +67,7 @@
 
 .book-cover img {
   width: 100%;
-  border-radius: var(--radius);
+  border-radius: var(--radius-cover);
   box-shadow: var(--shadow-card);
   filter: var(--book-cover-filter);
   transition: transform 0.25s ease;
