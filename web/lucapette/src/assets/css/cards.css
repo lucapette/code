@@ -145,10 +145,6 @@
   border-top: 1px solid var(--border-color);
 }
 
-.post-list--spaced {
-  margin-top: 1.25rem;
-}
-
 .post-row {
   position: relative;
   display: grid;
@@ -464,76 +460,4 @@
   color: var(--text-muted);
   font-family: var(--font-family-ui), sans-serif;
   font-size: 0.7rem;
-}
-
-.recipe-spotlight {
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: stretch;
-  padding: 1.25rem;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(120deg, var(--theme-bg), var(--surface-1) 70%);
-  color: var(--theme-ink);
-  text-decoration: none;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.recipe-spotlight:hover {
-  box-shadow: var(--shadow-lift);
-  color: var(--theme-ink);
-  transform: translateY(-2px);
-}
-
-.recipe-spotlight-visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 8.5rem;
-  border-radius: var(--radius);
-  background:
-    radial-gradient(100% 140% at 20% 0%, var(--theme-1) 0%, transparent 62%),
-    linear-gradient(135deg, var(--theme-1), var(--theme-2));
-  color: var(--theme-bg);
-}
-
-.recipe-spotlight-visual .lucide-icon {
-  width: 3.5rem;
-  height: 3.5rem;
-  opacity: 0.8;
-}
-
-.recipe-spotlight-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  justify-content: center;
-}
-
-.recipe-spotlight-title {
-  font-size: 1.45rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.recipe-spotlight-description {
-  color: color-mix(in srgb, var(--theme-ink) 78%, transparent);
-  font-size: 0.92rem;
-}
-
-.recipe-spotlight-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-top: 0.35rem;
-  font-family: var(--font-family-ui), sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.recipe-spotlight-link .lucide-icon {
-  width: 0.85rem;
-  height: 0.85rem;
 }

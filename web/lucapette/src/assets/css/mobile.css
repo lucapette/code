@@ -203,20 +203,6 @@
     height: 2.4rem;
   }
 
-  .recipe-spotlight {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding: 1rem;
-  }
-
-  .recipe-spotlight-visual {
-    min-height: 5rem;
-  }
-
-  .recipe-spotlight-title {
-    font-size: 1.3rem;
-  }
-
   .recipe-grid {
     grid-template-columns: 1fr;
   }

@@ -41,35 +41,14 @@ description: Luca Pette's website
   </ul>
 </section>
 
-<section class="home-section" aria-labelledby="notes">
+<section class="home-section" aria-labelledby="latest-notes">
   <div class="section-heading">
-    <h2 id="notes">Notes</h2>
+    <h2 id="latest-notes">Latest notes</h2>
     <a href="/notes/">All notes {% lucide "arrow-up-right" %}</a>
   </div>
-  {% include 'category-grid.liquid' %}
-  <ul class="post-list post-list--spaced">
-    {% for item in collections.notes limit: 5 %}
-      {% include 'post-row.liquid', item: item, showDescription: true, showTags: true %}
+  <div class="post-grid">
+    {% for item in collections.recentNotes limit: 3 %}
+      {% include 'post-card.liquid', item: item %}
     {% endfor %}
-  </ul>
+  </div>
 </section>
-
-{% assign recipes = collections.notesByCategory.recipes %}
-{% if recipes.notes.size > 0 %}
-  {% assign recipe = recipes.notes.first %}
-  <section class="home-section" aria-labelledby="from-the-kitchen">
-    <div class="section-heading">
-      <h2 id="from-the-kitchen">From the kitchen</h2>
-      <a href="/notes/recipes/">All recipes {% lucide "arrow-up-right" %}</a>
-    </div>
-    <a class="recipe-spotlight theme-food" href="{{ recipe.postUrl }}">
-      <span class="recipe-spotlight-visual" aria-hidden="true">{% lucide "soup" %}</span>
-      <span class="recipe-spotlight-body">
-        <span class="kicker">Recipe</span>
-        <span class="recipe-spotlight-title">{{ recipe.title }}</span>
-        <span class="recipe-spotlight-description">{{ recipe.description }}</span>
-        <span class="recipe-spotlight-link">Read the recipe {% lucide "arrow-up-right" %}</span>
-      </span>
-    </a>
-  </section>
-{% endif %}
