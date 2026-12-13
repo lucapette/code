@@ -54,11 +54,22 @@
   object-fit: cover;
   border-radius: 50%;
   box-shadow: var(--shadow-image);
-  transform: scaleX(-1);
   transition: transform 0.35s ease;
 }
 
 @media (hover: hover) {
+  .hero-portrait:hover img {
+    transform: scaleX(-1);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-portrait img {
+    transform: scaleX(-1);
+  }
+}
+
+@media (hover: hover) and (prefers-color-scheme: dark) {
   .hero-portrait:hover img {
     transform: scaleX(1);
   }
