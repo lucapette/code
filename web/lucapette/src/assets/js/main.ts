@@ -41,6 +41,33 @@ document.querySelectorAll("pre[class*='language-']").forEach((pre) => {
   htmlPre.appendChild(copyButton);
 });
 
+const themeToggle = document.getElementById("theme-toggle");
+
+if (themeToggle) {
+  const syncThemeLabel = (theme = document.documentElement.dataset.theme) => {
+    themeToggle.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
+    );
+  };
+
+  syncThemeLabel();
+
+  document.addEventListener("themechange", (event) => {
+    syncThemeLabel((event as CustomEvent<{ theme: string }>).detail.theme);
+  });
+
+  themeToggle.addEventListener("click", () => {
+    const next =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    (
+      window as Window & {
+        __setTheme?: (theme: "light" | "dark") => void;
+      }
+    ).__setTheme?.(next);
+  });
+}
+
 const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
 const navMenu = document.getElementById("nav-menu");
 
