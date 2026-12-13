@@ -34,9 +34,9 @@ description: Luca Pette's website
     <h2 id="highlights">Highlights</h2>
     <span class="section-note">Hand-picked pieces</span>
   </div>
-  <ul class="post-list">
+  <ul class="highlights-shelf">
     {% for item in collections.favouriteWritings limit: 5 %}
-      {% include 'post-row.liquid', item: item, compact: true %}
+      {% include 'highlight-tile.liquid', item: item %}
     {% endfor %}
   </ul>
 </section>
