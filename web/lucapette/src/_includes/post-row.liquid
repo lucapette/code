@@ -34,7 +34,14 @@
 
 <li class="post-row {{ theme }}{% if compact %} post-row--compact{% endif %}">
   <div class="post-row-visual" aria-hidden="true">
-    {% include 'post-visual.liquid', slug: item_slug, tags: item_tags, title: item_title, label: label, sizes: '96px' %}
+    {% include 'post-visual.liquid',
+      slug: item_slug,
+      tags: item_tags,
+      title: item_title,
+      label: label,
+      variant: 'tall',
+      sizes: '(max-width: 767px) 48px, 64px'
+    %}
   </div>
   <div class="post-row-body">
     <a class="post-row-title" href="{{ item_url }}">{{ item_title }}</a>

@@ -46,9 +46,9 @@
     content="{% if description %}{{ description | escape }}{% else %}{{ site.description }}{% endif %}"
   >
   {% if cover %}
-    <meta property="og:image" content="{{ site.url }}{{ cover.og }}">
+    <meta property="og:image" content="{{ site.url }}{{ cover.wide.og }}">
     <meta property="og:image:alt" content="Cover for {{ title }}">
-    <meta name="twitter:image" content="{{ site.url }}{{ cover.og }}">
+    <meta name="twitter:image" content="{{ site.url }}{{ cover.wide.og }}">
   {% endif %}
 
   <link rel="icon" href="/assets/img/favicon/favicon-32x32.png" sizes="32x32">

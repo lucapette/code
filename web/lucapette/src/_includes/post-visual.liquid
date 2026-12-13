@@ -5,7 +5,8 @@
   {% assign visual_label = tags | visualLabel: title %}
 {% endunless %}
 
-{% assign cover = covers[slug] %}
+{% assign cover_variant = variant | default: 'wide' %}
+{% assign cover = covers[slug][cover_variant] %}
 {% if eager %}
   {% assign image_loading = 'eager' %}
 {% else %}
