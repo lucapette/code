@@ -111,7 +111,6 @@
     font-size: 0.9rem;
   }
 
-  .theme-toggle,
   .mobile-menu-toggle {
     width: 2.75rem;
     height: 2.75rem;
@@ -327,11 +326,13 @@
     gap: 0.35rem;
   }
 
-  :root[data-theme="dark"] {
-    --background-color: var(--background-color-oled);
-    --footer-bg: var(--footer-bg-oled);
-    --text-color: var(--text-color-mobile);
-    --link-color: var(--link-color-mobile);
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background-color: var(--background-color-oled);
+      --footer-bg: var(--footer-bg-oled);
+      --text-color: var(--text-color-mobile);
+      --link-color: var(--link-color-mobile);
+    }
   }
 }
 

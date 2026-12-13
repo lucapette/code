@@ -211,9 +211,8 @@ main {
   box-shadow: 0 2px 0 light-dark(#7f3d27, #4a3038);
 }
 
-.theme-toggle,
 .mobile-menu-toggle {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
@@ -227,37 +226,14 @@ main {
   cursor: pointer;
 }
 
-.theme-toggle:hover,
 .mobile-menu-toggle:hover {
   color: var(--text-strong);
   background-color: var(--background-soft);
 }
 
-.theme-toggle .lucide-icon,
 .mobile-menu-toggle .lucide-icon {
   width: 1.1rem;
   height: 1.1rem;
-}
-
-.sun,
-.moon {
-  display: none;
-}
-
-.theme-toggle .moon {
-  display: block;
-}
-
-:root[data-theme="dark"] .theme-toggle .moon {
-  display: none;
-}
-
-:root[data-theme="dark"] .theme-toggle .sun {
-  display: block;
-}
-
-.mobile-menu-toggle {
-  display: none;
 }
 
 .mobile-menu-toggle .close-icon {
