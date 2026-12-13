@@ -54,7 +54,6 @@
   object-fit: cover;
   border-radius: 50%;
   box-shadow: var(--shadow-image);
-  transition: transform 0.35s ease;
 }
 
 @media (hover: hover) {
