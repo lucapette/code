@@ -6,14 +6,16 @@
 
 <li>
   <a class="highlight-tile" href="{{ item_url }}">
-    {% include 'post-visual.liquid',
-      slug: item_slug,
-      tags: item_tags,
-      title: item_title,
-      showLabel: false,
-      variant: 'wide',
-      sizes: '(max-width: 767px) 136px, 150px'
-    %}
+    <div class="highlight-tile-visual" aria-hidden="true">
+      {% include 'post-visual.liquid',
+        slug: item_slug,
+        tags: item_tags,
+        title: item_title,
+        showLabel: false,
+        variant: 'wide',
+        sizes: '(max-width: 767px) 136px, 140px'
+      %}
+    </div>
     <span class="highlight-tile-title">{{ item_title }}</span>
     <time class="highlight-tile-date" datetime="{{ item_datetime }}">{{ item.date | formatDate }}</time>
   </a>
