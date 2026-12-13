@@ -119,13 +119,9 @@
 }
 
 .post-card-description {
-  display: -webkit-box;
-  overflow: hidden;
   color: var(--text-muted);
   font-size: 0.9rem;
   line-height: 1.5;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .post-card-meta {
