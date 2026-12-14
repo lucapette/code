@@ -152,25 +152,29 @@ public-domain works from The Metropolitan Museum of Art's Open Access collection
 [image-sourcing.md](image-sourcing.md) for where to look for candidates and the
 selection workflow.
 
-| Post                                   | Work                                                                                                                        | Artist          | Date     |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- |
-| On writing                             | [Dancer Adjusting Her Slipper](https://www.metmuseum.org/art/collection/search/333942)                                      | Edgar Degas     | 1873     |
-| My Programming Principles              | [Heavenly Scene with the Gods of Olympus Surrounding a Chess Board](https://www.metmuseum.org/art/collection/search/734167) | John Carwitham  | 1723–41  |
-| Getting Started With Kafka Streams     | [The Invention of the Watermill](https://www.metmuseum.org/art/collection/search/659729)                                    | Jan Collaert I  | ca. 1600 |
-| My Engineering Management Values       | [The Invention of the Compass](https://www.metmuseum.org/art/collection/search/659663)                                      | Jan Collaert I  | ca. 1600 |
-| An illiterate guide to classical music | [Leopold Mozart playing the violin](https://www.metmuseum.org/art/collection/search/371966)                                 | J. A. Friedrich | 1756     |
+| Post                                   | Work                                                                                                                                  | Artist             | Date     |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | -------- |
+| On writing                             | [Portrait of Lieven Willemsz van Coppenol, Writing Master (the larger plate)](https://www.metmuseum.org/art/collection/search/377218) | Rembrandt van Rijn | 1658     |
+| My Programming Principles              | [Heavenly Scene with the Gods of Olympus Surrounding a Chess Board](https://www.metmuseum.org/art/collection/search/734167)           | John Carwitham     | 1723–41  |
+| Getting Started With Kafka Streams     | [The Invention of the Watermill](https://www.metmuseum.org/art/collection/search/659729)                                              | Jan Collaert I     | ca. 1600 |
+| My Engineering Management Values       | [The Invention of the Compass](https://www.metmuseum.org/art/collection/search/659663)                                                | Jan Collaert I     | ca. 1600 |
+| An illiterate guide to classical music | [Leopold Mozart playing the violin](https://www.metmuseum.org/art/collection/search/371966)                                           | J. A. Friedrich    | 1756     |
 
-Each 2752×1536 cover is a mounted print: centred, 90% of the canvas height,
-with generous side margins. The same file serves every surface:
+Each 2400×1800 (4:3) cover is a full-bleed crop of the print, composed for the
+shelf tile rather than mounted on a canvas. The same file serves every surface:
 
-- the 4:3 shelf tile crops the sides, keeping the print whole;
-- legacy covers get a 16:9 article hero, so the print is not clipped;
+- the 4:3 shelf tile shows it whole;
+- legacy covers get a 16:9 article hero, which crops the top and bottom; a post
+  whose subject sits high sets `coverPosition` in front matter (`On writing`
+  uses `center top`) so the hero keeps it;
 - the 2:3 archive row takes a centre slice, like any legacy cover.
 
-The scans are cropped, their paper is mapped to the card surface (`#fffdf8`),
-and the ink is alpha-composited in one colour (`#232830`), so five works from
-different books read as one set at 140px. Normalising the paper is what lets the
-portrait plates (Degas, Mozart) sit on the tile without a grey scan rectangle.
+The scans are cropped and levelled, their paper mapped to the card surface
+(`#fffdf8`), and the ink alpha-composited in one colour (`#232830`). The crop,
+zoom and levels are chosen per plate so five works from different books read as
+one set at 140px; a denser print gets a lighter gamma, a pale one a darker
+gamma. Normalising the paper is what lets the portrait plates (Rembrandt,
+Mozart) fill the tile without a grey scan rectangle.
 
 These posts set `coverStyle: plate` in front matter. Plate covers add
 `post-visual--plate`; in dark mode that class removes the mat and shadow, inverts
@@ -196,10 +200,13 @@ slab.
   `wide`, archive rows request `tall`; coverless posts fall back to generated
   visuals. Legacy image covers add `post-visual--legacy`, which gives them a
   16:9 article hero instead of the 21:8 banner. `coverStyle: plate` adds
-  `post-visual--plate` for the dark-mode ink treatment.
+  `post-visual--plate` for the dark-mode ink treatment. `coverPosition` in front
+  matter sets the image's `object-position` on every surface, overriding the
+  default center crop.
 - `head.liquid` uses `wide.og` for `og:image` / `twitter:image`.
 - `.post-visual img` uses `object-position: center`. The old `top center` was a
-  workaround for portrait covers in landscape frames; the variants remove it.
+  workaround for portrait covers in landscape frames; the variants remove it,
+  and `coverPosition` is the opt-in override for a particular cover.
 - `sizes` per surface:
   - card: `(max-width: 767px) 100vw, 360px`
   - hero: `(max-width: 767px) 100vw, 760px`
@@ -216,8 +223,8 @@ slab.
 2. ~~2022–2024 books: reuse the recipe.~~ Done 2026-12-13.
 3. **Comprehension Debt / Programming in the age of AI:** draw both
    compositions from the existing 16:9 art.
-4. **Highlight plates:** shipped as legacy 16:9 plates; draw wide and tall
-   variants next time the set is edited.
+4. **Highlight plates:** shipped as full-bleed 4:3 legacy plates, drawn for the
+   shelf tile; draw wide and tall variants next time the set is edited.
 5. **Any new post with a cover** ships both variants from the start.
 6. **Remove the legacy fallback** once no post needs it. After step 3 no legacy
    cover is left.
@@ -234,12 +241,13 @@ Book posts, 2026-12-13:
 
 Highlight plates, 2026-12-14:
 
-- [x] Shelf at 1280, 900 and 390 in light and dark mode: prints keep their
-      weight, with the next tile peeking on mobile.
-- [x] Article hero at 1280 and 390: the whole plate survives the 16:9 frame.
+- [x] Shelf at 1280, 900 and 390 in light and dark mode: full-bleed plates keep
+      their weight, with the next tile peeking on mobile.
+- [x] Article hero at 1280 and 390: the subject survives the 16:9 crop
+      (`On writing` uses `coverPosition: center top`).
 - [x] Archive rows at 64×96: the centre slice still reads as the artwork.
-- [x] Dark mode inverts the ink and blends the paper into the page, so the
-      plates float instead of showing a white mat.
+- [x] Light and dark mode: paper takes the card/page colour and the engravings
+      read as ink, not white mats.
 - [x] `npm run typecheck && npm run build`.
 
 - Keep the hero at 21:8, or move it to 16:10 and make the wide variant
