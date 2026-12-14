@@ -9,6 +9,7 @@ keywords:
   - books
 favourite: true
 coverStyle: plate
+coverPosition: "center top"
 ---
 
 Degas is a well-known French painter. Less-known is the fact that he played
