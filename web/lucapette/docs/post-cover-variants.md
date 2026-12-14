@@ -196,16 +196,20 @@ keeps one visual language. A post can use a pre-1900 print or a CC0 photograph;
 a photograph is converted to the same duotone: grayscale, levels, paper
 `#fffdf8`, ink `#232830`. The master is composed for the 4:3 tile; the 16:9
 article hero crops the top and bottom, and the 2:3 archive row takes a centre
-slice. These covers also set `coverStyle: plate` and carry a `coverNote`, so
-the dark-mode inversion and the "Learn more about this cover" link work exactly
-as they do for the Highlights.
+slice. These covers also set `coverStyle: plate` and carry a `coverNote`, so a
+plate renders the same in dark mode and the "Learn more about this cover" link
+works exactly as it does for the Highlights.
 
-| Post             | Work                                                                    | Maker          | Date | Source                     | Licence |
-| ---------------- | ----------------------------------------------------------------------- | -------------- | ---- | -------------------------- | ------- |
-| Two Years Abroad | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759) | Nicolas Vigier | 2015 | Flickr, 4936×3296 original | CC0     |
+| Post                              | Work                                                                                     | Maker          | Date | Source                      | Licence |
+| --------------------------------- | ---------------------------------------------------------------------------------------- | -------------- | ---- | --------------------------- | ------- |
+| Two Years Abroad                  | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                  | Nicolas Vigier | 2015 | Flickr, 4936×3296 original  | CC0     |
+| What I'm learning with journaling | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874) | Kubo Shunman   | 1793 | The Met, 4000×3002 original | CC0     |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
+
+What I'm learning with journaling: 4:3 crop from the 4000×3002 original
+(600,560–3400,2660), levels 90–220, gamma 1.0, before mapping to ink and paper.
 
 ## Everything else
 
@@ -284,6 +288,18 @@ Two Years Abroad (first archive cover), 2026-12-14:
       waiting figures.
 - [x] Archive row at 64×96: the centre slice reads as a train front.
 - [x] Light and dark mode: the duotone renders the same in both; the paper tile
+      stays bright on the dark page, by design.
+- [x] "Learn more about this cover" jumps to the note; the backref returns to
+      the caption.
+- [x] `npm run typecheck && npm run build`.
+
+What I'm learning with journaling, 2026-12-14:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the figure, desk, and
+      brush.
+- [x] Archive row at 64×96: the writer and the sheet of paper still read at
+      small size.
+- [x] Light and dark mode: the plate renders the same in both; the paper tile
       stays bright on the dark page, by design.
 - [x] "Learn more about this cover" jumps to the note; the backref returns to
       the caption.
