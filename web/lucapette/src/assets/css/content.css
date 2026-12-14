@@ -96,6 +96,10 @@
   line-height: 1.72;
 }
 
+.content > p:empty {
+  display: none;
+}
+
 .article--writing .content > p:first-of-type {
   color: var(--text-strong);
   font-size: 1.16em;
@@ -209,6 +213,54 @@
 
 .content hr {
   margin: 2.5em 0;
+}
+
+.content sup.footnote-ref {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.content sup.footnote-ref a {
+  padding: 0 0.06em;
+  text-decoration: none;
+}
+
+.content .footnotes-sep {
+  margin: 3rem 0 1.5rem;
+  border: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.content .footnotes {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.content .footnotes-title {
+  margin: 0 0 0.75rem;
+  color: var(--text-strong);
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.content .footnotes-list {
+  margin-top: 0;
+}
+
+.content .footnote-item {
+  padding-left: 0.15rem;
+}
+
+.content .footnote-item p {
+  line-height: 1.6;
+}
+
+.content .footnote-backref {
+  margin-left: 0.15rem;
+  font-family: var(--font-family-ui), sans-serif;
+  font-size: 0.85em;
+  text-decoration: none;
 }
 
 pre {

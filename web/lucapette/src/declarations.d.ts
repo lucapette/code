@@ -16,6 +16,10 @@ declare module "@11ty/eleventy" {
     addGlobalData: (name: string, fn: unknown) => void;
     addFilter: (name: string, fn: unknown) => void;
     addPreprocessor: (name: string, formats: string, fn: unknown) => void;
+    amendLibrary: <T>(
+      engineName: string,
+      callback: (library: T) => void,
+    ) => void;
     addPassthroughCopy: (path: string) => void;
     addCollection: (name: string, fn: unknown) => void;
     addWatchTarget: (
@@ -60,4 +64,9 @@ declare module "@11ty/eleventy-img" {
 declare module "lucide-static/icon-nodes.json" {
   const icons: Record<string, unknown>;
   export default icons;
+}
+
+declare module "markdown-it-footnote" {
+  const footnote: (md: import("markdown-it").default) => void;
+  export default footnote;
 }

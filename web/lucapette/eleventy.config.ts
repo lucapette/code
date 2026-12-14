@@ -19,6 +19,9 @@ import {
 import { tagList, tagPosts } from "./src/_collections/tags.js";
 import { redirects, redirectsFile } from "./src/_collections/redirects.js";
 import { drafts } from "./src/_preprocessors/drafts.js";
+import { coverNote } from "./src/_preprocessors/cover-note.js";
+import { configureFootnotes } from "./src/_plugins/footnotes.js";
+import type { MarkdownIt } from "markdown-it";
 import { lucideShortcode } from "./src/_shortcodes/lucide.js";
 import { messageShortcode } from "./src/_shortcodes/message.js";
 import { leadingDevelopersShortcode } from "./src/_shortcodes/leading-developers.js";
@@ -64,6 +67,9 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addFilter("visualLabel", visualLabel);
 
   eleventyConfig.addPreprocessor("drafts", "md,liquid", drafts);
+  eleventyConfig.addPreprocessor("coverNote", "md", coverNote);
+
+  eleventyConfig.amendLibrary<MarkdownIt>("md", configureFootnotes);
 
   eleventyConfig.addPassthroughCopy("./src/assets/img");
   eleventyConfig.addPassthroughCopy("./src/assets/fonts");
