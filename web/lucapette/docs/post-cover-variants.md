@@ -178,10 +178,11 @@ gamma. Normalising the paper is what lets the portrait plates (Rembrandt,
 Mozart) fill the tile without a grey scan rectangle.
 
 These posts set `coverStyle: plate` in front matter. Plate covers add
-`post-visual--plate`; in dark mode that class removes the mat and shadow, inverts
-the image, and screen-blends it onto the page. The paper then takes the page
-colour and the engraving reads as chalk on the dark surface instead of a white
-slab.
+`post-visual--plate`, which is the hook for series-specific styling; at present
+it has no theme override, so a plate looks the same in light and dark mode. An
+earlier dark-mode treatment inverted the image and screen-blended it onto the
+page; it read as a negative print and was removed on 2026-12-14. The bright
+paper tile on the dark page is accepted as part of the print look.
 
 Each plate post also carries the work's maker, date, Met object link, licence,
 and the reason it was chosen in `coverNote`. The article layout renders a
@@ -273,8 +274,8 @@ Highlight plates, 2026-12-14:
 - [x] Article hero at 1280 and 390: the subject survives the 16:9 crop
       (`On writing` uses `coverPosition: center top`).
 - [x] Archive rows at 64×96: the centre slice still reads as the artwork.
-- [x] Light and dark mode: paper takes the card/page colour and the engravings
-      read as ink, not white mats.
+- [x] Light and dark mode: plates keep their printed paper and ink in both
+      themes.
 - [x] `npm run typecheck && npm run build`.
 
 Two Years Abroad (first archive cover), 2026-12-14:
@@ -282,8 +283,8 @@ Two Years Abroad (first archive cover), 2026-12-14:
 - [x] Article hero at 1280 and 390: the 16:9 crop keeps the train and the
       waiting figures.
 - [x] Archive row at 64×96: the centre slice reads as a train front.
-- [x] Light and dark mode: the duotone takes the page colour, and the inverted
-      dark treatment reads as a negative print rather than a white slab.
+- [x] Light and dark mode: the duotone renders the same in both; the paper tile
+      stays bright on the dark page, by design.
 - [x] "Learn more about this cover" jumps to the note; the backref returns to
       the caption.
 - [x] `npm run typecheck && npm run build`.
