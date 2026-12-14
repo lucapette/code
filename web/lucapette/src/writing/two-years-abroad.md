@@ -15,8 +15,7 @@ coverNote: >-
   The cover is Nicolas Vigier's *Berlin U-Bahn* (2015), a CC0 photograph on
   [Flickr](https://www.flickr.com/photos/85825630@N00/21832483759). I lived a
   few minutes from this platform for years, so it is the Berlin I actually knew,
-  not the Brandenburg Gate. I printed it as a duotone plate, paper #fffdf8 and
-  ink #232830, so a modern photograph can sit with the print plates.
+  not the Brandenburg Gate.
 ---
 
 It's high time I wrote this post. I've been thinking about it for a long time.
