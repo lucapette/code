@@ -5,6 +5,15 @@ date: "2015-02-02T00:00:00Z"
 description: thoughts about journaling
 keywords: journaling
 title: What I'm learning with journaling
+coverStyle: plate
+coverNote: >-
+  The cover is Kubo Shunman's *Young Woman Writing Calligraphy* (1793), a color
+  woodblock print (surimono) in
+  [The Metropolitan Museum of Art's Open Access collection](https://www.metmuseum.org/art/collection/search/77874)
+  (CC0). The post is about the ordinary habit of sitting down to write every
+  day, and the print shows just that: one person, a brush, and a sheet of paper.
+  I picked it because the act is quiet and unglamorous, which is how journaling
+  actually feels.
 ---
 
 A few months ago I started writing a journal and I'd like to share some thoughts
