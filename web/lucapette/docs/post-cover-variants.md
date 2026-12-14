@@ -4,18 +4,19 @@ A post cover lands on surfaces with incompatible aspect ratios, so CSS crops the
 same image in very different ways. Each post gets two variants instead: a wide
 one for cards and article heroes, and a tall one for archive rows.
 
-Status (2026-12-13): implemented for the four book posts. The remaining covers
-still use the legacy single file as a fallback; the [migration order](#migration-order)
-is at the bottom.
+Status (2026-12-14): implemented for the four book posts and the five Highlight
+plates. The remaining covers still use the legacy single file as a fallback; the
+[migration order](#migration-order) is at the bottom.
 
 ## Surfaces
 
-| Surface      | Where                                          | Ratio                      | Rendered             | Variant |
-| ------------ | ---------------------------------------------- | -------------------------- | -------------------- | ------- |
-| Post card    | `.post-card .post-visual` (`post-card.liquid`) | 16:10 desktop, 16:9 mobile | 360×225              | wide    |
-| Article hero | `.article-visual .post-visual` (`page.liquid`) | 21:8 desktop, 16:9 mobile  | 760×290              | wide    |
-| Archive row  | `.post-row-visual` (`post-row.liquid`)         | 2:3                        | 64×96 desktop, 48×72 | tall    |
-| Social card  | `head.liquid` (`og:image`)                     | 1.91:1 crop                | 1200×630-ish         | wide    |
+| Surface      | Where                                                    | Ratio                                              | Rendered                | Variant |
+| ------------ | -------------------------------------------------------- | -------------------------------------------------- | ----------------------- | ------- |
+| Shelf tile   | `.highlight-tile .post-visual` (`highlight-tile.liquid`) | 4:3                                                | 140×105                 | wide    |
+| Post card    | `.post-card .post-visual` (`post-card.liquid`)           | 16:10 desktop, 16:9 mobile                         | 360×225                 | wide    |
+| Article hero | `.article-visual .post-visual` (`page.liquid`)           | 21:8 desktop (16:9 for legacy covers), 16:9 mobile | 760×290, 760×428 legacy | wide    |
+| Archive row  | `.post-row-visual` (`post-row.liquid`)                   | 2:3                                                | 64×96 desktop, 48×72    | tall    |
+| Social card  | `head.liquid` (`og:image`)                               | 1.91:1 crop                                        | 1200×630-ish            | wide    |
 
 [`post-visual.liquid`](../src/_includes/post-visual.liquid) takes a `variant`
 argument. Cards and article heroes request `wide`; archive rows request `tall`.
@@ -143,6 +144,38 @@ magick /tmp/tall.jpg -resize '1000x1500' -gravity center \
   -background '#fffdf8' -extent 1000x1500 cover-tall.jpg
 ```
 
+## Highlight plates
+
+The five Highlight posts had no imagery of their own, so their covers are
+public-domain works from The Metropolitan Museum of Art's Open Access collection
+(CC0), recomposed as ink on the card surface (`#fffdf8`).
+
+| Post                                   | Work                                                                                                                        | Artist          | Date     |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- |
+| On writing                             | [Dancer Adjusting Her Slipper](https://www.metmuseum.org/art/collection/search/333942)                                      | Edgar Degas     | 1873     |
+| My Programming Principles              | [Heavenly Scene with the Gods of Olympus Surrounding a Chess Board](https://www.metmuseum.org/art/collection/search/734167) | John Carwitham  | 1723–41  |
+| Getting Started With Kafka Streams     | [The Invention of the Watermill](https://www.metmuseum.org/art/collection/search/659729)                                    | Jan Collaert I  | ca. 1600 |
+| My Engineering Management Values       | [The Invention of the Compass](https://www.metmuseum.org/art/collection/search/659663)                                      | Jan Collaert I  | ca. 1600 |
+| An illiterate guide to classical music | [Leopold Mozart playing the violin](https://www.metmuseum.org/art/collection/search/371966)                                 | J. A. Friedrich | 1756     |
+
+Each 2752×1536 cover is a mounted print: centred, 90% of the canvas height,
+with generous side margins. The same file serves every surface:
+
+- the 4:3 shelf tile crops the sides, keeping the print whole;
+- legacy covers get a 16:9 article hero, so the print is not clipped;
+- the 2:3 archive row takes a centre slice, like any legacy cover.
+
+The scans are cropped, their paper is mapped to the card surface (`#fffdf8`),
+and the ink is alpha-composited in one colour (`#232830`), so five works from
+different books read as one set at 140px. Normalising the paper is what lets the
+portrait plates (Degas, Mozart) sit on the tile without a grey scan rectangle.
+
+These posts set `coverStyle: plate` in front matter. Plate covers add
+`post-visual--plate`; in dark mode that class removes the mat and shadow, inverts
+the image, and screen-blends it onto the page. The paper then takes the page
+colour and the engraving reads as chalk on the dark surface instead of a white
+slab.
+
 ## Everything else
 
 - **Illustrations / diagrams:** draw a 21:8 wide and a 2:3 tall; do not stretch
@@ -156,11 +189,12 @@ magick /tmp/tall.jpg -resize '1000x1500' -gravity center \
 - `covers.js` parses `<slug>-wide.jpg` and `<slug>-tall.jpg` into
   `covers[slug].wide` and `covers[slug].tall`, each with `src`, `srcset`,
   `width`, `height`, and `og`. A legacy `<slug>.jpg` fills whichever variant is
-  missing.
-- `post-visual.liquid` accepts `variant`:
-  - cards and article hero: `wide`
-  - archive rows: `tall`
-  - fallback: legacy
+  missing, and `legacy: true` marks posts that have no purpose-built variants.
+- `post-visual.liquid` accepts `variant`: cards and article heroes request
+  `wide`, archive rows request `tall`; coverless posts fall back to generated
+  visuals. Legacy image covers add `post-visual--legacy`, which gives them a
+  16:9 article hero instead of the 21:8 banner. `coverStyle: plate` adds
+  `post-visual--plate` for the dark-mode ink treatment.
 - `head.liquid` uses `wide.og` for `og:image` / `twitter:image`.
 - `.post-visual img` uses `object-position: center`. The old `top center` was a
   workaround for portrait covers in landscape frames; the variants remove it.
@@ -180,8 +214,10 @@ magick /tmp/tall.jpg -resize '1000x1500' -gravity center \
 2. ~~2022–2024 books: reuse the recipe.~~ Done 2026-12-13.
 3. **Comprehension Debt / Programming in the age of AI:** draw both
    compositions from the existing 16:9 art.
-4. **Any new post with a cover** ships both variants from the start.
-5. **Remove the legacy fallback** once no post needs it. After step 3 no legacy
+4. **Highlight plates:** shipped as legacy 16:9 plates; draw wide and tall
+   variants next time the set is edited.
+5. **Any new post with a cover** ships both variants from the start.
+6. **Remove the legacy fallback** once no post needs it. After step 3 no legacy
    cover is left.
 
 ## Verification
@@ -194,7 +230,15 @@ Book posts, 2026-12-13:
 - [x] Light and dark mode: the paper mat reads as a print border.
 - [x] `npm run typecheck && npm run build`.
 
-## Open questions
+Highlight plates, 2026-12-14:
+
+- [x] Shelf at 1280, 900 and 390 in light and dark mode: prints keep their
+      weight, with the next tile peeking on mobile.
+- [x] Article hero at 1280 and 390: the whole plate survives the 16:9 frame.
+- [x] Archive rows at 64×96: the centre slice still reads as the artwork.
+- [x] Dark mode inverts the ink and blends the paper into the page, so the
+      plates float instead of showing a white mat.
+- [x] `npm run typecheck && npm run build`.
 
 - Keep the hero at 21:8, or move it to 16:10 and make the wide variant
   full-frame? 21:8 gives the hero its cinematic band; 16:10 would make the card
