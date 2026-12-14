@@ -29,14 +29,15 @@ and no images whose licence is unclear or non-commercial/no-derivatives.
 
 ### Open-access APIs with clean CC0 flags (no key)
 
-These three are wired into `npm run images:find`. They expose the licence as a
+These three are wired into the Go `find-images` tool in
+[`tools/find-images`](../../../tools/find-images). They expose the licence as a
 boolean/field and serve high-resolution originals.
 
-| Collection                                                             | Licence signal                | API                                                                                                           | Original image                                                                              | Notes                                                                                                                                                                                                |
-| ---------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [The Met](https://www.metmuseum.org/art/collection)                    | `isPublicDomain: true`        | [Collection API](https://metmuseum.github.io/) — `v1.1/search` is paginated; v1 search was retired 2026-10-01 | `primaryImage` on `objects/{id}`                                                            | Search `hasImages=true`; object lookup returns metadata and original image URL. Prints live in department `9` (Drawings and Prints).                                                                 |
-| [Art Institute of Chicago](https://www.artic.edu/collection)           | `is_public_domain: true`      | [API](https://api.artic.edu/docs/) — `api.artic.edu/api/v1/artworks/search`                                   | IIIF: `artic.edu/iiif/2/{image_id}/full/full/0/default.jpg` (or `full/2400,/0/default.jpg`) | Search with `q` and `fields=id,title,image_id,artist_display,date_display,medium_display,is_public_domain`; IIIF requests need an `AIC-User-Agent` header with a contact URL (the finder sends one). |
-| [Cleveland Museum of Art](https://www.clevelandart.org/art/collection) | `share_license_status: "CC0"` | [Open Access API](https://openaccess-api.clevelandart.org/) — `openaccess-api.clevelandart.org/api/artworks/` | `images.print.url` (large) or `images.full.url` (TIFF)                                      | Add `cc0=1&has_image=1`; `images.web.url` is the preview. Strong for prints, drawings, and non-Western collections.                                                                                  |
+| Collection                                                             | Licence signal                | API                                                                                                           | Original image                                                    | Notes                                                                                                                                                                                                                                                                                                                         |
+| ---------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [The Met](https://www.metmuseum.org/art/collection)                    | `isPublicDomain: true`        | [Collection API](https://metmuseum.github.io/) — `v1.1/search` is paginated; v1 search was retired 2026-10-01 | `primaryImage` on `objects/{id}`                                  | Search `hasImages=true`; object lookup returns metadata and original image URL. Prints live in department `9` (Drawings and Prints).                                                                                                                                                                                          |
+| [Art Institute of Chicago](https://www.artic.edu/collection)           | `is_public_domain: true`      | [API](https://api.artic.edu/docs/) — `api.artic.edu/api/v1/artworks/search`                                   | IIIF: `artic.edu/iiif/2/{image_id}/full/!3000,3000/0/default.jpg` | Search with `q` and `fields=id,title,image_id,artist_display,date_display,medium_display,is_public_domain`; IIIF requests need an `AIC-User-Agent` header with a contact URL (the finder sends one). AIC's IIIF allowlist rejects `full/full`; `!3000,3000` fits the image inside 3000px without upscaling smaller originals. |
+| [Cleveland Museum of Art](https://www.clevelandart.org/art/collection) | `share_license_status: "CC0"` | [Open Access API](https://openaccess-api.clevelandart.org/) — `openaccess-api.clevelandart.org/api/artworks/` | `images.print.url` (large) or `images.full.url` (TIFF)            | Add `cc0=1&has_image=1`; `images.web.url` is the preview. Strong for prints, drawings, and non-Western collections.                                                                                                                                                                                                           |
 
 The search results are ranked by each museum's relevance; always open the
 object page and confirm the open-access/CC0 mark there before committing.
@@ -111,28 +112,37 @@ players`, `compass`, `water mill`, `violin player`, `etching`, `woodcut`.
 
 ## Finding candidates
 
-`scripts/find-images.ts` searches the three keyless CC0 collections and writes
-a local contact sheet. Nothing it downloads is committed.
+The Go tool in [`tools/find-images`](../../../tools/find-images) searches the
+three keyless CC0 collections in parallel, downloads the originals into a fresh
+temp directory, verifies each file with `sips`, and writes a local contact
+sheet. Nothing it downloads is committed.
 
 ```sh
-npm run images:find -- --q "writing master" --source met,artic,cleveland --limit 10
+cd tools/find-images
+go run ./cmd/find-images -q "writing master" -source met,artic,cleveland -limit 10
 ```
 
-- `--q` — the query (required).
-- `--source` — `met`, `artic`, `cleveland`, a comma-separated list, or `all`
+- `-q` — the query (required).
+- `-source` — `met`, `artic`, `cleveland`, a comma-separated list, or `all`
   (default).
-- `--limit` — candidates per source, 1–20 (default 8).
-- `--out` — output directory (default `.image-candidates/<query-slug>/`, which
-  is gitignored).
+- `-limit` — candidates per source, 1–20 (default 8).
+- `-jobs` — maximum concurrent requests, 1–32 (default 6).
+- `-min-edge` — flag files below this long edge (default 2000px).
+- `-out` — output directory (default a new temp directory under `$TMPDIR`).
 
-The output directory contains:
+The tool prints the temp directory and writes:
 
-- `contact-sheet.html` — open it in a browser, compare the works side by side,
-  tick the ones worth keeping, and copy the shortlist lines.
+- `index.html` — a static contact sheet; open it in a browser and compare the
+  works side by side. There is no shortlist UI yet.
 - `candidates.json` — full metadata, including `imageUrl` (large original),
-  `thumbnailUrl` (preview), `pageUrl`, licence, and maker. Use this for the
-  credits table.
-- `*.jpg` — thumbnails for the contact sheet.
+  `pageUrl`, licence, maker, local `file`, and the `width`/`height` measured by
+  `sips`.
+- `*.jpg` (or the source's format) — the downloaded originals, named by source,
+  object ID, and title.
+
+`sips` is a hard dependency (macOS): the tool checks for it at startup and
+measures every download with `sips -1 -g pixelWidth -g pixelHeight` rather than
+trusting the API's size fields.
 
 The finder only includes records already flagged public domain/CC0, but the
 flag is a starting point, not a licence review. Open the object page for every
@@ -207,15 +217,19 @@ maker is alive; the explicit licence is what makes it usable.
 
 ## Adding a new source to the finder
 
-The adapters live in [`scripts/find-images.ts`](../scripts/find-images.ts). Add
-a source name to `SOURCES`, an interface for the API response, a `search…`
-function that returns `Candidate[]`, and an entry in the `searchers` map. Keep
-the rules the same for every adapter:
+The adapters live in
+[`tools/find-images/internal/finder`](../../../tools/find-images/internal/finder).
+Add a source name to `AllSources` in `candidate.go`, a `search…` function that
+returns `[]Candidate`, and a case in the switch in `search.go`. Keep the rules
+the same for every adapter:
 
 - include only records whose licence flag is CC0/public domain;
 - store the original image URL in `imageUrl`, not a thumbnail;
 - store the object/artwork page in `pageUrl`;
 - make the record fail loudly rather than silently dropping the licence check.
+
+Run `go test -race ./...`, `go vet ./...`, and `golangci-lint run ./...` in
+`tools/find-images`.
 
 ## Verification checklist
 

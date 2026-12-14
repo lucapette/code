@@ -11,7 +11,6 @@
     "prettier:check": "prettier --check .",
     "prettier:write": "prettier --write .",
     "covers:books": "tsx scripts/build-book-covers.ts",
-    "images:find": "tsx scripts/find-images.ts",
     "writing:new": "tsx scripts/new-article.ts"
   },
   "type": "module",

@@ -45,6 +45,7 @@ My personal monorepo. A collection of projects, experiments, and tools I've buil
 
 | Project                         | Stack                                                                                          | Description                                           |
 |---------------------------------|------------------------------------------------------------------------------------------------|-------------------------------------------------------|
+| [find-images](/tools/find-images) | ![Go](https://img.shields.io/badge/-Go-00ADD8?logo=go&logoColor=white)                         | Find CC0 image candidates in open-access museum collections |
 | [isbn-redirect](/isbn-redirect) | ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white) | Cloudflare Worker to redirect ISBNs to The StoryGraph |
 
 ## License

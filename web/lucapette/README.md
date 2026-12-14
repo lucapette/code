@@ -126,11 +126,13 @@ npm run typecheck
 npm run lint
 npm run prettier:write
 npm run writing:new
-npm run images:find -- --q "writing master"
 ```
 
 `npm run build` sets `NODE_ENV=production`; only then are the sitemap, feed and
 Open Graph URLs absolute (in development they stay relative).
+
+The image candidate finder is a Go tool in
+[`tools/find-images`](../../tools/find-images).
 
 ## Docs
 

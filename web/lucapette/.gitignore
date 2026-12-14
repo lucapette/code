@@ -58,5 +58,5 @@ yarn-error.log*
 # Generated CSS maps
 src/assets/css/*.map
 
-# Image sourcing shortlists (scripts/find-images.ts)
+# Image sourcing shortlists (tools/find-images and manual photo search)
 .image-candidates/
