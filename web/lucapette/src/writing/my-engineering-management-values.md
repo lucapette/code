@@ -9,6 +9,7 @@ keywords:
   - "engineering management"
   - principles
   - values
+coverStyle: plate
 ---
 
 {% message "is-info" %}

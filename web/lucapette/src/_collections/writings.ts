@@ -25,6 +25,7 @@ export function writingsByYear(collectionApi: {
       formattedDate: string;
       words: string;
       tags: string[];
+      coverStyle?: string;
     }[]
   > = {};
   items.forEach((article) => {
@@ -49,6 +50,7 @@ export function writingsByYear(collectionApi: {
       formattedDate: formatDate(article.date),
       words: wordCount(article.data.page?.rawInput),
       tags: tags as string[],
+      coverStyle: article.data.coverStyle as string | undefined,
     });
   });
 

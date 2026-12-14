@@ -8,6 +8,7 @@ tags:
   - kafka streams
   - kotlin
 keywords: kafka, kafka streams, kotlin
+coverStyle: plate
 ---
 
 {% message "is-info" %}

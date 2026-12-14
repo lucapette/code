@@ -8,6 +8,7 @@ keywords:
   - writing
   - books
 favourite: true
+coverStyle: plate
 ---
 
 Degas is a well-known French painter. Less-known is the fact that he played

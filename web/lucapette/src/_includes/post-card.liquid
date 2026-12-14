@@ -3,6 +3,7 @@
 {% assign item_description = item.description | default: item.data.description %}
 {% assign item_tags = item.tags | default: item.data.tags %}
 {% assign item_slug = item.fileSlug | default: item.slug %}
+{% assign item_cover_style = item.coverStyle | default: item.data.coverStyle %}
 {% assign item_date = item.formattedDate %}
 {% if item_date == null %}
   {% assign item_date = item.date | formatDate %}
@@ -36,6 +37,7 @@
       label: label,
       showLabel: true,
       variant: 'wide',
+      coverStyle: item_cover_style,
       sizes: '(max-width: 767px) 100vw, 360px'
     %}
     <div class="post-card-body">

@@ -10,6 +10,7 @@ keywords: music, classical music, learning, guide
 title: An illiterate guide to classical music
 aliases:
   - /an-illiterate-guide-to-classical-music
+coverStyle: plate
 ---
 
 Music has always been a big part of my life.

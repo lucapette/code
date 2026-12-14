@@ -8,6 +8,7 @@ keywords:
   - programming
   - principles
 favourite: true
+coverStyle: plate
 ---
 
 {% message "is-info" %}

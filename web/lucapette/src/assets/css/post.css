@@ -90,6 +90,20 @@
   box-shadow: var(--shadow-image);
 }
 
+.article-visual .post-visual--legacy {
+  aspect-ratio: 16 / 9;
+}
+
+:root[data-theme="dark"] .post-visual--plate {
+  background: var(--background-color);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .post-visual--plate img {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
 .article-visual .post-visual-label {
   margin-bottom: 1rem;
   margin-left: 1rem;

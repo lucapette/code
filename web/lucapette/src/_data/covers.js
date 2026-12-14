@@ -76,6 +76,7 @@ export default async function () {
     covers[slug] = {
       wide: variants.wide ?? variants.legacy ?? variants.tall ?? fallback,
       tall: variants.tall ?? variants.legacy ?? variants.wide ?? fallback,
+      legacy: !variants.wide && !variants.tall,
     };
   }
 
