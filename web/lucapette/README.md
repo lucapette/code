@@ -68,6 +68,25 @@ Notes on books I've read. Each book is a separate markdown file in
 etc.). The body contains quotes and commentary organized by page numbers. Covers
 live in `src/assets/notes/reading/`.
 
+### Footnotes
+
+Markdown footnotes use the usual `[^1]` references and `[^1]: text`
+definitions, via `markdown-it-footnote`. Labels become stable anchors
+(`#fn-cover`, `#fnref-cover`), so a note can also be linked from template.
+
+A cover can explain its own provenance and the reason it was chosen with
+`coverNote` in front matter:
+
+```yaml
+coverNote: >-
+  The cover is ... in
+  [The Metropolitan Museum of Art](https://www.metmuseum.org/) (CC0).
+```
+
+The layout renders a "Learn more about this cover" link under the article hero
+and adds `coverNote` to the end of the notes list. The label `cover` is reserved
+for this.
+
 ### Legacy URLs
 
 `aliases` in writing frontmatter generates a redirect stub page and a

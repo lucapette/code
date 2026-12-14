@@ -182,6 +182,11 @@ the image, and screen-blends it onto the page. The paper then takes the page
 colour and the engraving reads as chalk on the dark surface instead of a white
 slab.
 
+Each plate post also carries the work's maker, date, Met object link, licence,
+and the reason it was chosen in `coverNote`. The article layout renders a
+"Learn more about this cover" link under the hero that jumps to that footnote;
+the note's backref returns to the link.
+
 ## Everything else
 
 - **Illustrations / diagrams:** draw a 21:8 wide and a 2:3 tall; do not stretch
