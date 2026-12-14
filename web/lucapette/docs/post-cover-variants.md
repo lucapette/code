@@ -148,7 +148,9 @@ magick /tmp/tall.jpg -resize '1000x1500' -gravity center \
 
 The five Highlight posts had no imagery of their own, so their covers are
 public-domain works from The Metropolitan Museum of Art's Open Access collection
-(CC0), recomposed as ink on the card surface (`#fffdf8`).
+(CC0), recomposed as ink on the card surface (`#fffdf8`). See
+[image-sourcing.md](image-sourcing.md) for where to look for candidates and the
+selection workflow.
 
 | Post                                   | Work                                                                                                                        | Artist          | Date     |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------- | -------- |

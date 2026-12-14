@@ -1,0 +1,197 @@
+# Image sourcing
+
+Where to find images for covers and articles, how to choose one, and what to
+record. The cover formats and treatments live in
+[post-cover-variants.md](post-cover-variants.md); this document is about
+finding the raw material.
+
+## The rule
+
+1. **Use the article's own images first.** If a post already has a diagram or a
+   picture, compose the cover from it rather than finding a new one.
+2. **Otherwise pick a public-domain or CC0 work.** The institution must say so
+   explicitly — an API flag or an open-access mark, not a guess from the
+   artist's death date.
+3. **One series, one visual language.** The Highlight plates are all pre-1900
+   prints, one ink (`#232830`) on the card surface (`#fffdf8`). A new series can
+   choose a different language, but decide it once and write it down.
+4. **The subject has to read without the caption.** A writing post gets a
+   writer, not a dancer. A metaphor that needs explaining is a wrong image.
+5. **Record where every image came from.** Object ID, source URL, maker, date,
+   licence, and the crop/treatment. The credits table in
+   [post-cover-variants.md](post-cover-variants.md) is the model.
+
+No AI-generated images, no stock photos, no “found on Google/Pinterest” images,
+and no images whose licence is unclear or non-commercial/no-derivatives.
+
+## Where to search
+
+### Open-access APIs with clean CC0 flags (no key)
+
+These three are wired into `npm run images:find`. They expose the licence as a
+boolean/field and serve high-resolution originals.
+
+| Collection                                                             | Licence signal                | API                                                                                                           | Original image                                                                              | Notes                                                                                                                                                                                                |
+| ---------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [The Met](https://www.metmuseum.org/art/collection)                    | `isPublicDomain: true`        | [Collection API](https://metmuseum.github.io/) — `v1.1/search` is paginated; v1 search was retired 2026-10-01 | `primaryImage` on `objects/{id}`                                                            | Search `hasImages=true`; object lookup returns metadata and original image URL. Prints live in department `9` (Drawings and Prints).                                                                 |
+| [Art Institute of Chicago](https://www.artic.edu/collection)           | `is_public_domain: true`      | [API](https://api.artic.edu/docs/) — `api.artic.edu/api/v1/artworks/search`                                   | IIIF: `artic.edu/iiif/2/{image_id}/full/full/0/default.jpg` (or `full/2400,/0/default.jpg`) | Search with `q` and `fields=id,title,image_id,artist_display,date_display,medium_display,is_public_domain`; IIIF requests need an `AIC-User-Agent` header with a contact URL (the finder sends one). |
+| [Cleveland Museum of Art](https://www.clevelandart.org/art/collection) | `share_license_status: "CC0"` | [Open Access API](https://openaccess-api.clevelandart.org/) — `openaccess-api.clevelandart.org/api/artworks/` | `images.print.url` (large) or `images.full.url` (TIFF)                                      | Add `cc0=1&has_image=1`; `images.web.url` is the preview. Strong for prints, drawings, and non-Western collections.                                                                                  |
+
+The search results are ranked by each museum's relevance; always open the
+object page and confirm the open-access/CC0 mark there before committing.
+
+### More institutions (key or manual check)
+
+| Collection                                                                                                       | Access                                  | Rights check                                                       | Good for                                                              |
+| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| [Rijksmuseum](https://www.rijksmuseum.nl/en/collection)                                                          | Data API key; website                   | Object marked public domain / downloadable                         | Dutch prints, drawings, and the Rembrandt corpus                      |
+| [Smithsonian Open Access](https://www.si.edu/openaccess)                                                         | Search API via `api.data.gov` key       | CC0 flag in the record                                             | Portraits, photographs, scientific illustrations, objects             |
+| [Library of Congress](https://www.loc.gov/pictures/)                                                             | JSON API, no key                        | Per-item Rights field — only “No known restrictions”/public domain | Historical prints, maps, photographs                                  |
+| [Wikimedia Commons](https://commons.wikimedia.org/)                                                              | MediaWiki API, no key                   | `extmetadata.LicenseShortName` — only `Public domain` / `CC0`      | Broad discovery, high-resolution scans; always follow the source link |
+| [Openverse](https://openverse.org/)                                                                              | API, no key (rate-limited)              | `license=cc0,pdm` filter                                           | Cross-source discovery; noisy, verify the original                    |
+| [Wellcome Collection](https://wellcomecollection.org/search/images)                                              | Catalogue/IIIF API                      | PDM/CC0 in image metadata                                          | Medicine, science, natural history                                    |
+| [Europeana](https://www.europeana.eu/en/search)                                                                  | API key                                 | Rights statements — filter reusable                                | Discovery across European museums; follow the source                  |
+| [Getty Open Content](https://www.getty.edu/art/collection/)                                                      | Website; API key for the collection API | Open Content marked CC0                                            | Photographs, prints, drawings, antiquities                            |
+| [National Gallery of Art](https://www.nga.gov/artworks)                                                          | Website; API key for open data          | Open access images marked CC0                                      | American and European prints/drawings                                 |
+| [NYPL Digital Collections](https://digitalcollections.nypl.org/)                                                 | API token                               | Public domain flag                                                 | Historical prints, photographs, maps                                  |
+| [Internet Archive](https://archive.org/) / [Biodiversity Heritage Library](https://www.biodiversitylibrary.org/) | Search/download                         | Per-item; many are public domain, some are not                     | Book illustrations, natural-history plates                            |
+| [The Public Domain Review](https://publicdomainreview.org/)                                                      | Curated index                           | Follow the link to the holding institution                         | Ideas and starting points; use the source institution for the file    |
+
+For the Met specifically, the object endpoint is
+`https://collectionapi.metmuseum.org/public/collection/v1/objects/{id}` and the
+search endpoint is
+`https://collectionapi.metmuseum.org/public/collection/v1.1/search?q={query}&hasImages=true&limit=20`.
+Search pagination uses `offset`/`limit`; v1.1 is Elastic-backed and capped per
+page, so ask for another page rather than expecting every ID at once.
+
+### Query tips
+
+- Search for the thing, the role, and the medium: `writing master`, `chess
+players`, `compass`, `water mill`, `violin player`, `etching`, `woodcut`.
+- Try older spellings: `water-mill` / `watermill`, `writing master` / `scribe`.
+- A named series is useful for consistency: the watermill and the compass are
+  two plates from _Nova Reperta_. If a collection has a good series, pick two
+  or three from it rather than unrelated images.
+- Prefer works made before 1900, usually from the long-dead printmaking
+  traditions (etching, engraving, woodcut, lithograph). Check the medium line
+  so a painting or a photograph of an object does not slip in.
+- Look for at least 2000px on the long edge for a 2400×1800 master (more if
+  you plan to crop tightly). Museum originals are usually 2500–8000px; the
+  preview/thumbnail is not enough for the final cover.
+
+## Finding candidates
+
+`scripts/find-images.ts` searches the three keyless CC0 collections and writes
+a local contact sheet. Nothing it downloads is committed.
+
+```sh
+npm run images:find -- --q "writing master" --source met,artic,cleveland --limit 10
+```
+
+- `--q` — the query (required).
+- `--source` — `met`, `artic`, `cleveland`, a comma-separated list, or `all`
+  (default).
+- `--limit` — candidates per source, 1–20 (default 8).
+- `--out` — output directory (default `.image-candidates/<query-slug>/`, which
+  is gitignored).
+
+The output directory contains:
+
+- `contact-sheet.html` — open it in a browser, compare the works side by side,
+  tick the ones worth keeping, and copy the shortlist lines.
+- `candidates.json` — full metadata, including `imageUrl` (large original),
+  `thumbnailUrl` (preview), `pageUrl`, licence, and maker. Use this for the
+  credits table.
+- `*.jpg` — thumbnails for the contact sheet.
+
+The finder only includes records already flagged public domain/CC0, but the
+flag is a starting point, not a licence review. Open the object page for every
+shortlisted candidate.
+
+For institutions not wired into the finder, search their site/API and download
+the original to `.image-candidates/<query-slug>/` by hand; the rest of the
+workflow is the same.
+
+## Choosing one
+
+Write the brief before looking at candidates. Keep it to a few lines; it stops
+the search from drifting into “nice old picture” territory.
+
+```text
+Post:
+Brief: one sentence, the one thing the image must say.
+Where it appears: shelf tile 4:3 / card 16:10 / hero 16:9 / archive row 2:3.
+Must read at: 118–140px wide without a caption.
+Rights: CC0 or public domain, verified on the object page.
+Series treatment: existing series / new series — ink, paper, crop rules.
+Shortlist:
+Chosen:
+Rights checked on: YYYY-MM-DD (source page URL)
+```
+
+Then, from the contact sheet:
+
+1. Shortlist **3–5** works. More than five is a sign the brief is too vague.
+2. Judge them as thumbnails, not as full-page scans: open the contact sheet and
+   look at the grid from a distance. Can you tell what the article is about at a
+   glance?
+3. Check the frame. A 4:3 tile, a 16:9 hero, and a 2:3 archive row all crop the
+   same master; keep the subject in the middle and make sure a 4:3 crop still
+   fills the tile. A portrait print that leaves half the tile as empty paper is
+   the wrong composition even if it is the right picture.
+4. Compare ink weight with the neighbours. If three tiles are dense engravings
+   and one is a pale sketch, the pale one looks unfinished. Either pick another
+   work or adjust the levels deliberately as part of the series treatment.
+5. Confirm the rights and the resolution on the object page; note the exact
+   object ID and licence wording.
+6. Download the large original for the chosen work (`.image-candidates/<query>/`
+   or `/tmp/`) and compose the cover. Keep the crop/zoom/levels note with the
+   cover or in the series docs so the result can be reproduced.
+
+## Recording provenance
+
+Add the chosen work to the credits table where its series is documented (for
+covers: [post-cover-variants.md](post-cover-variants.md)). One row per post:
+
+| Field       | Example                                                                       |
+| ----------- | ----------------------------------------------------------------------------- |
+| Post        | `On writing`                                                                  |
+| Work        | `Portrait of Lieven Willemsz van Coppenol, Writing Master (the larger plate)` |
+| Maker       | `Rembrandt van Rijn`                                                          |
+| Date        | `1658`                                                                        |
+| Source      | The Met Open Access, object `377218`                                          |
+| Licence     | `CC0` (confirmed on the object page)                                          |
+| Source page | `https://www.metmuseum.org/art/collection/search/377218`                      |
+| Treatment   | crop box, zoom, levels, ink/paper                                             |
+
+Keep the source page URL rather than a direct image URL alone: the object page
+is the thing a future reader (or a future you) can verify. If a future image
+uses CC BY instead of CC0, it also needs a visible credit on the post or on the
+[credits page](../src/credits/credits.md); CC0/Public Domain works do not
+legally require it, but we still document them.
+
+## Adding a new source to the finder
+
+The adapters live in [`scripts/find-images.ts`](../scripts/find-images.ts). Add
+a source name to `SOURCES`, an interface for the API response, a `search…`
+function that returns `Candidate[]`, and an entry in the `searchers` map. Keep
+the rules the same for every adapter:
+
+- include only records whose licence flag is CC0/public domain;
+- store the original image URL in `imageUrl`, not a thumbnail;
+- store the object/artwork page in `pageUrl`;
+- make the record fail loudly rather than silently dropping the licence check.
+
+## Verification checklist
+
+- [ ] Institution page says CC0 / public domain (or the API flag is `true`),
+      and the object ID matches the one recorded.
+- [ ] Maker is long dead / work is pre-1900 unless a current open-access
+      licence explicitly covers it.
+- [ ] The original is large enough for the master and has no watermark or
+      modern overlay.
+- [ ] The crop works on every surface: shelf tile, card, hero, archive row.
+- [ ] Light and dark mode both read; the treatment matches the rest of the
+      series.
+- [ ] Credits row links to the object page and names the licence.
+- [ ] `npm run typecheck && npm run build` pass before committing.
