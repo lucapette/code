@@ -12,9 +12,10 @@ finding the raw material.
 2. **Otherwise pick a public-domain or CC0 work.** The institution must say so
    explicitly — an API flag or an open-access mark, not a guess from the
    artist's death date.
-3. **One series, one visual language.** The Highlight plates are all pre-1900
-   prints, one ink (`#232830`) on the card surface (`#fffdf8`). A new series can
-   choose a different language, but decide it once and write it down.
+3. **One series, one visual language.** The cover series is pre-1900 prints and
+   CC0 photographs, all printed as one ink (`#232830`) on the card surface
+   (`#fffdf8`). A new series can choose a different language, but decide it once
+   and write it down.
 4. **The subject has to read without the caption.** A writing post gets a
    writer, not a dancer. A metaphor that needs explaining is a wrong image.
 5. **Record where every image came from.** Object ID, source URL, maker, date,
@@ -64,6 +65,32 @@ search endpoint is
 Search pagination uses `offset`/`limit`; v1.1 is Elastic-backed and capped per
 page, so ask for another page rather than expecting every ID at once.
 
+### Photographs
+
+Public-domain and CC0 photographs are a second lane, not a different look:
+grayscale, levels, paper `#fffdf8`, ink `#232830`, 2400×1800 4:3. Use one when a
+place or a period needs a real camera rather than a print; a modern city, for
+example, is better served by a photograph than by an engraving of a coach.
+
+- [Wikimedia Commons](https://commons.wikimedia.org/): filter
+  `extmetadata.LicenseShortName` to `CC0` / `Public domain`. The original file is
+  on the file page. Commons search can return “too busy”; listing a known
+  photographer's uploads with `list=allimages&aiuser=…` is a reliable fallback.
+- [Flickr](https://www.flickr.com/): confirm the licence on the photo page —
+  CC0 or Public Domain Mark only. The default `_b` URL is 1024px; the page's
+  size list often exposes `_h`, `_k`, `_3k`, `_4k`, `_5k`, and sometimes `_o`.
+  Use the largest size that actually downloads at that resolution, and verify
+  it with `sips`/`identify` rather than trusting the label.
+- [Library of Congress](https://www.loc.gov/pictures/): “No known restrictions”
+  only; strong for cities and documentary work.
+- [Smithsonian Open Access](https://www.si.edu/openaccess),
+  [NYPL Digital Collections](https://digitalcollections.nypl.org/),
+  [Europeana](https://www.europeana.eu/en/search): as above, verify the rights
+  statement on the source page.
+
+No Unsplash, Pexels, or other stock photography, even when it is free: the
+licence is not CC0 and the images read as stock. No AI-generated photographs.
+
 ### Query tips
 
 - Search for the thing, the role, and the medium: `writing master`, `chess
@@ -78,6 +105,9 @@ players`, `compass`, `water mill`, `violin player`, `etching`, `woodcut`.
 - Look for at least 2000px on the long edge for a 2400×1800 master (more if
   you plan to crop tightly). Museum originals are usually 2500–8000px; the
   preview/thumbnail is not enough for the final cover.
+- For photographs, search the place and the everyday (`Berlin U-Bahn`,
+  `Kreuzberg street`), not the monument; check the licence on the photo page,
+  and use the largest size the page exposes. A 1024px preview is not a master.
 
 ## Finding candidates
 
@@ -170,6 +200,11 @@ uses CC BY instead of CC0, it also needs a visible credit on the post or on the
 [credits page](../src/credits/credits.md); CC0/Public Domain works do not
 legally require it, but we still document them.
 
+For a photograph, record the photographer, the date taken (not just the upload
+date), the photo page, the licence wording, the original dimensions, and the
+crop/levels/treatment. A 2015 CC0 photograph is a valid cover even though the
+maker is alive; the explicit licence is what makes it usable.
+
 ## Adding a new source to the finder
 
 The adapters live in [`scripts/find-images.ts`](../scripts/find-images.ts). Add
@@ -190,6 +225,9 @@ the rules the same for every adapter:
       licence explicitly covers it.
 - [ ] The original is large enough for the master and has no watermark or
       modern overlay.
+- [ ] For a photograph: the photo page says CC0/PD, the photographer is credited,
+      and the master comes from the largest available size (not the 1024px
+      preview).
 - [ ] The crop works on every surface: shelf tile, card, hero, archive row.
 - [ ] Light and dark mode both read; the treatment matches the rest of the
       series.

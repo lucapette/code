@@ -4,9 +4,10 @@ A post cover lands on surfaces with incompatible aspect ratios, so CSS crops the
 same image in very different ways. Each post gets two variants instead: a wide
 one for cards and article heroes, and a tall one for archive rows.
 
-Status (2026-12-14): implemented for the four book posts and the five Highlight
-plates. The remaining covers still use the legacy single file as a fallback; the
-[migration order](#migration-order) is at the bottom.
+Status (2026-12-14): implemented for the four book posts, the five Highlight
+plates, and the first archive cover (Two Years Abroad, a CC0 photograph printed
+as a duotone plate). The remaining covers still use the legacy single file as a
+fallback; the [migration order](#migration-order) is at the bottom.
 
 ## Surfaces
 
@@ -187,6 +188,24 @@ and the reason it was chosen in `coverNote`. The article layout renders a
 "Learn more about this cover" link under the hero that jumps to that footnote;
 the note's backref returns to the link.
 
+## Archive covers
+
+The backfill of older posts uses the same 2400×1800 (4:3) plate, so the archive
+keeps one visual language. A post can use a pre-1900 print or a CC0 photograph;
+a photograph is converted to the same duotone: grayscale, levels, paper
+`#fffdf8`, ink `#232830`. The master is composed for the 4:3 tile; the 16:9
+article hero crops the top and bottom, and the 2:3 archive row takes a centre
+slice. These covers also set `coverStyle: plate` and carry a `coverNote`, so
+the dark-mode inversion and the "Learn more about this cover" link work exactly
+as they do for the Highlights.
+
+| Post             | Work                                                                    | Maker          | Date | Source                     | Licence |
+| ---------------- | ----------------------------------------------------------------------- | -------------- | ---- | -------------------------- | ------- |
+| Two Years Abroad | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759) | Nicolas Vigier | 2015 | Flickr, 4936×3296 original | CC0     |
+
+Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
+gamma 1.0, before mapping to ink and paper.
+
 ## Everything else
 
 - **Illustrations / diagrams:** draw a 21:8 wide and a 2:3 tall; do not stretch
@@ -230,9 +249,12 @@ the note's backref returns to the link.
    compositions from the existing 16:9 art.
 4. **Highlight plates:** shipped as full-bleed 4:3 legacy plates, drawn for the
    shelf tile; draw wide and tall variants next time the set is edited.
-5. **Any new post with a cover** ships both variants from the start.
-6. **Remove the legacy fallback** once no post needs it. After step 3 no legacy
-   cover is left.
+5. **Archive covers (2014–2024):** the backfill uses the same 4:3 plate; prints
+   and CC0 photographs both get the ink/paper treatment. Draw wide and tall
+   variants once the set is stable.
+6. **Any new post with a cover** ships both variants from the start.
+7. **Remove the legacy fallback** once the Highlight plates and archive covers
+   have both variants.
 
 ## Verification
 
@@ -253,6 +275,17 @@ Highlight plates, 2026-12-14:
 - [x] Archive rows at 64×96: the centre slice still reads as the artwork.
 - [x] Light and dark mode: paper takes the card/page colour and the engravings
       read as ink, not white mats.
+- [x] `npm run typecheck && npm run build`.
+
+Two Years Abroad (first archive cover), 2026-12-14:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the train and the
+      waiting figures.
+- [x] Archive row at 64×96: the centre slice reads as a train front.
+- [x] Light and dark mode: the duotone takes the page colour, and the inverted
+      dark treatment reads as a negative print rather than a white slab.
+- [x] "Learn more about this cover" jumps to the note; the backref returns to
+      the caption.
 - [x] `npm run typecheck && npm run build`.
 
 - Keep the hero at 21:8, or move it to 16:10 and make the wide variant
