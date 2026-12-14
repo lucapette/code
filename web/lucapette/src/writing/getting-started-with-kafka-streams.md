@@ -9,6 +9,14 @@ tags:
   - kotlin
 keywords: kafka, kafka streams, kotlin
 coverStyle: plate
+coverNote: >-
+  The cover is Jan Collaert I's *The Invention of the Watermill* (ca. 1600),
+  plate 10 from the *Nova Reperta* series, an engraving in
+  [The Metropolitan Museum of Art's Open Access collection](https://www.metmuseum.org/art/collection/search/659729)
+  (CC0). Kafka Streams is software for turning a continuous flow of events into
+  useful work, and a watermill is an older machine for turning a current into
+  power, so the metaphor was hard to resist. It shares its series with the
+  compass on the engineering management piece.
 ---
 
 {% message "is-info" %}

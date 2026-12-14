@@ -10,6 +10,14 @@ keywords:
   - principles
   - values
 coverStyle: plate
+coverNote: >-
+  The cover is Jan Collaert I's *The Invention of the Compass* (ca. 1600), plate
+  2 from the *Nova Reperta* series, an engraving in
+  [The Metropolitan Museum of Art's Open Access collection](https://www.metmuseum.org/art/collection/search/659663)
+  (CC0). Management is mostly about direction — knowing where you are and
+  holding a heading — and the compass felt like the quietest way to say that. It
+  is paired with Collaert's watermill on the Kafka Streams piece, since both
+  come from the same series of inventions.
 ---
 
 {% message "is-info" %}

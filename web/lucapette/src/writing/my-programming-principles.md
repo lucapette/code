@@ -9,6 +9,14 @@ keywords:
   - principles
 favourite: true
 coverStyle: plate
+coverNote: >-
+  The cover is John Carwitham's *Heavenly Scene with the Gods of Olympus
+  Surrounding a Chess Board, Poseidon and Pan Below* (1723–41), an engraving in
+  [The Metropolitan Museum of Art's Open Access collection](https://www.metmuseum.org/art/collection/search/734167)
+  (CC0). The essay opens with a chess Grandmaster talking about preparation, so
+  the board was the obvious image; I chose Carwitham's print because it makes
+  chess look like a contest played out among the gods, which is roughly how a
+  hard problem feels.
 ---
 
 {% message "is-info" %}

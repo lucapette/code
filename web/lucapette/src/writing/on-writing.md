@@ -10,6 +10,14 @@ keywords:
 favourite: true
 coverStyle: plate
 coverPosition: "center top"
+coverNote: >-
+  The cover is Rembrandt van Rijn's *Portrait of Lieven Willemsz van Coppenol,
+  Writing Master (the larger plate)* (1658), an etching and drypoint in
+  [The Metropolitan Museum of Art's Open Access collection](https://www.metmuseum.org/art/collection/search/377218)
+  (CC0). Coppenol taught calligraphy and ran a writing school in Amsterdam;
+  Rembrandt shows him holding a quill and a sheet of paper. I picked it because
+  a working writing master felt like the right companion to an essay about
+  learning to write: the craft is visible in his hands.
 ---
 
 Degas is a well-known French painter. Less-known is the fact that he played

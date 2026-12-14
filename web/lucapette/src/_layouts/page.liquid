@@ -81,7 +81,7 @@ layout: base.liquid
     {% endif %}
 
     {% if is_writing or is_recipe %}
-      <div class="article-visual">
+      <figure class="article-visual">
         {% include 'post-visual.liquid',
           slug: page.fileSlug,
           tags: tags,
@@ -94,7 +94,12 @@ layout: base.liquid
           coverPosition: coverPosition,
           sizes: '(max-width: 767px) 100vw, 760px'
         %}
-      </div>
+        {% if coverNote %}
+          <figcaption class="article-visual-note">
+            <a href="#fn-cover" id="fnref-cover">Learn more about this cover</a>
+          </figcaption>
+        {% endif %}
+      </figure>
     {% endif %}
   </header>
 

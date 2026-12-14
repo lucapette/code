@@ -94,6 +94,27 @@
   aspect-ratio: 16 / 9;
 }
 
+.article-visual-note {
+  margin: 0.55rem 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-family-ui), sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.article-visual-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.15em;
+}
+
+.article-visual-note a:hover {
+  color: var(--accent-color);
+  text-decoration-color: currentColor;
+}
+
 :root[data-theme="dark"] .post-visual--plate {
   background: var(--background-color);
   box-shadow: none;

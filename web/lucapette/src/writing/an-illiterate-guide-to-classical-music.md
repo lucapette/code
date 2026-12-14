@@ -11,6 +11,13 @@ title: An illiterate guide to classical music
 aliases:
   - /an-illiterate-guide-to-classical-music
 coverStyle: plate
+coverNote: >-
+  The cover is J. A. Friedrich's *Leopold Mozart playing the violin* (1756), an
+  etching and engraving in
+  [The Metropolitan Museum of Art's Open Access collection](https://www.metmuseum.org/art/collection/search/371966)
+  (CC0). Leopold Mozart was a violinist, composer, and teacher — and Wolfgang's
+  father — so a picture of him playing felt like the right guide for a piece
+  about learning to listen without any formal training.
 ---
 
 Music has always been a big part of my life.
