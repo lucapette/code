@@ -7,6 +7,15 @@ description:
   it's more than one year I'm doing it and it changed everything
 keywords: journaling, day one, writing
 title: The real power of journaling
+coverStyle: plate
+coverPosition: "center 35%"
+coverNote: >-
+  The cover is Rembrandt van Rijn's *Woman Reading* (1634), an etching in the
+  [Art Institute of Chicago's collection](https://www.artic.edu/artworks/29292),
+  released under CC0. An old woman bent over a book, entirely absorbed: the
+  other half of journaling is going back to read what you wrote, and this is
+  what that attention looks like. The print is kept whole on the card's paper,
+  signature and plate mark included.
 ---
 
 I wrote about journaling a [while ago](/writing/what-im-learning-with-journaling/). At
