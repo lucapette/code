@@ -14,6 +14,7 @@ describe('built-in presets', () => {
       'Mobility routine',
       'Running warmup',
       'Running cooldown',
+      'Post-workout stretch',
       'Jump rope',
     ]);
     expect(BUILTIN_PRESETS.every((p) => p.category === 'Workouts')).toBe(true);
@@ -43,14 +44,22 @@ describe('built-in presets', () => {
 
   it('keeps the routines at their known totals', () => {
     const minutes = BUILTIN_PRESETS.map((p) => totalDuration(p.intervals) / 60);
-    expect(minutes).toEqual([9, 5, 7, 10]);
+    expect(minutes).toEqual([9, 5, 7, 6.5, 7]);
   });
 
   it('tags Jump rope recovery intervals as rest', () => {
     const jump = BUILTIN_PRESETS.find((p) => p.id === 'p-jumprope');
-    expect(jump?.intervals).toHaveLength(20);
-    expect(jump?.intervals.filter((iv) => iv.kind === 'rest')).toHaveLength(10);
+    expect(jump?.intervals).toHaveLength(14);
+    expect(jump?.intervals.filter((iv) => iv.kind === 'rest')).toHaveLength(7);
     expect(jump?.intervals[1].kind).toBe('rest');
+  });
+
+  it('splits every one-sided post-workout stretch hold into left and right', () => {
+    const stretch = BUILTIN_PRESETS.find((p) => p.id === 'p-post-workout-stretch');
+    expect(stretch?.intervals).toHaveLength(13);
+    expect(stretch?.intervals.filter((iv) => iv.label.endsWith(' left'))).toHaveLength(5);
+    expect(stretch?.intervals.filter((iv) => iv.label.endsWith(' right'))).toHaveLength(5);
+    expect(stretch?.intervals.every((iv) => iv.seconds === 30)).toBe(true);
   });
 });
 

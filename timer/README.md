@@ -26,7 +26,8 @@ TypeScript + Vite app.
   here), a dedicated **Timer** screen you land on when you pick one (it
   stages the plan, then runs the countdown), and the **Presets editor**
 - A preset **library**: read-only bundled built-ins (Mobility routine,
-  Running warmup, Running cooldown, Jump rope) alongside your own presets,
+  Running warmup, Running cooldown, Post-workout stretch, Jump rope)
+  alongside your own presets,
   each in a high-level **category** (the bundled library is Workouts-only;
   your own presets can use any category). Built-ins can't be deleted or
   corrupted; editing one forks it into an editable copy

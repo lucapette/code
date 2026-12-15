@@ -90,11 +90,37 @@ export const BUILTIN_PRESETS: readonly Preset[] = [
       { seconds: 30, label: 'glute & piriformis right' },
     ],
   },
+  /* The full post-workout static routine, after the cool-down march:
+     seven stretches, with every one-sided hold split so the spoken label
+     calls the switch. Thirty seconds a hold (the wrist directions sit at
+     the top of their 20–30s range), mild tension, no bouncing — 6:30. */
+  {
+    id: 'p-post-workout-stretch',
+    name: 'Post-workout stretch',
+    category: 'Workouts',
+    intervals: [
+      { seconds: 30, label: 'wall calf stretch left' },
+      { seconds: 30, label: 'wall calf stretch right' },
+      { seconds: 30, label: 'bent-knee soleus stretch left' },
+      { seconds: 30, label: 'bent-knee soleus stretch right' },
+      { seconds: 30, label: 'standing quad stretch left' },
+      { seconds: 30, label: 'standing quad stretch right' },
+      { seconds: 30, label: 'hamstring stretch left' },
+      { seconds: 30, label: 'hamstring stretch right' },
+      { seconds: 30, label: 'hip flexor stretch left' },
+      { seconds: 30, label: 'hip flexor stretch right' },
+      { seconds: 30, label: 'doorway chest stretch' },
+      { seconds: 30, label: 'wrist flexor stretch' },
+      { seconds: 30, label: 'wrist extensor stretch' },
+    ],
+  },
+  /* The current safe re-entry stage: seven rounds of 30s on / 30s off.
+     Later stages belong to the round builder, not to a wall of presets. */
   {
     id: 'p-jumprope',
     name: 'Jump rope',
     category: 'Workouts',
-    intervals: Array.from({ length: 10 }, () => [
+    intervals: Array.from({ length: 7 }, () => [
       { seconds: 30, label: 'jump' },
       { seconds: 30, label: 'rest', kind: 'rest' as const },
     ]).flat(),
