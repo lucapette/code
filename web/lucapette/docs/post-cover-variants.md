@@ -205,7 +205,10 @@ works exactly as it does for the Highlights.
 
 Two Years Abroad is the exception: it is a 2015 photograph printed as a plate
 before the colour rule existed. The five Highlight plates remain plate-only
-because all five sources are prints.
+because all five sources are prints. A portrait print whose composition cannot
+survive a 4:3 crop is mounted whole on the card paper instead, with its paper
+normalised to `#fffdf8` so the sheet blends into the card; the hiring cover is
+the first such mount.
 
 | Post                                                 | Work                                                                                                                                         | Maker            | Date | Source                                      | Licence       |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ---- | ------------------------------------------- | ------------- |
@@ -214,6 +217,7 @@ because all five sources are prints.
 | What I think about when programmers talk about speed | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg) | Agence Rol       | 1928 | Gallica/BnF via Commons, 8333×5709 original | Public domain |
 | My experience with Kanban                            | [FANUC R-2000iB AtWork](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg)                                                    | Unknown          | 2008 | Wikimedia Commons, 3264×2332 original       | Public domain |
 | Some notes about one-on-ones                         | [Talking It Over](https://www.metmuseum.org/art/collection/search/11758)                                                                     | Enoch Wood Perry | 1872 | The Met, 3811×2888 original                 | CC0           |
+| A few words about hiring                             | [The competition at the conservatory: At the 79th audition](https://www.metmuseum.org/art/collection/search/757127)                          | Honoré Daumier   | 1870 | The Met, 2967×3648 original                 | CC0           |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -238,6 +242,16 @@ reason the colour rule now names paintings: an ink plate flattened the barn's
 lamplight, which is what makes the two figures read as a private conversation
 rather than two men in costume. The crop trims the ceiling beam and keeps the
 horse, the barrel, and the chair in the frame.
+
+A few words about hiring: the lithograph is a vertical sheet (2967×3648), so a
+4:3 crop would have to drop either the singer or the judges. It is mounted whole
+instead: the engraved frame (2368×2808 at 260,468–2628,3276) is scaled to 1640
+tall and centred on the 2400×1800 card surface, with the sheet's paper
+normalised to `#fffdf8` so the mount disappears into the card. Levels 42–232,
+gamma 1.0, before mapping to ink and paper. The 16:9 hero and 16:10 card trim
+the top and bottom frame lines but keep the singer, the judges' faces and arms,
+and the vertical borders; the 2:3 archive row centres on the performer and the
+middle judges.
 
 ## Everything else
 
@@ -363,6 +377,17 @@ Some notes about one-on-ones (first painting), 2026-12-15:
       the barn wall.
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
 - [x] Light and dark mode: the painting stays in colour on both; no plate hook.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+A few words about hiring, 2026-12-15:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the whole singer and the
+      judges' faces and arms.
+- [x] Archive row at 64×96: the centre slice keeps the singer above the judges.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
+- [x] Light and dark mode: the plate renders the same in both; the paper tile
+      stays bright on the dark page, by design.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
