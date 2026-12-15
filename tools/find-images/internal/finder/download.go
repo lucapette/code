@@ -54,33 +54,20 @@ func (d *Downloader) download(
 	candidate Candidate,
 	outDir string,
 ) (Candidate, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, candidate.ImageURL, nil)
+	var response *http.Response
+	err := retry(ctx, func() error {
+		var err error
+		response, err = d.request(ctx, candidate.ImageURL)
+		return err
+	})
 	if err != nil {
-		return candidate, fmt.Errorf("create request: %w", err)
-	}
-	req.Header.Set("User-Agent", userAgent)
-	req.Header.Set("AIC-User-Agent", aicUserAgent)
-	req.Header.Set("Accept", "image/*")
-
-	resp, err := d.Client.HTTP.Do(req)
-	if err != nil {
-		return candidate, fmt.Errorf("GET %s: %w", candidate.ImageURL, err)
+		return candidate, err
 	}
 	defer func() {
-		_ = resp.Body.Close()
+		_ = response.Body.Close()
 	}()
 
-	if resp.StatusCode != http.StatusOK {
-		body, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
-		return candidate, fmt.Errorf(
-			"GET %s: %s: %s",
-			candidate.ImageURL,
-			resp.Status,
-			strings.TrimSpace(string(body)),
-		)
-	}
-
-	mediaType := strings.TrimSpace(strings.Split(resp.Header.Get("Content-Type"), ";")[0])
+	mediaType := strings.TrimSpace(strings.Split(response.Header.Get("Content-Type"), ";")[0])
 	if mediaType != "" && !strings.HasPrefix(mediaType, "image/") {
 		return candidate, fmt.Errorf("unexpected content type %q", mediaType)
 	}
@@ -96,7 +83,7 @@ func (d *Downloader) download(
 		}
 	}()
 
-	if _, err := io.Copy(temp, resp.Body); err != nil {
+	if _, err := io.Copy(temp, response.Body); err != nil {
 		_ = temp.Close()
 		return candidate, fmt.Errorf("write %s: %w", tempPath, err)
 	}
@@ -122,6 +109,33 @@ func (d *Downloader) download(
 	candidate.Height = height
 	candidate.TooSmall = d.MinEdge > 0 && max(width, height) < d.MinEdge
 	return candidate, nil
+}
+
+func (d *Downloader) request(ctx context.Context, rawURL string) (*http.Response, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+	if err != nil {
+		return nil, fmt.Errorf("create request: %w", err)
+	}
+	req.Header.Set("User-Agent", userAgent)
+	req.Header.Set("AIC-User-Agent", aicUserAgent)
+	req.Header.Set("Accept", "image/*")
+
+	response, err := d.Client.HTTP.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("GET %s: %w", rawURL, err)
+	}
+	if response.StatusCode == http.StatusOK {
+		return response, nil
+	}
+
+	body, _ := io.ReadAll(io.LimitReader(response.Body, 512))
+	_ = response.Body.Close()
+	return nil, fmt.Errorf(
+		"GET %s: %s: %s",
+		rawURL,
+		response.Status,
+		strings.TrimSpace(string(body)),
+	)
 }
 
 func candidateFilename(candidate Candidate, extension string) string {
