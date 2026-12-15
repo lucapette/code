@@ -7,6 +7,11 @@ description:
   this article wraps it up.
 keywords: one-on-ones
 title: Some notes about one-on-ones
+coverNote: >-
+  The cover is Enoch Wood Perry's *Talking It Over* (1872), an oil on canvas in
+  [The Met's collection](https://www.metmuseum.org/art/collection/search/11758),
+  released under CC0. Two men, one talking and one listening: the meeting this
+  post is about, without a table or an agenda.
 aliases:
   - /some-notes-about-one-to-ones
   - /writing/some-notes-about-one-to-ones
