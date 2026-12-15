@@ -220,6 +220,7 @@ journaling covers are the first such mounts.
 | A few words about hiring                             | [The competition at the conservatory: At the 79th audition](https://www.metmuseum.org/art/collection/search/757127)                          | Honoré Daumier     | 1870 | The Met, 2967×3648 original                  | CC0           |
 | The real power of journaling                         | [Woman Reading](https://www.artic.edu/artworks/29292)                                                                                        | Rembrandt van Rijn | 1634 | Art Institute of Chicago, 2459×3000 original | CC0           |
 | All I have done wrong running a product team         | [The Scream](https://www.artic.edu/artworks/17229)                                                                                           | Edvard Munch       | 1895 | Art Institute of Chicago, 2197×3000 original | CC0           |
+| Tmux and I in 2017                                   | [Composition (No. 1) Gray-Red](https://www.artic.edu/artworks/65821)                                                                         | Piet Mondrian      | 1935 | Art Institute of Chicago, 2182×2250 original | CC0           |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -269,6 +270,14 @@ bridge; the top of the sky and the bottom of the bridge are trimmed. The
 2040×1530 band is scaled to 2400×1800. Levels 40–225, gamma 1.0, before mapping
 to ink and paper. The 16:9 hero and 16:10 card centre on the face; the 2:3
 archive row centres on the face and the bridge.
+
+Tmux and I in 2017: the painting is nearly square (2182×2250), so the 4:3
+master takes a full-width band from the bottom (0,614–2182,2250), keeping the
+red pane and the signature and cutting the top grey field. The 2182×1636 band
+is scaled to 2400×1800. No duotone; the painting stays in colour.
+`coverPosition: center bottom` is required because the 16:9 hero and 16:10 card
+would otherwise crop the red pane at the bottom; the 2:3 archive row takes the
+centre slice, which keeps the grid and the red pane.
 
 ## Everything else
 
@@ -427,6 +436,17 @@ All I have done wrong running a product team, 2026-12-15:
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
 - [x] Light and dark mode: the plate renders the same in both; the paper tile
       stays bright on the dark page, by design.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+Tmux and I in 2017, 2026-12-15:
+
+- [x] Article hero at 1280 and 390: the bottom-aligned 16:9 crop keeps the grid
+      and the red pane.
+- [x] Archive row at 64×96: the centre slice keeps the black cross and the red
+      pane.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
+- [x] Light and dark mode: the painting stays in colour on both; no plate hook.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
