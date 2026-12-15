@@ -6,6 +6,14 @@ date: "2015-04-28T00:00:00Z"
 description: Some random thoughts about programmers and their performance
 keywords: developers, speed, career
 title: What I think about when programmers talk about speed
+coverStyle: plate
+coverNote: >-
+  The cover is Agence Rol's press photograph of the peloton on stage 11 of the
+  1928 Tour de France, on the road out of Sète, held by the
+  [Bibliothèque nationale de France](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg)
+  and in the public domain. A peloton is the right picture for this post:
+  nobody in it rides at their own speed, and the ones who look fast are sitting
+  on someone else's wheel.
 ---
 
 My direct reports often ask me to assess their speed. They either feel too slow
