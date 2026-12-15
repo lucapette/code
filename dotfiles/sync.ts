@@ -7,6 +7,10 @@ type Task = {
   dest: string;
 };
 
+const DEST_OVERRIDES: Record<string, string> = {
+    'config/mcfly/config.toml': 'Library/Application Support/McFly/config.toml',
+};
+
 const IGNORE_FILES = [
     /^bin/,
     /^\.git.*$/,
@@ -44,7 +48,7 @@ async function main() {
     console.log(`Installing ${files.length} dotfiles to ${targetDir}`);
 
     const tasks: Task[] = [
-        ...files.map(file => ({src: file, dest: `.${file}`})),
+        ...files.map(file => ({src: file, dest: DEST_OVERRIDES[file] ?? `.${file}`})),
         ...getAllFilesInDir('bin').map(file => ({
             src: file,
             dest: path.join('bin', path.relative('bin', file))

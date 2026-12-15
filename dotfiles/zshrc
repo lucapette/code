@@ -42,7 +42,6 @@ export GOPATH=$HOME/go
 
 export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
 
-export TERM=xterm-256color
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 
@@ -60,6 +59,22 @@ compdef hub=git
 
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 eval "$(mcfly init zsh)"
+
+# Follow macOS appearance, matching Ghostty's automatic light/dark theme
+_mcfly_update_theme() {
+  if [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == "Dark" ]]; then
+    unset MCFLY_LIGHT
+  else
+    export MCFLY_LIGHT=TRUE
+  fi
+}
+_mcfly_update_theme
+functions[_mcfly-history-widget-orig]=$functions[mcfly-history-widget]
+mcfly-history-widget() {
+  _mcfly_update_theme
+  _mcfly-history-widget-orig "$@"
+}
+
 eval "$(kubectl completion zsh)"
 
 source "${HOME}/.sdkman/bin/sdkman-init.sh"

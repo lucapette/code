@@ -1,0 +1,4 @@
+font-family = JetBrainsMono Nerd Font
+font-size = 18
+theme = light:Nord Light,dark:nord
+shell-integration-features = cursor,no-sudo,title,ssh-env,ssh-terminfo,path

@@ -1,0 +1,23 @@
+[colors.menubar]
+bg = "blue"
+fg = "black"
+
+[colors.darkmode]
+prompt = "white"
+timing = "cyan"
+results_fg = "white"
+results_bg = "black"
+results_hl = "cyan"
+results_selection_fg = "white"
+results_selection_bg = "dark_grey"
+results_selection_hl = "yellow"
+
+[colors.lightmode]
+prompt = "black"
+timing = "blue"
+results_fg = "black"
+results_bg = "white"
+results_hl = "dark_red"
+results_selection_fg = "white"
+results_selection_bg = "dark_grey"
+results_selection_hl = "yellow"
