@@ -7,6 +7,16 @@ description: I hate the way our industry does the hiring. It's time to talk
   about it.
 keywords: hiring, development, juniors
 title: A few words about hiring
+coverStyle: plate
+coverNote: >-
+  The cover is Honoré Daumier's *The competition at the conservatory: At the
+  79th audition* (1870), a lithograph in
+  [The Metropolitan Museum of Art's Open Access collection](https://www.metmuseum.org/art/collection/search/757127)
+  (CC0). One candidate alone in the spotlight, a row of judges doing the
+  judging: it is the interview as this post describes it, with all the power on
+  the far side of the table. The print's frame is kept whole on the card's
+  paper rather than cropped, so both the lonely performer and the unimpressed
+  panel stay in the picture.
 aliases:
   - /a-few-words-about-hiring
 ---
