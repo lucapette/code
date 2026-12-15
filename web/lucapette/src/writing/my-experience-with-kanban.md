@@ -5,6 +5,12 @@ date: "2015-07-06T00:00:00Z"
 description: How I think Kanban works and what I like about it
 keywords: kanban, management, productivity, team, development
 title: My experience with Kanban
+coverNote: >-
+  The cover is a FANUC R-2000iB welding line at the GM-DAT car plant in
+  Zaporizhzhia, released into the public domain on
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg).
+  Every arm is the same arm at a different station: the work moves, the stations
+  stay put. That is the Kanban picture this post tries to describe.
 ---
 
 I've been wanting to write about Kanban for a long time. Sharing the way we
