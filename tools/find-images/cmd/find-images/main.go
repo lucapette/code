@@ -81,6 +81,12 @@ func run() error {
 		opts.query,
 		strings.Join(counts, ", "),
 	)
+	kinds := finder.CountByKind(report.Candidates)
+	fmt.Printf(
+		"Breakdown: %d photograph(s), %d artwork(s).\n",
+		kinds[finder.KindPhotograph],
+		kinds[finder.KindArtwork],
+	)
 
 	outDir, err := resolveOutDir(opts.outDir)
 	if err != nil {

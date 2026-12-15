@@ -62,12 +62,19 @@ Metadata:      /var/folders/.../find-images-123456/candidates.json
 - The original image for each candidate, named by source, object ID, and title.
 - `candidates.json` — full metadata, including source page, original URL, local
   file, measured width and height, and the `tooSmall` flag.
-- `index.html` — a static contact sheet. No shortlist UI yet; open it and look
-  at the pictures, then open the object pages for the ones worth keeping.
+- `index.html` — a static contact sheet, split into photographs and artworks.
+  The split follows the medium: photographic processes (albumen, gelatin silver,
+  salted paper, daguerreotype, inkjet) are photographs; everything else is an
+  artwork. Commons and Openverse do not return a medium, so they default to
+  photographs. Both groups always render, empty or not. No shortlist UI yet;
+  open it and look at the pictures, then open the object pages for the ones
+  worth keeping.
 
 ## How the search works
 
 - All requested sources are queried concurrently.
+- The terminal prints per-source counts and a photographs/artworks breakdown
+  before downloading.
 - The Met's search returns IDs, so its object records are fetched with a bounded
   worker pool (`-jobs`).
 - AIC and Cleveland return metadata and image URLs in one request.

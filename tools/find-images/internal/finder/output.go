@@ -32,6 +32,36 @@ func WriteMetadata(path string, result Result) error {
 	return nil
 }
 
+// CandidateGroup is one contact-sheet section.
+type CandidateGroup struct {
+	Kind       Kind
+	Label      string
+	Detail     string
+	Candidates []Candidate
+}
+
+// groupCandidates splits candidates into the fixed group order. Both groups are
+// always present, even when one is empty: a missing modern group is a useful
+// answer, not something to hide.
+func groupCandidates(candidates []Candidate) []CandidateGroup {
+	byKind := make(map[Kind][]Candidate, len(Kinds))
+	for _, candidate := range candidates {
+		kind := KindOf(candidate)
+		byKind[kind] = append(byKind[kind], candidate)
+	}
+
+	groups := make([]CandidateGroup, 0, len(Kinds))
+	for _, kind := range Kinds {
+		groups = append(groups, CandidateGroup{
+			Kind:       kind,
+			Label:      kind.Label(),
+			Detail:     kind.Detail(),
+			Candidates: byKind[kind],
+		})
+	}
+	return groups
+}
+
 // WriteContactSheet writes index.html, a static grid for looking at the
 // candidates in a browser. No shortlist UI yet: this is the "look at the pics"
 // stage.
@@ -46,15 +76,24 @@ func WriteContactSheet(path string, result Result) error {
 		return fmt.Errorf("parse contact sheet template: %w", err)
 	}
 
+	groups := groupCandidates(result.Candidates)
+	counts := CountByKind(result.Candidates)
+
 	var output bytes.Buffer
 	data := struct {
 		Result
 		SourceLabels string
 		Generated    string
+		Groups       []CandidateGroup
+		Photographs  int
+		Artworks     int
 	}{
 		Result:       result,
 		SourceLabels: strings.Join(labels, ", "),
 		Generated:    result.GeneratedAt.Format("2 Jan 2006 15:04"),
+		Groups:       groups,
+		Photographs:  counts[KindPhotograph],
+		Artworks:     counts[KindArtwork],
 	}
 	if err := tmpl.Execute(&output, data); err != nil {
 		return fmt.Errorf("render contact sheet: %w", err)
@@ -88,6 +127,15 @@ const contactSheetTemplate = `<!doctype html>
     h1 { margin: 0 0 0.3rem; font-size: 1.7rem; font-weight: 400; }
     header p { margin: 0.2rem 0; color: #5b6470; font-size: 0.9rem; }
     .note { max-width: 52rem; }
+    .group + .group {
+      margin-top: 2.75rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e7e1d6;
+    }
+    .section-title { margin: 0 0 0.15rem; font-size: 1.1rem; font-weight: 400; }
+    .section-title span { color: #6b7280; font-size: 0.85rem; }
+    .section-detail { margin: 0 0 1rem; color: #6b7280; font-size: 0.82rem; }
+    .empty { margin: 0; color: #6b7280; font-size: 0.9rem; font-style: italic; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
@@ -128,8 +176,8 @@ const contactSheetTemplate = `<!doctype html>
       text-transform: uppercase;
     }
     h2 { margin: 0 0 0.3rem; font-size: 1rem; font-weight: 400; line-height: 1.3; }
-    h2 a { color: inherit; text-decoration: none; }
-    h2 a:hover { text-decoration: underline; }
+    .meta h2 a { color: inherit; text-decoration: none; }
+    .meta h2 a:hover { text-decoration: underline; }
     p { margin: 0.2rem 0; }
     .meta p { color: #4b5563; font-size: 0.82rem; }
     .size { font-variant-numeric: tabular-nums; }
@@ -150,26 +198,38 @@ const contactSheetTemplate = `<!doctype html>
 <body>
   <header>
     <h1>Image candidates: {{.Query}}</h1>
-    <p>{{len .Candidates}} candidates from {{.SourceLabels}} · public domain / CC0 only · measured with sips</p>
+    <p>{{len .Candidates}} candidates from {{.SourceLabels}} · {{.Photographs}} photographs, {{.Artworks}} artworks · public domain / CC0 only · measured with sips</p>
     <p class="note">Minimum {{.MinEdge}}px on the long edge for a cover. Open the object page and confirm the licence before using anything.</p>
   </header>
-  <main class="grid">
-    {{range .Candidates}}
-    <article class="card">
-      {{if .File}}
-      <a class="image" href="{{.File}}"><img src="{{.File}}" alt="{{.DisplayTitle}}" loading="lazy"></a>
-      {{else}}
-      <div class="image error">{{if .Error}}{{.Error}}{{else}}No image downloaded{{end}}</div>
-      {{end}}
-      <div class="meta">
-        <p class="badge">{{.SourceLabel}} · {{.License}}</p>
-        <h2>{{if .PageURL}}<a href="{{.PageURL}}" target="_blank" rel="noreferrer">{{.DisplayTitle}}</a>{{else}}{{.DisplayTitle}}{{end}}</h2>
-        <p>{{.DisplayArtist}}{{if .Date}} · {{.Date}}{{end}}</p>
-        {{if .Medium}}<p>{{.Medium}}</p>{{end}}
-        {{if .Width}}<p class="size">{{.Width}} × {{.Height}}{{if .TooSmall}} · below {{$.MinEdge}}px{{end}}</p>{{end}}
-        <p class="id">{{.Source}}:{{.ID}}</p>
+  <main>
+    {{range .Groups}}
+    <section class="group">
+      <h2 class="section-title">{{.Label}} <span>{{len .Candidates}}</span></h2>
+      <p class="section-detail">{{.Detail}}</p>
+      {{if .Candidates}}
+      <div class="grid">
+        {{range .Candidates}}
+        <article class="card">
+          {{if .File}}
+          <a class="image" href="{{.File}}"><img src="{{.File}}" alt="{{.DisplayTitle}}" loading="lazy"></a>
+          {{else}}
+          <div class="image error">{{if .Error}}{{.Error}}{{else}}No image downloaded{{end}}</div>
+          {{end}}
+          <div class="meta">
+            <p class="badge">{{.SourceLabel}} · {{.License}}</p>
+            <h2>{{if .PageURL}}<a href="{{.PageURL}}" target="_blank" rel="noreferrer">{{.DisplayTitle}}</a>{{else}}{{.DisplayTitle}}{{end}}</h2>
+            <p>{{.DisplayArtist}}{{if .Date}} · {{.Date}}{{end}}</p>
+            {{if .Medium}}<p>{{.Medium}}</p>{{end}}
+            {{if .Width}}<p class="size">{{.Width}} × {{.Height}}{{if .TooSmall}} · below {{$.MinEdge}}px{{end}}</p>{{end}}
+            <p class="id">{{.Source}}:{{.ID}}</p>
+          </div>
+        </article>
+        {{end}}
       </div>
-    </article>
+      {{else}}
+      <p class="empty">Nothing from these sources for this query.</p>
+      {{end}}
+    </section>
     {{end}}
   </main>
   <footer>Generated {{.Generated}} by tools/find-images.</footer>
