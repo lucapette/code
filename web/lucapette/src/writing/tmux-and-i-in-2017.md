@@ -5,6 +5,13 @@ date: "2017-03-26T00:00:00Z"
 description: Why and how I use tmux in 2017
 keywords: tmux, productivity, programming
 title: Tmux and I in 2017
+coverPosition: "center bottom"
+coverNote: >-
+  The cover is Piet Mondrian's *Composition (No. 1) Gray-Red* (1935), an oil on
+  canvas in the [Art Institute of Chicago's collection](https://www.artic.edu/artworks/65821)
+  (CC0). It is a rectangle divided into unequal panes by black lines, which is
+  also a fair description of a tmux layout. Mondrian called the arrangement a
+  composition; tmux calls it a window.
 aliases:
   - /tmux-and-i-in-2017
 ---
