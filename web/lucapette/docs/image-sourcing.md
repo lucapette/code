@@ -115,7 +115,11 @@ players`, `compass`, `water mill`, `violin player`, `etching`, `woodcut`.
 
 The Go tool in [`tools/find-images`](../../../tools/find-images) searches the
 keyless CC0 collections in parallel, downloads the originals into a fresh temp
-directory, verifies each file with `sips`, and writes a local contact sheet.
+directory, verifies each file with `sips`, and writes a local contact sheet. The
+sheet always splits the results in two groups, photographs and artworks, because
+they take different cover treatments: photographs are the modern/camera group,
+artworks are the paintings, prints and drawings that become plates. An empty
+group is shown as empty rather than hidden, so a thin modern result is visible.
 Nothing it downloads is committed.
 
 ```sh
@@ -134,8 +138,9 @@ go run ./cmd/find-images -q "running shoes" -source commons,openverse -limit 8
 
 The tool prints the temp directory and writes:
 
-- `index.html` — a static contact sheet; open it in a browser and compare the
-  works side by side. There is no shortlist UI yet.
+- `index.html` — a static contact sheet split into photographs and artworks;
+  open it in a browser and compare the works side by side. There is no shortlist
+  UI yet.
 - `candidates.json` — full metadata, including `imageUrl` (large original),
   `pageUrl`, licence, maker, local `file`, and the `width`/`height` measured by
   `sips`.
