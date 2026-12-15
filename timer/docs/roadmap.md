@@ -39,14 +39,15 @@ Nothing right now — next up is URL share + host (see Suggested order).
 
 ## Done
 
-- **2026-12-15** — Post-workout stretch and the current jump rope stage.
-  Added the seven-move static stretch routine as a built-in (Workouts):
-  every one-sided hold split left/right so the spoken label calls the
-  switch, 30s a hold, 13 intervals / 6:30. Trimmed the Jump rope built-in
-  from ten rounds to seven (30s on / 30s off) to match the current safe
-  re-entry stage; the remaining progression stays in the round builder
-  rather than shipping a wall of presets. Type-check, tests and the build
-  green.
+- **2026-12-15** — Jump rope warmup and cooldown. Added the pre-jump
+  dynamic warmup (10 intervals / 6:00: march, ankles and leg swings split
+  left/right, arms, wrists, calves, squats, shadow rope) and the
+  post-workout static stretch block as the Jump rope cooldown (13
+  intervals / 6:30, every one-sided hold split left/right so the spoken
+  label calls the switch). Trimmed the Jump rope built-in from ten rounds
+  to seven (30s on / 30s off) to match the current safe re-entry stage;
+  the remaining progression stays in the round builder rather than
+  shipping a wall of presets. Type-check, tests and the build green.
 
 - **2026-12-02** — Phone fixes: the countdown stays on screen and the cues
   are audible. The run-screen clock was sized by viewport height alone

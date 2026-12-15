@@ -90,13 +90,47 @@ export const BUILTIN_PRESETS: readonly Preset[] = [
       { seconds: 30, label: 'glute & piriformis right' },
     ],
   },
-  /* The full post-workout static routine, after the cool-down march:
-     seven stretches, with every one-sided hold split so the spoken label
-     calls the switch. Thirty seconds a hold (the wrist directions sit at
-     the top of their 20–30s range), mild tension, no bouncing — 6:30. */
+  /* The pre-jump dynamic warm-up: march, ankles, legs, arms, wrists,
+     calves, squats, then shadow rope. Counted reps get 30s a move (or a
+     side, so front/back and side-to-side leg swings share the leg's 30s),
+     the opening march gets 60s, and the closing shadow rope takes the
+     top of its 30–60s range — 6:00. */
   {
-    id: 'p-post-workout-stretch',
-    name: 'Post-workout stretch',
+    id: 'p-jumprope-warmup',
+    name: 'Jump rope warmup',
+    category: 'Workouts',
+    intervals: [
+      { seconds: 60, label: 'march in place' },
+      { seconds: 30, label: 'ankle circles left' },
+      { seconds: 30, label: 'ankle circles right' },
+      { seconds: 30, label: 'leg swings left' },
+      { seconds: 30, label: 'leg swings right' },
+      { seconds: 30, label: 'arm circles' },
+      { seconds: 30, label: 'wrist circles and flex' },
+      { seconds: 30, label: 'calf raises' },
+      { seconds: 30, label: 'bodyweight squats' },
+      { seconds: 60, label: 'shadow rope turns' },
+    ],
+  },
+  /* The current safe re-entry stage: seven rounds of 30s on / 30s off.
+     Later stages belong to the round builder, not to a wall of presets. */
+  {
+    id: 'p-jumprope',
+    name: 'Jump rope',
+    category: 'Workouts',
+    intervals: Array.from({ length: 7 }, () => [
+      { seconds: 30, label: 'jump' },
+      { seconds: 30, label: 'rest', kind: 'rest' as const },
+    ]).flat(),
+  },
+  /* The jump rope cool-down's static stretch block, done after the 1–2
+     minute cool-down march: seven stretches, with every one-sided hold
+     split so the spoken label calls the switch. Thirty seconds a hold
+     (the wrist directions sit at the top of their 20–30s range), mild
+     tension, no bouncing — 6:30. */
+  {
+    id: 'p-jumprope-cooldown',
+    name: 'Jump rope cooldown',
     category: 'Workouts',
     intervals: [
       { seconds: 30, label: 'wall calf stretch left' },
@@ -113,17 +147,6 @@ export const BUILTIN_PRESETS: readonly Preset[] = [
       { seconds: 30, label: 'wrist flexor stretch' },
       { seconds: 30, label: 'wrist extensor stretch' },
     ],
-  },
-  /* The current safe re-entry stage: seven rounds of 30s on / 30s off.
-     Later stages belong to the round builder, not to a wall of presets. */
-  {
-    id: 'p-jumprope',
-    name: 'Jump rope',
-    category: 'Workouts',
-    intervals: Array.from({ length: 7 }, () => [
-      { seconds: 30, label: 'jump' },
-      { seconds: 30, label: 'rest', kind: 'rest' as const },
-    ]).flat(),
   },
 ];
 
