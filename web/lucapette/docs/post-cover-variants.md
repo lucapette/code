@@ -4,10 +4,11 @@ A post cover lands on surfaces with incompatible aspect ratios, so CSS crops the
 same image in very different ways. Each post gets two variants instead: a wide
 one for cards and article heroes, and a tall one for archive rows.
 
-Status (2026-12-14): implemented for the four book posts, the five Highlight
-plates, and the first archive cover (Two Years Abroad, a CC0 photograph printed
-as a duotone plate). The remaining covers still use the legacy single file as a
-fallback; the [migration order](#migration-order) is at the bottom.
+Status (2026-12-15): implemented for the four book posts, the five Highlight
+plates, and three archive covers (Two Years Abroad, What I'm learning with
+journaling, and What I think about when programmers talk about speed). The
+remaining covers still use the legacy single file as a fallback; the
+[migration order](#migration-order) is at the bottom.
 
 ## Surfaces
 
@@ -200,16 +201,23 @@ slice. These covers also set `coverStyle: plate` and carry a `coverNote`, so a
 plate renders the same in dark mode and the "Learn more about this cover" link
 works exactly as it does for the Highlights.
 
-| Post                              | Work                                                                                     | Maker          | Date | Source                      | Licence |
-| --------------------------------- | ---------------------------------------------------------------------------------------- | -------------- | ---- | --------------------------- | ------- |
-| Two Years Abroad                  | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                  | Nicolas Vigier | 2015 | Flickr, 4936×3296 original  | CC0     |
-| What I'm learning with journaling | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874) | Kubo Shunman   | 1793 | The Met, 4000×3002 original | CC0     |
+| Post                                                 | Work                                                                                                                                         | Maker          | Date | Source                                      | Licence       |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---- | ------------------------------------------- | ------------- |
+| Two Years Abroad                                     | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                                                                      | Nicolas Vigier | 2015 | Flickr, 4936×3296 original                  | CC0           |
+| What I'm learning with journaling                    | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874)                                                     | Kubo Shunman   | 1793 | The Met, 4000×3002 original                 | CC0           |
+| What I think about when programmers talk about speed | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg) | Agence Rol     | 1928 | Gallica/BnF via Commons, 8333×5709 original | Public domain |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
 
 What I'm learning with journaling: 4:3 crop from the 4000×3002 original
 (600,560–3400,2660), levels 90–220, gamma 1.0, before mapping to ink and paper.
+
+What I think about when programmers talk about speed: the source is wider than
+4:3, so the crop is full height and 7612 wide from the 8333×5709 original,
+centred. Levels 53–233, gamma 0.95, before mapping to ink and paper. The press
+negative's number (`Rol 130632`) and the editor's mark in the sky are kept: they
+are the archive, not damage to retouch.
 
 ## Everything else
 
@@ -303,6 +311,16 @@ What I'm learning with journaling, 2026-12-14:
       stays bright on the dark page, by design.
 - [x] "Learn more about this cover" jumps to the note; the backref returns to
       the caption.
+- [x] `npm run typecheck && npm run build`.
+
+What I think about when programmers talk about speed, 2026-12-15:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the leading group and
+      the receding line.
+- [x] Archive row at 64×96: the centre slice reads as a pack of riders.
+- [x] Home card at 1280 (the plate swapped into a card to check the 16:10 crop).
+- [x] Light and dark mode: the plate renders the same in both.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
 - Keep the hero at 21:8, or move it to 16:10 and make the wide variant
