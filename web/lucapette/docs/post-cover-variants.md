@@ -5,10 +5,11 @@ same image in very different ways. Each post gets two variants instead: a wide
 one for cards and article heroes, and a tall one for archive rows.
 
 Status (2026-12-15): implemented for the four book posts, the five Highlight
-plates, and three archive covers (Two Years Abroad, What I'm learning with
-journaling, and What I think about when programmers talk about speed). The
-remaining covers still use the legacy single file as a fallback; the
-[migration order](#migration-order) is at the bottom.
+plates, and four archive covers (Two Years Abroad, What I'm learning with
+journaling, What I think about when programmers talk about speed, and My
+experience with Kanban, the first colour one). The remaining covers still use
+the legacy single file as a fallback; the [migration order](#migration-order) is
+at the bottom.
 
 ## Surfaces
 
@@ -192,20 +193,26 @@ the note's backref returns to the link.
 
 ## Archive covers
 
-The backfill of older posts uses the same 2400×1800 (4:3) plate, so the archive
-keeps one visual language. A post can use a pre-1900 print or a CC0 photograph;
-a photograph is converted to the same duotone: grayscale, levels, paper
-`#fffdf8`, ink `#232830`. The master is composed for the 4:3 tile; the 16:9
-article hero crops the top and bottom, and the 2:3 archive row takes a centre
-slice. These covers also set `coverStyle: plate` and carry a `coverNote`, so a
-plate renders the same in dark mode and the "Learn more about this cover" link
-works exactly as it does for the Highlights.
+The backfill of older posts uses the same 2400×1800 (4:3) master, so the archive
+keeps one shape. The treatment follows the source: prints and press negatives are
+converted to the plate — grayscale, levels, paper `#fffdf8`, ink `#232830` — while
+modern photographs keep their colour. The master is composed for the 4:3 tile;
+the 16:9 article hero crops the top and bottom, and the 2:3 archive row takes a
+centre slice. Plate covers set `coverStyle: plate`; a colour cover carries only a
+`coverNote`, so it gets no `post-visual--plate` hook and needs no CSS of its own.
+Either way the "Learn more about this cover" link works exactly as it does for
+the Highlights.
+
+Two Years Abroad is the exception: it is a 2015 photograph printed as a plate
+before the colour rule existed. The five Highlight plates remain plate-only
+because all five sources are prints.
 
 | Post                                                 | Work                                                                                                                                         | Maker          | Date | Source                                      | Licence       |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---- | ------------------------------------------- | ------------- |
 | Two Years Abroad                                     | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                                                                      | Nicolas Vigier | 2015 | Flickr, 4936×3296 original                  | CC0           |
 | What I'm learning with journaling                    | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874)                                                     | Kubo Shunman   | 1793 | The Met, 4000×3002 original                 | CC0           |
 | What I think about when programmers talk about speed | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg) | Agence Rol     | 1928 | Gallica/BnF via Commons, 8333×5709 original | Public domain |
+| My experience with Kanban                            | [FANUC R-2000iB AtWork](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg)                                                    | Unknown        | 2008 | Wikimedia Commons, 3264×2332 original       | Public domain |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -218,6 +225,11 @@ What I think about when programmers talk about speed: the source is wider than
 centred. Levels 53–233, gamma 0.95, before mapping to ink and paper. The press
 negative's number (`Rol 130632`) and the editor's mark in the sky are kept: they
 are the archive, not damage to retouch.
+
+My experience with Kanban: 4:3 centre crop, full height, 3109 wide from the
+3264×2332 original (77px off each side). Autocontrast at a 0.5% cutoff and a 4%
+saturation lift, no duotone. The press photo's control panel, stencilled
+`K20-410 STATION CONTROL PANEL`, is legible at 1:1 and stays in the frame.
 
 ## Everything else
 
@@ -237,7 +249,8 @@ are the archive, not damage to retouch.
   `wide`, archive rows request `tall`; coverless posts fall back to generated
   visuals. Legacy image covers add `post-visual--legacy`, which gives them a
   16:9 article hero instead of the 21:8 banner. `coverStyle: plate` adds
-  `post-visual--plate` for the dark-mode ink treatment. `coverPosition` in front
+  `post-visual--plate` for the dark-mode ink treatment; colour covers omit it.
+  `coverPosition` in front
   matter sets the image's `object-position` on every surface, overriding the
   default center crop.
 - `head.liquid` uses `wide.og` for `og:image` / `twitter:image`.
@@ -262,9 +275,9 @@ are the archive, not damage to retouch.
    compositions from the existing 16:9 art.
 4. **Highlight plates:** shipped as full-bleed 4:3 legacy plates, drawn for the
    shelf tile; draw wide and tall variants next time the set is edited.
-5. **Archive covers (2014–2024):** the backfill uses the same 4:3 plate; prints
-   and CC0 photographs both get the ink/paper treatment. Draw wide and tall
-   variants once the set is stable.
+5. **Archive covers (2014–2024):** the backfill uses the same 4:3 master;
+   prints and press negatives get the ink/paper plate, modern photographs stay
+   colour. Draw wide and tall variants once the set is stable.
 6. **Any new post with a cover** ships both variants from the start.
 7. **Remove the legacy fallback** once the Highlight plates and archive covers
    have both variants.
@@ -320,6 +333,17 @@ What I think about when programmers talk about speed, 2026-12-15:
 - [x] Archive row at 64×96: the centre slice reads as a pack of riders.
 - [x] Home card at 1280 (the plate swapped into a card to check the 16:10 crop).
 - [x] Light and dark mode: the plate renders the same in both.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+My experience with Kanban (first colour archive cover), 2026-12-15:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the near arm, the body
+      panel, and the station panel.
+- [x] Archive row at 64×96: the centre slice keeps the yellow arms legible
+      against the grey plant.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
+- [x] Light and dark mode: colour stays colour on both; no plate treatment.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
