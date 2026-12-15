@@ -5,11 +5,11 @@ same image in very different ways. Each post gets two variants instead: a wide
 one for cards and article heroes, and a tall one for archive rows.
 
 Status (2026-12-15): implemented for the four book posts, the five Highlight
-plates, and four archive covers (Two Years Abroad, What I'm learning with
-journaling, What I think about when programmers talk about speed, and My
-experience with Kanban, the first colour one). The remaining covers still use
-the legacy single file as a fallback; the [migration order](#migration-order) is
-at the bottom.
+plates, and five archive covers (Two Years Abroad, What I'm learning with
+journaling, What I think about when programmers talk about speed, My experience
+with Kanban, the first colour one, and Some notes about one-on-ones, the first
+painting). The remaining covers still use the legacy single file as a fallback;
+the [migration order](#migration-order) is at the bottom.
 
 ## Surfaces
 
@@ -196,23 +196,24 @@ the note's backref returns to the link.
 The backfill of older posts uses the same 2400×1800 (4:3) master, so the archive
 keeps one shape. The treatment follows the source: prints and press negatives are
 converted to the plate — grayscale, levels, paper `#fffdf8`, ink `#232830` — while
-modern photographs keep their colour. The master is composed for the 4:3 tile;
-the 16:9 article hero crops the top and bottom, and the 2:3 archive row takes a
-centre slice. Plate covers set `coverStyle: plate`; a colour cover carries only a
-`coverNote`, so it gets no `post-visual--plate` hook and needs no CSS of its own.
-Either way the "Learn more about this cover" link works exactly as it does for
-the Highlights.
+colour sources keep their colour, both photographs and paintings. The master is
+composed for the 4:3 tile; the 16:9 article hero crops the top and bottom, and the
+2:3 archive row takes a centre slice. Plate covers set `coverStyle: plate`; a
+colour cover carries only a `coverNote`, so it gets no `post-visual--plate` hook
+and needs no CSS of its own. Either way the "Learn more about this cover" link
+works exactly as it does for the Highlights.
 
 Two Years Abroad is the exception: it is a 2015 photograph printed as a plate
 before the colour rule existed. The five Highlight plates remain plate-only
 because all five sources are prints.
 
-| Post                                                 | Work                                                                                                                                         | Maker          | Date | Source                                      | Licence       |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---- | ------------------------------------------- | ------------- |
-| Two Years Abroad                                     | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                                                                      | Nicolas Vigier | 2015 | Flickr, 4936×3296 original                  | CC0           |
-| What I'm learning with journaling                    | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874)                                                     | Kubo Shunman   | 1793 | The Met, 4000×3002 original                 | CC0           |
-| What I think about when programmers talk about speed | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg) | Agence Rol     | 1928 | Gallica/BnF via Commons, 8333×5709 original | Public domain |
-| My experience with Kanban                            | [FANUC R-2000iB AtWork](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg)                                                    | Unknown        | 2008 | Wikimedia Commons, 3264×2332 original       | Public domain |
+| Post                                                 | Work                                                                                                                                         | Maker            | Date | Source                                      | Licence       |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ---- | ------------------------------------------- | ------------- |
+| Two Years Abroad                                     | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                                                                      | Nicolas Vigier   | 2015 | Flickr, 4936×3296 original                  | CC0           |
+| What I'm learning with journaling                    | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874)                                                     | Kubo Shunman     | 1793 | The Met, 4000×3002 original                 | CC0           |
+| What I think about when programmers talk about speed | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg) | Agence Rol       | 1928 | Gallica/BnF via Commons, 8333×5709 original | Public domain |
+| My experience with Kanban                            | [FANUC R-2000iB AtWork](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg)                                                    | Unknown          | 2008 | Wikimedia Commons, 3264×2332 original       | Public domain |
+| Some notes about one-on-ones                         | [Talking It Over](https://www.metmuseum.org/art/collection/search/11758)                                                                     | Enoch Wood Perry | 1872 | The Met, 3811×2888 original                 | CC0           |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -230,6 +231,13 @@ My experience with Kanban: 4:3 centre crop, full height, 3109 wide from the
 3264×2332 original (77px off each side). Autocontrast at a 0.5% cutoff and a 4%
 saturation lift, no duotone. The press photo's control panel, stencilled
 `K20-410 STATION CONTROL PANEL`, is legible at 1:1 and stays in the frame.
+
+Some notes about one-on-ones: 4:3 crop from the 3811×2888 original
+(150,200–3600,2788), no duotone. The first painting in the archive, and the
+reason the colour rule now names paintings: an ink plate flattened the barn's
+lamplight, which is what makes the two figures read as a private conversation
+rather than two men in costume. The crop trims the ceiling beam and keeps the
+horse, the barrel, and the chair in the frame.
 
 ## Everything else
 
@@ -346,6 +354,19 @@ My experience with Kanban (first colour archive cover), 2026-12-15:
 - [x] Light and dark mode: colour stays colour on both; no plate treatment.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
+
+Some notes about one-on-ones (first painting), 2026-12-15:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps both faces, the horse,
+      and the barrel.
+- [x] Archive row at 64×96: the centre slice keeps the listening figure against
+      the barn wall.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
+- [x] Light and dark mode: the painting stays in colour on both; no plate hook.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+## Open questions
 
 - Keep the hero at 21:8, or move it to 16:10 and make the wide variant
   full-frame? 21:8 gives the hero its cinematic band; 16:10 would make the card
