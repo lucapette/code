@@ -207,17 +207,18 @@ Two Years Abroad is the exception: it is a 2015 photograph printed as a plate
 before the colour rule existed. The five Highlight plates remain plate-only
 because all five sources are prints. A portrait print whose composition cannot
 survive a 4:3 crop is mounted whole on the card paper instead, with its paper
-normalised to `#fffdf8` so the sheet blends into the card; the hiring cover is
-the first such mount.
+normalised to `#fffdf8` so the sheet blends into the card; the hiring and
+journaling covers are the first such mounts.
 
-| Post                                                 | Work                                                                                                                                         | Maker            | Date | Source                                      | Licence       |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ---- | ------------------------------------------- | ------------- |
-| Two Years Abroad                                     | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                                                                      | Nicolas Vigier   | 2015 | Flickr, 4936×3296 original                  | CC0           |
-| What I'm learning with journaling                    | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874)                                                     | Kubo Shunman     | 1793 | The Met, 4000×3002 original                 | CC0           |
-| What I think about when programmers talk about speed | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg) | Agence Rol       | 1928 | Gallica/BnF via Commons, 8333×5709 original | Public domain |
-| My experience with Kanban                            | [FANUC R-2000iB AtWork](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg)                                                    | Unknown          | 2008 | Wikimedia Commons, 3264×2332 original       | Public domain |
-| Some notes about one-on-ones                         | [Talking It Over](https://www.metmuseum.org/art/collection/search/11758)                                                                     | Enoch Wood Perry | 1872 | The Met, 3811×2888 original                 | CC0           |
-| A few words about hiring                             | [The competition at the conservatory: At the 79th audition](https://www.metmuseum.org/art/collection/search/757127)                          | Honoré Daumier   | 1870 | The Met, 2967×3648 original                 | CC0           |
+| Post                                                 | Work                                                                                                                                         | Maker              | Date | Source                                       | Licence       |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ---- | -------------------------------------------- | ------------- |
+| Two Years Abroad                                     | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                                                                      | Nicolas Vigier     | 2015 | Flickr, 4936×3296 original                   | CC0           |
+| What I'm learning with journaling                    | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874)                                                     | Kubo Shunman       | 1793 | The Met, 4000×3002 original                  | CC0           |
+| What I think about when programmers talk about speed | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg) | Agence Rol         | 1928 | Gallica/BnF via Commons, 8333×5709 original  | Public domain |
+| My experience with Kanban                            | [FANUC R-2000iB AtWork](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg)                                                    | Unknown            | 2008 | Wikimedia Commons, 3264×2332 original        | Public domain |
+| Some notes about one-on-ones                         | [Talking It Over](https://www.metmuseum.org/art/collection/search/11758)                                                                     | Enoch Wood Perry   | 1872 | The Met, 3811×2888 original                  | CC0           |
+| A few words about hiring                             | [The competition at the conservatory: At the 79th audition](https://www.metmuseum.org/art/collection/search/757127)                          | Honoré Daumier     | 1870 | The Met, 2967×3648 original                  | CC0           |
+| The real power of journaling                         | [Woman Reading](https://www.artic.edu/artworks/29292)                                                                                        | Rembrandt van Rijn | 1634 | Art Institute of Chicago, 2459×3000 original | CC0           |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -252,6 +253,13 @@ gamma 1.0, before mapping to ink and paper. The 16:9 hero and 16:10 card trim
 the top and bottom frame lines but keep the singer, the judges' faces and arms,
 and the vertical borders; the 2:3 archive row centres on the performer and the
 middle judges.
+
+The real power of journaling: the Rembrandt etching is mounted whole for the
+same reason. The full sheet (2459×3000) is scaled to 1640 tall and centred on
+the 2400×1800 card surface at 528,80. Levels 30–215, gamma 1.0, before mapping
+to ink and paper. `coverPosition: center 35%` lifts the 16:9 and 16:10 crops
+enough to keep Rembrandt's signature and date at the top and the open book at
+the bottom; the 2:3 archive row centres on the reader and the book.
 
 ## Everything else
 
@@ -385,6 +393,17 @@ A few words about hiring, 2026-12-15:
 - [x] Article hero at 1280 and 390: the 16:9 crop keeps the whole singer and the
       judges' faces and arms.
 - [x] Archive row at 64×96: the centre slice keeps the singer above the judges.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
+- [x] Light and dark mode: the plate renders the same in both; the paper tile
+      stays bright on the dark page, by design.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+The real power of journaling, 2026-12-15:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps Rembrandt's signature,
+      the reader, and the open book.
+- [x] Archive row at 64×96: the centre slice keeps the bent head and the book.
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
 - [x] Light and dark mode: the plate renders the same in both; the paper tile
       stays bright on the dark page, by design.
