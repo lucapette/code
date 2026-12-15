@@ -1,9 +1,16 @@
 # find-images
 
 Find public-domain / CC0 image candidates for articles and covers. Searches The
-Met, the Art Institute of Chicago, and the Cleveland Museum of Art in parallel,
-downloads the originals into a temp directory, verifies every file with `sips`,
-and writes a contact sheet to browse.
+Met, the Art Institute of Chicago, the Cleveland Museum of Art, Wikimedia
+Commons, and Openverse in parallel, downloads the originals into a temp
+directory, verifies every file with `sips`, and writes a contact sheet to
+browse.
+
+The museum sources are strong for prints and photographs up to the early 20th
+century. Wikimedia Commons and Openverse are there for modern subjects, where a
+2010s office, street, or runner is the point. Both are filtered to CC0 and
+public-domain marks only; Commons photographs are often CC BY-SA and get
+dropped, so modern queries can return few candidates.
 
 This replaces the old `web/lucapette/scripts/find-images.ts` script. It is a
 research tool: the licence flag gets you a candidate, not a licence review.
@@ -41,14 +48,14 @@ Metadata:      /var/folders/.../find-images-123456/candidates.json
 
 ## Flags
 
-| Flag         | Default | Meaning                                                        |
-| ------------ | ------- | -------------------------------------------------------------- |
-| `-q`         |         | Search query; required.                                        |
-| `-source`    | `all`   | `met`, `artic`, `cleveland`, a comma-separated list, or `all`. |
-| `-limit`     | `8`     | Candidates per source, 1–20.                                   |
-| `-jobs`      | `6`     | Maximum concurrent requests, 1–32.                             |
-| `-min-edge`  | `2000`  | Mark files below this long edge as too small for a cover.      |
-| `-out`       | temp    | Output directory.                                              |
+| Flag         | Default | Meaning                                                                         |
+| ------------ | ------- | ------------------------------------------------------------------------------- |
+| `-q`         |         | Search query; required.                                                         |
+| `-source`    | `all`   | `met`, `artic`, `cleveland`, `commons`, `openverse`, comma-separated, or `all`. |
+| `-limit`     | `8`     | Candidates per source, 1–20.                                                    |
+| `-jobs`      | `6`     | Maximum concurrent requests, 1–32.                                              |
+| `-min-edge`  | `2000`  | Mark files below this long edge as too small for a cover.                       |
+| `-out`       | temp    | Output directory.                                                               |
 
 ## Output
 
@@ -64,6 +71,13 @@ Metadata:      /var/folders/.../find-images-123456/candidates.json
 - The Met's search returns IDs, so its object records are fetched with a bounded
   worker pool (`-jobs`).
 - AIC and Cleveland return metadata and image URLs in one request.
+- Wikimedia Commons uses the MediaWiki `generator=search` API and keeps only
+  CC0 and public-domain records. CirrusSearch answers "too busy" under load, so
+  the adapter retries with a short backoff; files above 60MB are skipped.
+- Openverse is queried with `license=cc0,pdm` and `excluded_source=stocksnap`.
+  Its Flickr results are commonly 1024px, which the size check flags.
+- Transient failures (429/5xx, gateway timeouts, "too busy") are retried up to
+  four times; other errors fail the source.
 - Downloads also run through the worker pool, then each file goes through
   `sips -1 -g pixelWidth -g pixelHeight`.
 - A failing source is reported but does not discard the other sources.

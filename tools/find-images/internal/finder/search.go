@@ -47,6 +47,10 @@ func SearchAll(
 				candidates, err = searchArtic(ctx, client, query, limit, jobs)
 			case SourceCleveland:
 				candidates, err = searchCleveland(ctx, client, query, limit, jobs)
+			case SourceCommons:
+				candidates, err = searchCommons(ctx, client, query, limit, jobs)
+			case SourceOpenverse:
+				candidates, err = searchOpenverse(ctx, client, query, limit, jobs)
 			default:
 				err = fmt.Errorf("unknown source %q", source)
 			}

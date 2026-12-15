@@ -149,7 +149,7 @@ func parseOptions(args []string) (options, error) {
 	fs.Usage = func() {
 		fmt.Fprintf(
 			os.Stderr,
-			"Usage: find-images -q \"writing master\" [-source met,artic,cleveland] [-limit 8] [-jobs 6] [-min-edge 2000] [-out DIR]\n",
+			"Usage: find-images -q \"writing master\" [-source met,artic,cleveland,commons,openverse] [-limit 8] [-jobs 6] [-min-edge 2000] [-out DIR]\n",
 		)
 		fs.PrintDefaults()
 	}
@@ -158,7 +158,7 @@ func parseOptions(args []string) (options, error) {
 	sourceArg := fs.String(
 		"source",
 		"all",
-		"comma-separated sources: met, artic, cleveland, or all",
+		"comma-separated sources: met, artic, cleveland, commons, openverse, or all",
 	)
 	limit := fs.Int("limit", 8, "candidates per source (1-20)")
 	jobs := fs.Int("jobs", 6, "maximum concurrent requests (1-32)")
@@ -214,7 +214,7 @@ func parseSources(value string) ([]finder.Source, error) {
 		}
 		if !valid {
 			return nil, fmt.Errorf(
-				"unknown source %q; use met, artic, cleveland, or all",
+				"unknown source %q; use met, artic, cleveland, commons, openverse, or all",
 				source,
 			)
 		}

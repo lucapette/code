@@ -22,10 +22,18 @@ const (
 	SourceMet       Source = "met"
 	SourceArtic     Source = "artic"
 	SourceCleveland Source = "cleveland"
+	SourceCommons   Source = "commons"
+	SourceOpenverse Source = "openverse"
 )
 
 // AllSources is the default source order.
-var AllSources = []Source{SourceMet, SourceArtic, SourceCleveland}
+var AllSources = []Source{
+	SourceMet,
+	SourceArtic,
+	SourceCleveland,
+	SourceCommons,
+	SourceOpenverse,
+}
 
 // Label returns the human-readable collection name.
 func (s Source) Label() string {
@@ -36,6 +44,10 @@ func (s Source) Label() string {
 		return "Art Institute of Chicago"
 	case SourceCleveland:
 		return "Cleveland Museum of Art"
+	case SourceCommons:
+		return "Wikimedia Commons"
+	case SourceOpenverse:
+		return "Openverse"
 	default:
 		return string(s)
 	}
