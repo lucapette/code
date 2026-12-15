@@ -219,6 +219,7 @@ journaling covers are the first such mounts.
 | Some notes about one-on-ones                         | [Talking It Over](https://www.metmuseum.org/art/collection/search/11758)                                                                     | Enoch Wood Perry   | 1872 | The Met, 3811×2888 original                  | CC0           |
 | A few words about hiring                             | [The competition at the conservatory: At the 79th audition](https://www.metmuseum.org/art/collection/search/757127)                          | Honoré Daumier     | 1870 | The Met, 2967×3648 original                  | CC0           |
 | The real power of journaling                         | [Woman Reading](https://www.artic.edu/artworks/29292)                                                                                        | Rembrandt van Rijn | 1634 | Art Institute of Chicago, 2459×3000 original | CC0           |
+| All I have done wrong running a product team         | [The Scream](https://www.artic.edu/artworks/17229)                                                                                           | Edvard Munch       | 1895 | Art Institute of Chicago, 2197×3000 original | CC0           |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -260,6 +261,14 @@ the 2400×1800 card surface at 528,80. Levels 30–215, gamma 1.0, before mappin
 to ink and paper. `coverPosition: center 35%` lifts the 16:9 and 16:10 crops
 enough to keep Rembrandt's signature and date at the top and the open book at
 the bottom; the 2:3 archive row centres on the reader and the book.
+
+All I have done wrong running a product team: the 1895 lithograph is a vertical
+print, so the 4:3 master takes a landscape band from the printed image
+(80,1100–2120,2630), full width, keeping the figure, the two friends, and the
+bridge; the top of the sky and the bottom of the bridge are trimmed. The
+2040×1530 band is scaled to 2400×1800. Levels 40–225, gamma 1.0, before mapping
+to ink and paper. The 16:9 hero and 16:10 card centre on the face; the 2:3
+archive row centres on the face and the bridge.
 
 ## Everything else
 
@@ -404,6 +413,17 @@ The real power of journaling, 2026-12-15:
 - [x] Article hero at 1280 and 390: the 16:9 crop keeps Rembrandt's signature,
       the reader, and the open book.
 - [x] Archive row at 64×96: the centre slice keeps the bent head and the book.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
+- [x] Light and dark mode: the plate renders the same in both; the paper tile
+      stays bright on the dark page, by design.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+All I have done wrong running a product team, 2026-12-15:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the face, the top of the
+      head, and the bridge.
+- [x] Archive row at 64×96: the centre slice keeps the face and the bridge.
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
 - [x] Light and dark mode: the plate renders the same in both; the paper tile
       stays bright on the dark page, by design.
