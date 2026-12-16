@@ -227,6 +227,7 @@ journaling covers are the first such mounts.
 | Tmux and I in 2017                                   | [Composition (No. 1) Gray-Red](https://www.artic.edu/artworks/65821)                                                                         | Piet Mondrian             | 1935    | Art Institute of Chicago, 2182×2250 original | CC0           |
 | My experience with standups                          | [Circle Dance](https://www.artic.edu/artworks/80244)                                                                                         | David Teniers the Younger | 1635/68 | Art Institute of Chicago, 3000×2373 original | CC0           |
 | My experience with Go                                | [Go Gopher](https://go.dev/brand) behind a Go board drawn for the cover                                                                      | Renee French (gopher)     | —       | go.dev official 465×619 SVG; original 19×19 board | CC BY 4.0 |
+| The Appeal of Static Typing                          | [Wooden Moveable Type](https://clevelandart.org/art/1924.973)                                                                               | Unknown (China, Nigur)    | probably 1800s | Cleveland Museum of Art, 3400×2596 original  | CC0           |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -305,6 +306,13 @@ and the board's front edge without a
 the middle of the board. No plate treatment: the blue gopher and warm board
 stay in colour. The gopher's CC BY 4.0 attribution, licence link, and note that
 it was scaled and composed with a new board live in `coverNote`.
+
+The Appeal of Static Typing: 4:3 crop from the 3400×2596 original
+(0,23–3400,2573), trimming 23px top and bottom, then scaled to 2400×1800. No
+levels, no duotone: a colour object photograph keeps its colour and has no
+plate hook. No `coverPosition`: the block sits entirely inside the 16:9 hero
+and 16:10 card centre crops, and the 2:3 archive row's centre slice keeps the
+whole carved face of the block.
 
 ## Everything else
 
@@ -497,6 +505,15 @@ My experience with Go, 2026-12-16:
       the board, stones included.
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
 - [x] Light and dark mode: the cover stays in colour on both; no plate hook.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+The Appeal of Static Typing, 2026-12-16:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the whole block.
+- [x] Archive row at 64×96: the centre slice keeps the carved face of the block.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
+- [x] Light and dark mode: the photograph stays in colour on both; no plate hook.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
