@@ -210,17 +210,18 @@ survive a 4:3 crop is mounted whole on the card paper instead, with its paper
 normalised to `#fffdf8` so the sheet blends into the card; the hiring and
 journaling covers are the first such mounts.
 
-| Post                                                 | Work                                                                                                                                         | Maker              | Date | Source                                       | Licence       |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ---- | -------------------------------------------- | ------------- |
-| Two Years Abroad                                     | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                                                                      | Nicolas Vigier     | 2015 | Flickr, 4936×3296 original                   | CC0           |
-| What I'm learning with journaling                    | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874)                                                     | Kubo Shunman       | 1793 | The Met, 4000×3002 original                  | CC0           |
-| What I think about when programmers talk about speed | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg) | Agence Rol         | 1928 | Gallica/BnF via Commons, 8333×5709 original  | Public domain |
-| My experience with Kanban                            | [FANUC R-2000iB AtWork](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg)                                                    | Unknown            | 2008 | Wikimedia Commons, 3264×2332 original        | Public domain |
-| Some notes about one-on-ones                         | [Talking It Over](https://www.metmuseum.org/art/collection/search/11758)                                                                     | Enoch Wood Perry   | 1872 | The Met, 3811×2888 original                  | CC0           |
-| A few words about hiring                             | [The competition at the conservatory: At the 79th audition](https://www.metmuseum.org/art/collection/search/757127)                          | Honoré Daumier     | 1870 | The Met, 2967×3648 original                  | CC0           |
-| The real power of journaling                         | [Woman Reading](https://www.artic.edu/artworks/29292)                                                                                        | Rembrandt van Rijn | 1634 | Art Institute of Chicago, 2459×3000 original | CC0           |
-| All I have done wrong running a product team         | [The Scream](https://www.artic.edu/artworks/17229)                                                                                           | Edvard Munch       | 1895 | Art Institute of Chicago, 2197×3000 original | CC0           |
-| Tmux and I in 2017                                   | [Composition (No. 1) Gray-Red](https://www.artic.edu/artworks/65821)                                                                         | Piet Mondrian      | 1935 | Art Institute of Chicago, 2182×2250 original | CC0           |
+| Post                                                 | Work                                                                                                                                         | Maker                     | Date    | Source                                       | Licence       |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ------- | -------------------------------------------- | ------------- |
+| Two Years Abroad                                     | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                                                                      | Nicolas Vigier            | 2015    | Flickr, 4936×3296 original                   | CC0           |
+| What I'm learning with journaling                    | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874)                                                     | Kubo Shunman              | 1793    | The Met, 4000×3002 original                  | CC0           |
+| What I think about when programmers talk about speed | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg) | Agence Rol                | 1928    | Gallica/BnF via Commons, 8333×5709 original  | Public domain |
+| My experience with Kanban                            | [FANUC R-2000iB AtWork](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg)                                                    | Unknown                   | 2008    | Wikimedia Commons, 3264×2332 original        | Public domain |
+| Some notes about one-on-ones                         | [Talking It Over](https://www.metmuseum.org/art/collection/search/11758)                                                                     | Enoch Wood Perry          | 1872    | The Met, 3811×2888 original                  | CC0           |
+| A few words about hiring                             | [The competition at the conservatory: At the 79th audition](https://www.metmuseum.org/art/collection/search/757127)                          | Honoré Daumier            | 1870    | The Met, 2967×3648 original                  | CC0           |
+| The real power of journaling                         | [Woman Reading](https://www.artic.edu/artworks/29292)                                                                                        | Rembrandt van Rijn        | 1634    | Art Institute of Chicago, 2459×3000 original | CC0           |
+| All I have done wrong running a product team         | [The Scream](https://www.artic.edu/artworks/17229)                                                                                           | Edvard Munch              | 1895    | Art Institute of Chicago, 2197×3000 original | CC0           |
+| Tmux and I in 2017                                   | [Composition (No. 1) Gray-Red](https://www.artic.edu/artworks/65821)                                                                         | Piet Mondrian             | 1935    | Art Institute of Chicago, 2182×2250 original | CC0           |
+| My experience with standups                          | [Circle Dance](https://www.artic.edu/artworks/80244)                                                                                         | David Teniers the Younger | 1635/68 | Art Institute of Chicago, 3000×2373 original | CC0           |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -278,6 +279,14 @@ is scaled to 2400×1800. No duotone; the painting stays in colour.
 `coverPosition: center bottom` is required because the 16:9 hero and 16:10 card
 would otherwise crop the red pane at the bottom; the 2:3 archive row takes the
 centre slice, which keeps the grid and the red pane.
+
+My experience with standups: 4:3 crop from the 3000×2373 original
+(400,500–2800,2300), keeping the ring, the barn, and the seated musician and
+trimming the left bench and the right edge of the scene. The crop is 2400×1800
+at native size, no scaling. Levels 30–160, gamma 1.0, before mapping to ink and
+paper. `coverPosition: 58% 60%`: the x offset keeps the ring in the 2:3 archive
+row instead of the empty barn, and the y offset keeps the dancers' feet in the
+16:9 hero while leaving the barn roof.
 
 ## Everything else
 
@@ -447,6 +456,18 @@ Tmux and I in 2017, 2026-12-15:
       pane.
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
 - [x] Light and dark mode: the painting stays in colour on both; no plate hook.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+My experience with standups, 2026-12-16:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the ring, the barn, and
+      the seated musician.
+- [x] Archive row at 64×96: the 58% x offset keeps the ring rather than the
+      empty barn.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
+- [x] Light and dark mode: the plate renders the same in both; the paper tile
+      stays bright on the dark page, by design.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
