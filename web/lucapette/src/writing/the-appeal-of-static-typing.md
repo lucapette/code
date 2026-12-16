@@ -11,6 +11,13 @@ keywords:
   - Ruby
   - static typing
   - dynamic typing
+coverNote: >-
+  The cover is *Wooden Moveable Type* (probably 1800s), a carved wooden type
+  block in the [Cleveland Museum of Art's collection](https://clevelandart.org/art/1924.973)
+  (CC0). Each block carries a single character, cut in reverse and fixed before
+  the page can be printed; static types do the same check for a program,
+  catching the wrong piece before it gets to run. This one is a colour object
+  photograph, so it stays in colour rather than becoming an ink plate.
 ---
 
 Before I dive into the topic, let me make a few premises:
