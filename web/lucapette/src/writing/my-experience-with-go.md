@@ -5,6 +5,13 @@ date: "2017-11-09T00:00:00Z"
 description: I have been using Go long enough to form opinions around it
 keywords: golang, go, programming language
 title: My experience with Go
+coverNote: >-
+  The cover is a composition made for this post. The
+  [Go Gopher](https://go.dev/brand) was created by Renee French and is licensed
+  under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
+  (CC BY 4.0); it is scaled and set behind a Go board drawn for the cover. Go
+  the language and Go the board game share a name, so the mascot gets to play
+  the older one — and this cover gets to stay in colour.
 aliases:
   - /my-experience-with-go
 ---
