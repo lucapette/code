@@ -203,6 +203,10 @@ colour cover carries only a `coverNote`, so it gets no `post-visual--plate` hook
 and needs no CSS of its own. Either way the "Learn more about this cover" link
 works exactly as it does for the Highlights.
 
+Sources are institutional CC0 or public-domain material, with one attributed
+exception: the Go cover's gopher is CC BY 4.0 and composed with an original
+board, as noted in its `coverNote` and below.
+
 Two Years Abroad is the exception: it is a 2015 photograph printed as a plate
 before the colour rule existed. The five Highlight plates remain plate-only
 because all five sources are prints. A portrait print whose composition cannot
@@ -222,6 +226,7 @@ journaling covers are the first such mounts.
 | All I have done wrong running a product team         | [The Scream](https://www.artic.edu/artworks/17229)                                                                                           | Edvard Munch              | 1895    | Art Institute of Chicago, 2197×3000 original | CC0           |
 | Tmux and I in 2017                                   | [Composition (No. 1) Gray-Red](https://www.artic.edu/artworks/65821)                                                                         | Piet Mondrian             | 1935    | Art Institute of Chicago, 2182×2250 original | CC0           |
 | My experience with standups                          | [Circle Dance](https://www.artic.edu/artworks/80244)                                                                                         | David Teniers the Younger | 1635/68 | Art Institute of Chicago, 3000×2373 original | CC0           |
+| My experience with Go                                | [Go Gopher](https://go.dev/brand) behind a Go board drawn for the cover                                                                      | Renee French (gopher)     | —       | go.dev official 465×619 SVG; original 19×19 board | CC BY 4.0 |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -287,6 +292,19 @@ at native size, no scaling. Levels 30–160, gamma 1.0, before mapping to ink an
 paper. `coverPosition: 58% 60%`: the x offset keeps the ring in the 2:3 archive
 row instead of the empty barn, and the y offset keeps the dancers' feet in the
 16:9 hero while leaving the barn roof.
+
+My experience with Go: the first composed cover and the first CC BY (not CC0)
+source in the archive. The official Go Gopher (`front.svg`, 465×619) was
+rendered at 850px high, then scaled to 94% with the rest of the drawing and set
+behind an original 19×19 Go board drawn as vector and rasterised at 2400×1800.
+The 4:3 master sits on the card paper (`#fffdf8`); the whole composition fits
+inside the centre 16:9 band (about y=294–1502 of 1800, with the board shadow
+fading by about y=1524), so the 16:9 hero and 16:10 card keep the gopher's ears
+and the board's front edge without a
+`coverPosition`, while the 2:3 archive row's centre slice keeps the gopher and
+the middle of the board. No plate treatment: the blue gopher and warm board
+stay in colour. The gopher's CC BY 4.0 attribution, licence link, and note that
+it was scaled and composed with a new board live in `coverNote`.
 
 ## Everything else
 
@@ -468,6 +486,17 @@ My experience with standups, 2026-12-16:
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
 - [x] Light and dark mode: the plate renders the same in both; the paper tile
       stays bright on the dark page, by design.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+My experience with Go, 2026-12-16:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the gopher's ears and
+      the whole board.
+- [x] Archive row at 64×96: the centre slice keeps the gopher and the middle of
+      the board, stones included.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
+- [x] Light and dark mode: the cover stays in colour on both; no plate hook.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
