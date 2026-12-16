@@ -7,6 +7,14 @@ description:
   don't like about them.
 keywords: standup, leading developers
 title: My experience with standups
+coverStyle: plate
+coverPosition: "58% 60%"
+coverNote: >-
+  The cover is David Teniers the Younger's *Circle Dance* (1635/68), an etching
+  in the [Art Institute of Chicago's collection](https://www.artic.edu/artworks/80244)
+  (CC0). Two couples spin in a ring outside a barn while a musician plays; a
+  standup is also a ring of people on their feet, though the music is usually
+  missing and nobody kicks their heels.
 ---
 
 I have never liked standups despite running them for years. They are a symptom
