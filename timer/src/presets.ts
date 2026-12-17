@@ -112,13 +112,12 @@ export const BUILTIN_PRESETS: readonly Preset[] = [
       { seconds: 60, label: 'shadow rope turns' },
     ],
   },
-  /* The current safe re-entry stage: seven rounds of 30s on / 30s off.
-     Later stages belong to the round builder, not to a wall of presets. */
+  /* Ten rounds of 30s on / 30s off — ten minutes flat. */
   {
     id: 'p-jumprope',
     name: 'Jump rope',
     category: 'Workouts',
-    intervals: Array.from({ length: 7 }, () => [
+    intervals: Array.from({ length: 10 }, () => [
       { seconds: 30, label: 'jump' },
       { seconds: 30, label: 'rest', kind: 'rest' as const },
     ]).flat(),

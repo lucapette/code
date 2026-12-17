@@ -39,6 +39,11 @@ Nothing right now — next up is URL share + host (see Suggested order).
 
 ## Done
 
+- **2026-12-17** — Jump rope back to ten rounds. Restored the built-in
+  Jump rope preset to ten rounds of 30s on / 30s off (ten minutes flat);
+  the seven-round trim was a misread of the request and the warmup /
+  cooldown additions don't need it. Type-check, tests and the build green.
+
 - **2026-12-15** — Jump rope warmup and cooldown. Added the pre-jump
   dynamic warmup (10 intervals / 6:00: march, ankles and leg swings split
   left/right, arms, wrists, calves, squats, shadow rope) and the
