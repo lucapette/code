@@ -228,6 +228,7 @@ journaling covers are the first such mounts.
 | My experience with standups                          | [Circle Dance](https://www.artic.edu/artworks/80244)                                                                                         | David Teniers the Younger | 1635/68        | Art Institute of Chicago, 3000×2373 original      | CC0           |
 | My experience with Go                                | [Go Gopher](https://go.dev/brand) behind a Go board drawn for the cover                                                                      | Renee French (gopher)     | —              | go.dev official 465×619 SVG; original 19×19 board | CC BY 4.0     |
 | The Appeal of Static Typing                          | [Wooden Moveable Type](https://clevelandart.org/art/1924.973)                                                                                | Unknown (China, Nigur)    | probably 1800s | Cleveland Museum of Art, 3400×2596 original       | CC0           |
+| Utility Modules Aren't Useful                        | [Yellow-Red-Blue](https://www.centrepompidou.fr/fr/ressources/oeuvre/cEpEKE)                                                                 | Wassily Kandinsky         | 1925           | Centre Pompidou via Commons, 4780×3074 original   | Public domain |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -313,6 +314,19 @@ levels, no duotone: a colour object photograph keeps its colour and has no
 plate hook. No `coverPosition`: the block sits entirely inside the 16:9 hero
 and 16:10 card centre crops, and the 2:3 archive row's centre slice keeps the
 whole carved face of the block.
+
+Utility Modules Aren't Useful: 4:3 crop from the 4780×3074 original
+(442,78–4338,3000): the image is a framed photograph of the painting, so 78px
+top and bottom clear the frame and wall, and the 4:3 width trims the sides;
+the crop is scaled to 2400×1800. No levels, no duotone: a colour painting
+keeps its colour and has no plate hook. The Commons file is a PD-Art
+photograph of a public-domain work (Kandinsky died in 1944).
+`coverPosition: "center 7%"`: a centred crop would slice the sun disc at the
+top and the black dot at the bottom in the 16:9 hero and 16:10 card; the 7%
+offset keeps the sun disc and nearly all of its halo in the hero (all of it in
+the card), while the card ends just above the black dot. The 2:3 archive row
+takes the centre slice, which keeps the sun disc, yellow panel, diagonal, and
+checkerboards.
 
 ## Everything else
 
@@ -514,6 +528,18 @@ The Appeal of Static Typing, 2026-12-16:
 - [x] Archive row at 64×96: the centre slice keeps the carved face of the block.
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop).
 - [x] Light and dark mode: the photograph stays in colour on both; no plate hook.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+Utility Modules Aren't Useful, 2026-12-17:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the sun disc and halo,
+      the yellow panel, blue disc, and checkerboards.
+- [x] Archive row at 64×96: the centre slice keeps the sun disc, yellow panel,
+      pink mass, diagonal, and checkerboards.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
+      keeps the sun disc and halo whole and drops the bottom black dot.
+- [x] Light and dark mode: the painting stays in colour on both; no plate hook.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
