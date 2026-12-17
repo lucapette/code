@@ -7,6 +7,15 @@ tags:
 keywords:
   - programming
   - practice
+coverPosition: "center 7%"
+coverNote: >-
+  The cover is Wassily Kandinsky's *Yellow-Red-Blue* (1925), an oil on canvas
+  in the [Centre Pompidou's collection](https://www.centrepompidou.fr/fr/ressources/oeuvre/cEpEKE)
+  (AM 1976-856), in the public domain. A yellow rectangle, a red wedge, a blue
+  circle, a checkerboard: none of these is a general-purpose tool, and each
+  was put there to do one specific job. That is the argument I make below
+  about utility modules, in paint. It is a colour painting, so it stays in
+  colour rather than becoming an ink plate.
 ---
 
 If [someone](https://twitter.com/taniarascia) I admire encourages me to
