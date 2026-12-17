@@ -55,6 +55,11 @@ const COUNTDOWN_LONG_FREQ = FINAL_STRETCH_FREQ;
 const COUNTDOWN_LONG_DURATION = 1000;
 const TICK_VOLUME = 0.4;
 
+/* A fresh start is armed with the same four-cue countdown that closes an
+   interval: three ticks, then the held tone ending on the first interval's
+   boundary. */
+const START_CUE_SECONDS = 4;
+
 const DEFAULT_ANNOUNCE: AnnounceSettings = { voice: true, vibrate: true };
 
 /* Monotonic id source for draft rows (stable x-for keys). */
@@ -137,11 +142,13 @@ function timerApp(): TimerApp {
     lastCountdownTick: null,      // last countdown cue beaten for this interval (4 | 3 | 2 | 1 | null)
 
     /* --- Timer state --- */
-    status: 'IDLE',           // IDLE | RUNNING | PAUSED
+    status: 'IDLE',           // IDLE | GET_READY | RUNNING | PAUSED
     rafId: null,              // requestAnimationFrame id
     heartbeat: { start() {}, stop() {} }, // replaced by init()'s real heartbeat
     startTimestamp: null,     // Date.now() baseline for elapsed math
     baseElapsed: 0,           // seconds elapsed, frozen at pause
+    leadInEndsAt: null,       // wall-clock timestamp the start cue ends
+    leadInRemaining: 0,       // seconds left in the start cue
     lastSpokenMinute: null,   // last minute boundary already announced
     wakeLock: null,           // screen wake lock handle
     theme: 'dark',
@@ -232,7 +239,7 @@ function timerApp(): TimerApp {
       this.heartbeat = createHeartbeat(() => this.advance());
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
-          if (this.status === 'RUNNING') {
+          if (this.status === 'RUNNING' || this.status === 'GET_READY') {
             this.requestWakeLock();
             this.advance();
           }
@@ -258,7 +265,10 @@ function timerApp(): TimerApp {
 
     /* --- Getters (reactively bound to the DOM) ------------------------ */
     get displayTime() {
-      return TimerEngine.formatClock(Math.ceil(Math.max(0, this.intervalRemaining)));
+      const seconds = this.status === 'GET_READY'
+        ? this.leadInRemaining
+        : this.intervalRemaining;
+      return TimerEngine.formatClock(Math.ceil(Math.max(0, seconds)));
     },
 
     /* Whether the countdown reads H:MM:SS, which gets a smaller type ramp.
@@ -301,6 +311,7 @@ function timerApp(): TimerApp {
     },
 
     get intervalCaption() {
+      if (this.status === 'GET_READY') return 'get ready';
       if (this.status === 'PAUSED') return 'paused';
       if (this.status === 'IDLE') {
         const first = (this.session.intervals[0]?.label || '').trim();
@@ -315,6 +326,7 @@ function timerApp(): TimerApp {
     /* Color for the big countdown: urgency-driven, idle stays calm. A rest
        interval stays calm (accent) — recovery doesn't turn amber/red. */
     get clockColor() {
+      if (this.status === 'GET_READY') return 'var(--accent)';
       if (this.isRestNow) return 'var(--accent)';
       return URGENCY_COLOR[TimerEngine.urgency(this.intervalRemaining)];
     },
@@ -347,6 +359,7 @@ function timerApp(): TimerApp {
 
     get playLabel() {
       if (this.status === 'RUNNING') return 'Pause';
+      if (this.status === 'GET_READY') return 'Cancel';
       return this.status === 'PAUSED' ? 'Resume' : 'Start';
     },
 
@@ -441,7 +454,7 @@ function timerApp(): TimerApp {
     /* Tail-of-interval cue classes: one class per countdown cue, so each beat
        restarts the sweep under the clock. */
     get stagePulse(): string {
-      if (this.status !== 'RUNNING') return '';
+      if (this.status !== 'RUNNING' && this.status !== 'GET_READY') return '';
       return this.lastCountdownTick !== null ? `tick-${this.lastCountdownTick}` : '';
     },
 
@@ -508,19 +521,34 @@ function timerApp(): TimerApp {
     togglePlay() {
       if (this.status === 'RUNNING') {
         this.pause();
+      } else if (this.status === 'GET_READY') {
+        /* The start cue is only a warning — no interval has begun — so the
+           main button cancels it and lands back on the staging screen. */
+        this.reset();
       } else {
         this.start();
       }
     },
 
     start() {
-      if (this.status === 'RUNNING') return;
+      if (this.status === 'RUNNING' || this.status === 'GET_READY') return;
       /* Create/resume the AudioContext inside the Start tap — beeps fire
          later from rAF, where browsers will not let a suspended context
          start, leaving the tone silent. It also claims the audio route for
          the length of the session (see claimAudioSession). */
       this.unlockAudio();
       const total = TimerEngine.totalDuration(this.session.intervals);
+
+      /* A fresh start is armed: the first interval waits for the lead-in
+         cue so it can begin on the boundary. Resuming from pause keeps its
+         immediate, no-lead-in behavior. */
+      if (this.status === 'IDLE') {
+        this.baseElapsed = 0;
+        this.sessionRemaining = total;
+        this.beginLeadIn();
+        return;
+      }
+
       if (this.sessionRemaining <= 0) {
         this.baseElapsed = 0;
         this.sessionRemaining = total;
@@ -545,6 +573,35 @@ function timerApp(): TimerApp {
       this.requestWakeLock();
       this.heartbeat.start();
       this.tick();
+    },
+
+    /* Arm a fresh session: four seconds of the countdown cues before the
+       first interval starts. The cues are driven off wall-clock time, so
+       hiding the tab or a slow frame cannot push the boundary. */
+    beginLeadIn() {
+      this.status = 'GET_READY';
+      this.leadInEndsAt = Date.now() + START_CUE_SECONDS * 1000;
+      this.leadInRemaining = START_CUE_SECONDS;
+      this.lastCountdownTick = null;
+      this.requestWakeLock();
+      this.heartbeat.start();
+      this.tick();
+    },
+
+    /* The held last cue ends: start the first interval exactly on the
+       boundary it was counting toward. */
+    beginRunning() {
+      const startedAt = this.leadInEndsAt ?? Date.now();
+      this.leadInEndsAt = null;
+      this.leadInRemaining = 0;
+      this.status = 'RUNNING';
+      this.startTimestamp = startedAt;
+      this.announcedIntervalIndex = null;
+      this.stretchBeeped = false;
+      this.lastCountdownTick = null;
+      this.updateIntervalFromElapsed(0);
+      this.lastSpokenMinute = Math.ceil(this.intervalRemaining / 60);
+      this.advance();
     },
 
     pause() {
@@ -574,7 +631,7 @@ function timerApp(): TimerApp {
        and while paused (a paused session just freezes at the new boundary);
        skipping the final interval ends the session. */
     skip() {
-      if (this.status === 'IDLE') return;
+      if (this.status === 'IDLE' || this.status === 'GET_READY') return;
       /* A skip lands on the next interval with a cue at the tap, so it is a
          gesture that has to prime audio too — a session skipped out of pause
          had released the route. */
@@ -612,13 +669,15 @@ function timerApp(): TimerApp {
       this.announcedIntervalIndex = null;
       this.stretchBeeped = false;
       this.lastCountdownTick = null;
+      this.leadInEndsAt = null;
+      this.leadInRemaining = 0;
       this.heartbeat.stop();
       this.stopWakeLock();
       this.releaseAudioSession();
     },
 
     applyPreset(id: string) {
-      if (this.status === 'RUNNING') return;
+      if (this.status === 'RUNNING' || this.status === 'GET_READY') return;
       const preset = this.presets.find((p) => p.id === id);
       if (!preset) return;
       this.session = {
@@ -639,6 +698,8 @@ function timerApp(): TimerApp {
       this.announcedIntervalIndex = null;
       this.stretchBeeped = false;
       this.lastCountdownTick = null;
+      this.leadInEndsAt = null;
+      this.leadInRemaining = 0;
     },
 
     /* --- Engine -------------------------------------------------------- */
@@ -650,6 +711,10 @@ function timerApp(): TimerApp {
        would compute a huge elapsed (startTimestamp is old) and complete() a
        session that was only paused. */
     advance() {
+      if (this.status === 'GET_READY') {
+        this.advanceLeadIn();
+        return;
+      }
       if (this.status !== 'RUNNING') return;
       const elapsed = this.baseElapsed + (Date.now() - (this.startTimestamp ?? Date.now())) / 1000;
       const total = TimerEngine.totalDuration(this.session.intervals);
@@ -689,10 +754,28 @@ function timerApp(): TimerApp {
       }
     },
 
+    /* Tick the start cue. Same four-cue shape as an interval's close: the
+       held tone starts at one second left and ends on the first interval. */
+    advanceLeadIn() {
+      if (this.status !== 'GET_READY' || this.leadInEndsAt === null) return;
+      this.leadInRemaining = Math.max(0, (this.leadInEndsAt - Date.now()) / 1000);
+      const tick = TimerEngine.countdownTick(this.leadInRemaining, this.lastCountdownTick);
+      if (tick !== null) {
+        this.lastCountdownTick = tick;
+        this.playBeep(
+          tick === 1 ? COUNTDOWN_LONG_FREQ : COUNTDOWN_TICK_FREQ,
+          tick === 1 ? COUNTDOWN_LONG_DURATION : COUNTDOWN_TICK_DURATION,
+          'sine',
+          TICK_VOLUME
+        );
+      }
+      if (this.leadInRemaining <= 0) this.beginRunning();
+    },
+
     tick() {
-      if (this.status !== 'RUNNING') return;
+      if (this.status !== 'RUNNING' && this.status !== 'GET_READY') return;
       this.advance();
-      if (this.status !== 'RUNNING') return;
+      if (this.status !== 'RUNNING' && this.status !== 'GET_READY') return;
       this.rafId = requestAnimationFrame(() => this.tick());
     },
 
@@ -746,6 +829,8 @@ function timerApp(): TimerApp {
       this.heartbeat.stop();
       this.stopWakeLock();
       this.view = 'library';
+      this.leadInEndsAt = null;
+      this.leadInRemaining = 0;
 
       if (this.announce.voice) this.speak('Time is up!');
       this.playBeep(520, 160, 'sine', 0.5);
@@ -758,6 +843,7 @@ function timerApp(): TimerApp {
     /* --- Presets & configuration -------------------------------------- */
     /* Open the edit view with a fresh draft. */
     openEdit() {
+      if (this.status === 'RUNNING' || this.status === 'GET_READY') return;
       this.returnView = this.view;
       this.newDraft();
       this.view = 'edit';
@@ -1191,6 +1277,8 @@ type TimerAppState = {
   heartbeat: HeartbeatController;
   startTimestamp: number | null;
   baseElapsed: number;
+  leadInEndsAt: number | null;
+  leadInRemaining: number;
   lastSpokenMinute: number | null;
   wakeLock: WakeLockSentinel | null;
   theme: Theme;
@@ -1252,11 +1340,14 @@ type TimerAppState = {
   rundownDotStyle(iv: Interval, i: number): Record<string, string>;
   togglePlay(): void;
   start(): void;
+  beginLeadIn(): void;
+  beginRunning(): void;
   pause(): void;
   skip(): void;
   reset(): void;
   applyPreset(id: string): void;
   advance(): void;
+  advanceLeadIn(): void;
   tick(): void;
   onIntervalChange(idx: number): void;
   checkMinuteMark(intervalRemaining: number): void;

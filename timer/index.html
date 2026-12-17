@@ -60,7 +60,7 @@
           type="button"
           x-show="view !== 'edit'"
           @click="openEdit()"
-          :disabled="status === 'RUNNING'"
+          :disabled="status === 'RUNNING' || status === 'GET_READY'"
           aria-label="Open preset editor"
           title="Presets"
         >
@@ -171,13 +171,16 @@
             class="btn-primary"
             type="button"
             @click="togglePlay()"
-            :aria-label="status === 'RUNNING' ? 'Pause timer' : status === 'PAUSED' ? 'Resume timer' : 'Start timer'"
+            :aria-label="status === 'RUNNING' ? 'Pause timer' : status === 'GET_READY' ? 'Cancel start countdown' : status === 'PAUSED' ? 'Resume timer' : 'Start timer'"
           >
             <svg x-show="status === 'RUNNING'" x-cloak class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <rect x="6" y="4" width="4" height="16" rx="1.5"/>
               <rect x="14" y="4" width="4" height="16" rx="1.5"/>
             </svg>
-            <svg x-show="status !== 'RUNNING'" class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg x-show="status === 'GET_READY'" x-cloak class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg x-show="status !== 'RUNNING' && status !== 'GET_READY'" class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86Z"/>
             </svg>
             <span class="btn-label" x-text="playLabel">Start</span>
@@ -186,7 +189,7 @@
             class="btn-ghost"
             type="button"
             @click="skip()"
-            :disabled="status === 'IDLE'"
+            :disabled="status === 'IDLE' || status === 'GET_READY'"
           >
             <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M5 5.13v13.74a1 1 0 0 0 1.55.83l9.2-6.87a1 1 0 0 0 0-1.66l-9.2-6.87a1 1 0 0 0-1.55.83Z"/>
@@ -242,7 +245,7 @@
                   class="pick-row"
                   type="button"
                   @click="applyPreset(preset.id); view = 'timer'"
-                  :disabled="status === 'RUNNING'"
+                  :disabled="status === 'RUNNING' || status === 'GET_READY'"
                   :class="{ active: activePresetId === preset.id }"
                   :aria-pressed="activePresetId === preset.id"
                 >

@@ -46,7 +46,7 @@ export interface Session {
   intervals: Interval[];
 }
 
-export type TimerStatus = 'IDLE' | 'RUNNING' | 'PAUSED';
+export type TimerStatus = 'IDLE' | 'GET_READY' | 'RUNNING' | 'PAUSED';
 
 /** App screens: the Library launcher (pick a preset), the Timer (run it),
     and the Presets editor. */

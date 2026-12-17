@@ -18,6 +18,9 @@ TypeScript + Vite app.
 - A pre-start **session rundown**: before you press Start, the whole plan
   lists out — every interval's name, length, and the session total — and
   it folds away the moment the session runs
+- A four-cue **start countdown** — three ticks and the held last tone —
+  before a fresh session's first interval begins, so you start on the cue.
+  Cancel stops it; resuming from pause starts immediately
 - One big current-interval countdown, with a thin session progress bar and
   left-remaining label underneath
 - Finite interval sequences: a preset is its fully-expanded run, no hidden

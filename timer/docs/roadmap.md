@@ -39,6 +39,18 @@ Nothing right now — next up is URL share + host (see Suggested order).
 
 ## Done
 
+- **2026-12-17** — Start cue. A fresh Start now arms a four-second
+  countdown before the first interval: the same three ticks plus held
+  tone that close an interval, with the big clock counting 0:04 → 0:01
+  and the caption reading "get ready". The first interval starts and
+  announces on the boundary; resuming from pause still starts
+  immediately. The start cue can be cancelled with the main button, Skip
+  stays disabled, and the active-session guards cover preset picking and
+  editor entry. Type-check, tests and the build green.
+  Browser-smoked the 0:04 → 0:01 lead-in, cancel, and immediate
+  pause/resume; the instrumented start cues fired 440 Hz three times at
+  one-second spacing and then 880 Hz held for the final second.
+
 - **2026-12-17** — Jump rope back to ten rounds. Restored the built-in
   Jump rope preset to ten rounds of 30s on / 30s off (ten minutes flat);
   the seven-round trim was a misread of the request and the warmup /
