@@ -8,6 +8,16 @@ keywords:
   - "engineering management"
   - estimation
   - process
+coverStyle: plate
+coverPosition: "40% 12%"
+coverNote: >-
+  The cover is Johan Michaël Schmidt Crans's *De Eéne Heemskerk* (1868), a
+  lithograph in the [Rijksmuseum's collection](https://www.rijksmuseum.nl/en/collection/object/Spotprent-op-minister-Heemskerk-1868--e954a0c0e0a67ec0b2bdbb0190f4a5c9)
+  (RP-P-OB-89.905, public domain). The print's caption calls the man at the
+  blackboard "the ministerial calculator", while the sum on the board is going
+  wildly wrong and his hand has gone to his head. Every number is written down,
+  and it still does not come out: that is why the answer to estimation is not
+  more arithmetic, but splitting the work into pieces small enough to estimate.
 aliases:
   - /writing/estimations-done-right
 ---
