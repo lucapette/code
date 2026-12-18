@@ -229,6 +229,7 @@ journaling covers are the first such mounts.
 | My experience with Go                                | [Go Gopher](https://go.dev/brand) behind a Go board drawn for the cover                                                                      | Renee French (gopher)     | —              | go.dev official 465×619 SVG; original 19×19 board | CC BY 4.0     |
 | The Appeal of Static Typing                          | [Wooden Moveable Type](https://clevelandart.org/art/1924.973)                                                                                | Unknown (China, Nigur)    | probably 1800s | Cleveland Museum of Art, 3400×2596 original       | CC0           |
 | Utility Modules Aren't Useful                        | [Yellow-Red-Blue](https://www.centrepompidou.fr/fr/ressources/oeuvre/cEpEKE)                                                                 | Wassily Kandinsky         | 1925           | Centre Pompidou via Commons, 4780×3074 original   | Public domain |
+| Estimation Done Right                                | [De Eéne Heemskerk](https://www.rijksmuseum.nl/en/collection/RP-P-OB-89.905)                                                                 | J.M. Schmidt Crans        | 1868           | Rijksmuseum, 5524×7124 original                   | Public domain |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -327,6 +328,15 @@ offset keeps the sun disc and nearly all of its halo in the hero (all of it in
 the card), while the card ends just above the black dot. The 2:3 archive row
 takes the centre slice, which keeps the sun disc, yellow panel, diagonal, and
 checkerboards.
+
+Estimation Done Right: 4:3 crop from the 5524×7124 original
+(230,1972–5294,5770): the board, the formula, the figure and his shoes are
+kept, while the sheet's header and the printed caption below the drawing are
+trimmed; the 5064×3798 crop is scaled to 2400×1800. Levels 45–225, gamma 1.0,
+before mapping to ink and paper. `coverPosition: "40% 12%"`: the x offset keeps
+the figure and the whole blackboard in the 2:3 archive row, and the y offset
+keeps the board's top rail and the formula in the 16:9 hero and 16:10 card,
+trimming the legs; the 4:3 tile shows the whole figure down to the shoes.
 
 ## Everything else
 
@@ -540,6 +550,19 @@ Utility Modules Aren't Useful, 2026-12-17:
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
       keeps the sun disc and halo whole and drops the bottom black dot.
 - [x] Light and dark mode: the painting stays in colour on both; no plate hook.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+Estimation Done Right, 2026-12-18:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the board's top rail,
+      the formula, the figure's head and raised hands, and the desk.
+- [x] Archive row at 64×96: the 40% x offset keeps the whole figure, both
+      elbows, and the blackboard in the slice.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
+      keeps the whole blackboard and the figure's back down to the knees.
+- [x] Light and dark mode: the plate renders the same in both; the paper tile
+      stays bright on the dark page, by design.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
