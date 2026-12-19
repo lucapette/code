@@ -4,11 +4,10 @@ A post cover lands on surfaces with incompatible aspect ratios, so CSS crops the
 same image in very different ways. Each post gets two variants instead: a wide
 one for cards and article heroes, and a tall one for archive rows.
 
-Status (2026-12-19): 28 of the 65 writing posts have a cover. Only the four book
-posts have both variants; the five Highlight plates, the 17 archive covers and
+Status (2026-12-19): 33 of the 65 writing posts have a cover. Only the four book
+posts have both variants; the five Highlight plates, the 22 archive covers and
 the two AI posts still use a single 4:3 or 16:9 file as a fallback. The
-[migration order](#migration-order) and the [cover backlog](#cover-backlog) are
-at the bottom.
+[migration order](#migration-order) is at the bottom.
 
 ## Surfaces
 
@@ -204,7 +203,10 @@ works exactly as it does for the Highlights.
 
 Sources are institutional CC0 or public-domain material, with one attributed
 exception: the Go cover's gopher is CC BY 4.0 and composed with an original
-board, as noted in its `coverNote` and below.
+board, as noted in its `coverNote` and below. Three of the December covers use
+the post's own art (rule 1 of [image-sourcing.md](image-sourcing.md)) and are
+not sourced at all: the pandoc diagram, the event-driven diagram and the
+fakedata chart.
 
 Two Years Abroad is the exception: it is a 2015 photograph printed as a plate
 before the colour rule existed. The five Highlight plates remain plate-only
@@ -213,25 +215,30 @@ survive a 4:3 crop is mounted whole on the card paper instead, with its paper
 normalised to `#fffdf8` so the sheet blends into the card; the hiring and
 journaling covers are the first such mounts.
 
-| Post                                                 | Work                                                                                                                                         | Maker                     | Date           | Source                                            | Licence       |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | -------------- | ------------------------------------------------- | ------------- |
-| Two Years Abroad                                     | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                                                                      | Nicolas Vigier            | 2015           | Flickr, 4936×3296 original                        | CC0           |
-| What I'm learning with journaling                    | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874)                                                     | Kubo Shunman              | 1793           | The Met, 4000×3002 original                       | CC0           |
-| What I think about when programmers talk about speed | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg) | Agence Rol                | 1928           | Gallica/BnF via Commons, 8333×5709 original       | Public domain |
-| My experience with Kanban                            | [FANUC R-2000iB AtWork](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg)                                                    | Unknown                   | 2008           | Wikimedia Commons, 3264×2332 original             | Public domain |
-| Some notes about one-on-ones                         | [Talking It Over](https://www.metmuseum.org/art/collection/search/11758)                                                                     | Enoch Wood Perry          | 1872           | The Met, 3811×2888 original                       | CC0           |
-| A few words about hiring                             | [The competition at the conservatory: At the 79th audition](https://www.metmuseum.org/art/collection/search/757127)                          | Honoré Daumier            | 1870           | The Met, 2967×3648 original                       | CC0           |
-| The real power of journaling                         | [Woman Reading](https://www.artic.edu/artworks/29292)                                                                                        | Rembrandt van Rijn        | 1634           | Art Institute of Chicago, 2459×3000 original      | CC0           |
-| All I have done wrong running a product team         | [The Scream](https://www.artic.edu/artworks/17229)                                                                                           | Edvard Munch              | 1895           | Art Institute of Chicago, 2197×3000 original      | CC0           |
-| Tmux and I in 2017                                   | [Composition (No. 1) Gray-Red](https://www.artic.edu/artworks/65821)                                                                         | Piet Mondrian             | 1935           | Art Institute of Chicago, 2182×2250 original      | CC0           |
-| My experience with standups                          | [Circle Dance](https://www.artic.edu/artworks/80244)                                                                                         | David Teniers the Younger | 1635/68        | Art Institute of Chicago, 3000×2373 original      | CC0           |
-| My experience with Go                                | [Go Gopher](https://go.dev/brand) behind a Go board drawn for the cover                                                                      | Renee French (gopher)     | —              | go.dev official 465×619 SVG; original 19×19 board | CC BY 4.0     |
-| The Appeal of Static Typing                          | [Wooden Moveable Type](https://clevelandart.org/art/1924.973)                                                                                | Unknown (China, Nigur)    | probably 1800s | Cleveland Museum of Art, 3400×2596 original       | CC0           |
-| Utility Modules Aren't Useful                        | [Yellow-Red-Blue](https://www.centrepompidou.fr/fr/ressources/oeuvre/cEpEKE)                                                                 | Wassily Kandinsky         | 1925           | Centre Pompidou via Commons, 4780×3074 original   | Public domain |
-| Estimation Done Right                                | [De Eéne Heemskerk](https://www.rijksmuseum.nl/en/collection/RP-P-OB-89.905)                                                                 | J.M. Schmidt Crans        | 1868           | Rijksmuseum, 5524×7124 original                   | Public domain |
-| The Appeal of Monorepo                               | [Composition with Red, Yellow, and Blue](https://www.clevelandart.org/art/1967.215)                                                          | Piet Mondrian             | 1927           | Cleveland Museum of Art, 3352×3400 original       | CC0           |
-| How to structure a monorepo                          | [Composition with Red, Yellow, and Blue](https://www.clevelandart.org/art/1967.215)                                                          | Piet Mondrian             | 1927           | Cleveland Museum of Art, 3352×3400 original       | CC0           |
-| They are called streaming data "pipe"lines... right? | [Sewer Pipe for New Water Pollution Control Plant in Jamaica Bay](https://catalog.archives.gov/id/547880)                                    | Arthur Tress              | 1973           | National Archives, 3000×2039 original             | Public domain |
+| Post                                                   | Work                                                                                                                                                                                                                                | Maker                     | Date           | Source                                                                    | Licence       |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | -------------- | ------------------------------------------------------------------------- | ------------- |
+| Two Years Abroad                                       | [Berlin U-Bahn](https://www.flickr.com/photos/85825630@N00/21832483759)                                                                                                                                                             | Nicolas Vigier            | 2015           | Flickr, 4936×3296 original                                                | CC0           |
+| What I'm learning with journaling                      | [Young Woman Writing Calligraphy](https://www.metmuseum.org/art/collection/search/77874)                                                                                                                                            | Kubo Shunman              | 1793           | The Met, 4000×3002 original                                               | CC0           |
+| What I think about when programmers talk about speed   | [Tour de France 1928, stage 11, peloton at Sète](https://commons.wikimedia.org/wiki/File:Tour_de_France_1928_Etape_11_Peloton_S%C3%A8te.jpg)                                                                                        | Agence Rol                | 1928           | Gallica/BnF via Commons, 8333×5709 original                               | Public domain |
+| My experience with Kanban                              | [FANUC R-2000iB AtWork](https://commons.wikimedia.org/wiki/File:FANUC_R2000iB_AtWork.jpg)                                                                                                                                           | Unknown                   | 2008           | Wikimedia Commons, 3264×2332 original                                     | Public domain |
+| Some notes about one-on-ones                           | [Talking It Over](https://www.metmuseum.org/art/collection/search/11758)                                                                                                                                                            | Enoch Wood Perry          | 1872           | The Met, 3811×2888 original                                               | CC0           |
+| A few words about hiring                               | [The competition at the conservatory: At the 79th audition](https://www.metmuseum.org/art/collection/search/757127)                                                                                                                 | Honoré Daumier            | 1870           | The Met, 2967×3648 original                                               | CC0           |
+| The real power of journaling                           | [Woman Reading](https://www.artic.edu/artworks/29292)                                                                                                                                                                               | Rembrandt van Rijn        | 1634           | Art Institute of Chicago, 2459×3000 original                              | CC0           |
+| All I have done wrong running a product team           | [The Scream](https://www.artic.edu/artworks/17229)                                                                                                                                                                                  | Edvard Munch              | 1895           | Art Institute of Chicago, 2197×3000 original                              | CC0           |
+| Tmux and I in 2017                                     | [Composition (No. 1) Gray-Red](https://www.artic.edu/artworks/65821)                                                                                                                                                                | Piet Mondrian             | 1935           | Art Institute of Chicago, 2182×2250 original                              | CC0           |
+| My experience with standups                            | [Circle Dance](https://www.artic.edu/artworks/80244)                                                                                                                                                                                | David Teniers the Younger | 1635/68        | Art Institute of Chicago, 3000×2373 original                              | CC0           |
+| My experience with Go                                  | [Go Gopher](https://go.dev/brand) behind a Go board drawn for the cover                                                                                                                                                             | Renee French (gopher)     | —              | go.dev official 465×619 SVG; original 19×19 board                         | CC BY 4.0     |
+| The Appeal of Static Typing                            | [Wooden Moveable Type](https://clevelandart.org/art/1924.973)                                                                                                                                                                       | Unknown (China, Nigur)    | probably 1800s | Cleveland Museum of Art, 3400×2596 original                               | CC0           |
+| Utility Modules Aren't Useful                          | [Yellow-Red-Blue](https://www.centrepompidou.fr/fr/ressources/oeuvre/cEpEKE)                                                                                                                                                        | Wassily Kandinsky         | 1925           | Centre Pompidou via Commons, 4780×3074 original                           | Public domain |
+| Estimation Done Right                                  | [De Eéne Heemskerk](https://www.rijksmuseum.nl/en/collection/RP-P-OB-89.905)                                                                                                                                                        | J.M. Schmidt Crans        | 1868           | Rijksmuseum, 5524×7124 original                                           | Public domain |
+| The Appeal of Monorepo                                 | [Composition with Red, Yellow, and Blue](https://www.clevelandart.org/art/1967.215)                                                                                                                                                 | Piet Mondrian             | 1927           | Cleveland Museum of Art, 3352×3400 original                               | CC0           |
+| How to structure a monorepo                            | [Composition with Red, Yellow, and Blue](https://www.clevelandart.org/art/1967.215)                                                                                                                                                 | Piet Mondrian             | 1927           | Cleveland Museum of Art, 3352×3400 original                               | CC0           |
+| They are called streaming data "pipe"lines... right?   | [Sewer Pipe for New Water Pollution Control Plant in Jamaica Bay](https://catalog.archives.gov/id/547880)                                                                                                                           | Arthur Tress              | 1973           | National Archives, 3000×2039 original                                     | Public domain |
+| Leading Developers                                     | [pandoc.svg](../src/assets/img/pandoc.svg), this post's diagram                                                                                                                                                                     | own diagram               | —              | recomposed for the cover                                                  | —             |
+| A Comparative Analysis of Kafka Streams and TypeStream | [event-driven.svg](../src/assets/img/event-driven.svg), this post's diagram                                                                                                                                                         | own diagram               | —              | recomposed for the cover                                                  | —             |
+| Improving Fakedata Performance for Fun                 | [fakedata-improved-perf.svg](../src/assets/img/fakedata-improved-perf.svg), this post's chart                                                                                                                                       | own chart                 | —              | mounted whole on the card paper                                           | —             |
+| HTTP endpoints with Kafka Streams Interactive Queries  | [WAC telephone operators at the Victory switchboard](https://commons.wikimedia.org/wiki/File:WAC_telephone_operators_operate_the_Victory_switchboard_during_the_Potsdam_Conference_in_their_headquarters_in..._-_NARA_-_199007.jpg) | Unknown (U.S. Army)       | 1945           | National Archives (NARA 199007) via Wikimedia Commons, 2342×3000 original | Public domain |
+| Writing integration tests for a Go CLI application     | [The Goldsmith](https://www.metmuseum.org/art/collection/search/392049)                                                                                                                                                             | Rembrandt van Rijn        | 1655           | The Met, 2689×3697 original                                               | CC0           |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -366,6 +373,36 @@ centre crops keep the pipe, the worker, and the skyline, and the 2:3 archive
 row's centre slice keeps the open mouth of the pipe, the worker, and the
 buildings.
 
+Leading Developers: the post's own pandoc diagram, restacked from the article's
+760×153 strip into a 4:3 plate. The same reader → ast → writer boxes and two
+arrows, with 310px boxes and 136px Trebuchet labels, ink on the card paper.
+Nothing was cropped or sourced; the plate sits from y=270 to 1530 so the 16:9
+hero keeps it whole.
+
+A Comparative Analysis of Kafka Streams and TypeStream: the post's own
+event-driven diagram (a 355.7×144 SVG), redrawn as a 4:3 plate: Event Broker
+above Service 1, 2 and 3, the same four boxes and six curves, spaced taller
+than the article's wide strip (y=280 to 1520) so the hero keeps all of it.
+
+Improving Fakedata Performance for Fun: the post's own throughput chart
+(249×246 Vega SVG), mounted whole at 1360 wide (1344 tall) on the 2400×1800
+card paper at 520,228 instead of being cropped. Grayscale, levels 70–250,
+gamma 1.0, before mapping to ink and paper. Normalising the chart's `#f9f9f9`
+background to the paper is what makes the mount disappear.
+
+HTTP endpoints with Kafka Streams Interactive Queries: 4:3 crop from the
+2342×3000 original (0,250–2342,2006), scaled to 2400×1800. Levels 25–230,
+gamma 1.0, before mapping to ink and paper. No `coverPosition`: the 16:9 hero
+and 16:10 card centre crops keep the operators' faces and the switchboard, and
+the 2:3 archive row's centre slice keeps the middle operators.
+
+Writing integration tests for a Go CLI application: the vertical etching
+(2689×3697) is mounted whole rather than cropped: scaled to 1193×1640 and
+centred at 603,80 on the 2400×1800 card surface, with the sheet's paper
+normalised to `#fffdf8` (levels 30–197, gamma 1.0, before mapping to ink and
+paper). No `coverPosition`: the 16:9 hero and 16:10 card trim only the top and
+bottom of the sheet, as they do for the hiring and journaling mounts.
+
 ## Everything else
 
 - **Illustrations / diagrams:** draw a 21:8 wide and a 2:3 tall; do not stretch
@@ -416,34 +453,6 @@ buildings.
 6. **Any new post with a cover** ships both variants from the start.
 7. **Remove the legacy fallback** once the Highlight plates and archive covers
    have both variants.
-
-## Cover backlog
-
-Chosen 2026-12-19: the next five writing posts worth a cover, in order. Three
-of them already have their own image to draw from; the rest need a sourced
-CC0/public-domain work.
-
-| #   | Post                                                   | Date       | Why                                                                 |
-| --- | ------------------------------------------------------ | ---------- | ------------------------------------------------------------------- |
-| 1   | Leading Developers                                     | 2023-02-22 | The book post and the only gap on the engineering management shelf. |
-| 2   | A Comparative Analysis of Kafka Streams and TypeStream | 2024-01-12 | Newest post without a cover; one of two Kafka posts missing.        |
-| 3   | HTTP endpoints with Kafka Streams Interactive Queries  | 2022-04-03 | Completes the Kafka set.                                            |
-| 4   | Improving Fakedata Performance for Fun                 | 2022-10-17 | The last 2022 post without a cover.                                 |
-| 5   | Writing integration tests for a Go CLI application     | 2017-05-18 | The 2017 Go testing tutorial.                                       |
-
-The own art to start from: the pandoc pipeline diagram (1), the event-driven
-architecture diagram (2), and the fakedata performance graph (4).
-
-If a series batch is preferred to singles: the six Vim for Rails Developers
-posts plus Getting started with Vim (7, one visual language), the four React
-posts, and tmux for rails developers (pairs with the covered Tmux and I in
-2017).
-
-Left coverless on purpose: the five 2011 book reviews and the POODR review, the
-three IRB/pry posts, the four Rails how-tos, the two Docker posts, terraform and
-github labels, new-site, and the three skipped from the first shortlist
-(Building an activity tracker with Go, Grafana, and InfluxDB; deloominator; its
-tech stack post) — 20 posts.
 
 ## Verification
 
@@ -656,6 +665,66 @@ They are called streaming data "pipe"lines... right?, 2026-12-19:
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
       keeps the pipe, the worker, and the skyline.
 - [x] Light and dark mode: the photograph stays in colour on both; no plate hook.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+Leading Developers, 2026-12-19:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the whole
+      reader → ast → writer stack.
+- [x] Archive row at 64×96: the centre slice keeps the three boxes and both
+      arrows.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
+      keeps the whole stack.
+- [x] Light and dark mode: the ink-and-paper plate renders the same in both.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+A Comparative Analysis of Kafka Streams and TypeStream, 2026-12-19:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps all four boxes and six
+      arrows.
+- [x] Archive row at 64×96: the centre slice keeps Event Broker and Service 2
+      (the outer services fall off).
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
+      keeps the whole diagram.
+- [x] Light and dark mode: the ink-and-paper plate renders the same in both.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+HTTP endpoints with Kafka Streams Interactive Queries, 2026-12-19:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the operators' faces
+      and the switchboard.
+- [x] Archive row at 64×96: the centre slice keeps the middle operators and the
+      switchboard.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
+      keeps the operators and the switchboard.
+- [x] Light and dark mode: the plate renders the same in both; the paper tile
+      stays bright on the dark page, by design.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+Improving Fakedata Performance for Fun, 2026-12-19:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the whole chart, both
+      axes included.
+- [x] Archive row at 64×96: the centre slice keeps the chart.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
+      keeps the whole chart.
+- [x] Light and dark mode: the ink-and-paper plate renders the same in both.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+Writing integration tests for a Go CLI application, 2026-12-19:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the goldsmith, the
+      figure behind him, and the bench.
+- [x] Archive row at 64×96: the centre slice keeps the goldsmith and the bench.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
+      keeps the goldsmith and the bench.
+- [x] Light and dark mode: the plate renders the same in both; the paper tile
+      stays bright on the dark page, by design.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
