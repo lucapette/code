@@ -326,18 +326,22 @@
   display: inline-flex;
   align-items: center;
   padding: 0.18rem 0.55rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent-color);
+  border-radius: var(--radius-tag);
   background-color: var(--surface-2);
   color: var(--text-muted);
   font-family: var(--font-family-ui), sans-serif;
   font-size: 0.7rem;
+  font-weight: 500;
   letter-spacing: 0.02em;
+  line-height: 1.35;
   text-decoration: none;
 }
 
 .tag:hover {
   border-color: var(--accent-color);
+  border-left-color: var(--link-color);
   background-color: var(--accent-soft);
   color: var(--accent-color);
 }
@@ -354,7 +358,7 @@
   gap: 0.45rem;
   padding: 0.42rem 0.72rem;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-tag);
   background-color: var(--surface-1);
   color: var(--text-color);
   font-family: var(--font-family-ui), sans-serif;

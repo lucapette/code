@@ -207,7 +207,11 @@ main {
   bottom: -0.28rem;
   left: 0;
   height: 3px;
-  background-color: var(--accent-color);
+  background-image: linear-gradient(
+    90deg,
+    var(--brand-mid),
+    var(--accent-color)
+  );
   box-shadow: 0 2px 0 var(--nav-underline-shadow);
 }
 

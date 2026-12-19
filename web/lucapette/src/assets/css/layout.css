@@ -4,7 +4,22 @@
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr);
   gap: 2.5rem;
   align-items: center;
-  padding: 0.5rem 0 1rem;
+  padding: clamp(1.4rem, 3vw, 2.15rem);
+  border: 1px solid
+    color-mix(in srgb, var(--brand-mid) 24%, var(--border-color));
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      28rem 20rem at 0% 10%,
+      var(--wave-aqua-wash),
+      transparent 70%
+    ),
+    radial-gradient(
+      24rem 18rem at 100% 0%,
+      var(--wave-orange-wash),
+      transparent 70%
+    ),
+    var(--surface-1);
 }
 
 .hero-copy {
@@ -20,8 +35,9 @@
   letter-spacing: -0.04em;
   background-image: linear-gradient(
     100deg,
-    var(--text-strong) 30%,
-    var(--accent-color) 90%
+    var(--text-strong) 15%,
+    var(--link-color) 58%,
+    var(--accent-color) 95%
   );
   background-clip: text;
   color: transparent;
@@ -34,6 +50,25 @@
   color: var(--accent-color);
   transform: rotate(-4deg);
   -webkit-text-fill-color: var(--accent-color);
+}
+
+.notes-page {
+  background-image:
+    radial-gradient(
+      50rem 30rem at 5% 0%,
+      var(--wave-aqua-wash),
+      transparent 68%
+    ),
+    radial-gradient(
+      42rem 28rem at 98% 2rem,
+      var(--wave-orange-wash),
+      transparent 68%
+    ),
+    radial-gradient(
+      80rem 36rem at 50% -12%,
+      var(--ambient-glow),
+      transparent 65%
+    );
 }
 
 .hero-lede {
@@ -99,30 +134,9 @@
 }
 
 .page-header {
-  position: relative;
   padding: 0.5rem 0 1.75rem;
   margin-bottom: 1.75rem;
   border-bottom: 1px solid var(--border-color);
-}
-
-.page-header-icon {
-  position: absolute;
-  top: 0.35rem;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  background-color: var(--theme-bg);
-  color: var(--theme-ink);
-}
-
-.page-header-icon .lucide-icon {
-  width: 1.45rem;
-  height: 1.45rem;
 }
 
 .page-header h1 {

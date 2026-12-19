@@ -58,11 +58,13 @@
 
   /* Chrome and semantic accents */
   --ambient-glow: light-dark(rgb(27 156 185 / 0.06), rgb(99 205 226 / 0.06));
+  --wave-aqua-wash: light-dark(rgb(43 168 197 / 0.16), rgb(104 208 223 / 0.14));
+  --wave-orange-wash: light-dark(rgb(185 67 30 / 0.1), rgb(255 139 95 / 0.12));
   --brand-top: light-dark(#a5dfec, #c9f0f6);
   --brand-mid: light-dark(#2ba8c5, #68d0df);
   --brand-bottom: light-dark(#0a6882, #2ca3be);
   --brand-shadow: light-dark(#083e50, #093d50);
-  --nav-underline-shadow: light-dark(#8f3a1d, #5e2d1b);
+  --nav-underline-shadow: var(--brand-shadow);
   --on-accent: light-dark(#ffffff, #0d1b29);
 
   --surface-1: var(--background-raised);

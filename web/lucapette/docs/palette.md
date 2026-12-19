@@ -31,8 +31,15 @@ The light accent is a slightly deepened version of the shoe orange: the outsole
 sample (`#e04f28`) is too light for small text on paper, while `#b9431e` clears
 WCAG AA on both the page and card backgrounds. Dark mode uses a light orange
 (`#ff8b5f`) and dark text on accent (`--on-accent`). The wordmark gradient,
-ambient glow and nav-underline shadow are also tokens rather than literals in
-`elements.css`.
+ambient glow, section washes and nav-underline shadow are also tokens rather
+than scattered literals.
+
+The palette carries into the page furniture as well as the text. The home hero
+and the Notes page use the aqua and orange wash tokens; the hero headline moves
+from navy through aqua to orange, and the active nav underline runs aqua to
+orange over the navy brand shadow. Article tags are square-cornered labels with
+an accent keyline instead of pills. Section pages use type-only headers: the
+decorative top-right icons sat in button-like circles and were removed.
 
 The supporting brand palette (amber, sage, sky, plum, tomato) and the legacy
 compatibility names are retuned rather than left on the old warm values, so
@@ -42,14 +49,15 @@ link colours use the Wave Rider dark values.
 
 ## Readability checks
 
-A rendered-text contrast audit covered the home page, an article, a code-heavy
-article, the writing archive, notes, the book landing page, about, info and
-warning messages, hire, tags and the 404 page in both themes. Every checked
-text/background pair clears WCAG AA (4.5:1 for normal text, 3:1 for large
-text).
+A rendered-text contrast audit covered fourteen pages in both themes, sampling
+the background behind 2,180 text nodes (including the washed hero and Notes
+surfaces). Every checked text/background pair clears WCAG AA (4.5:1 for normal
+text, 3:1 for large text).
 
-The audit also fixed two unrelated low-contrast leftovers: the article-meta
-dots now use the muted text token, and Prism comments and numbers were
-lightened in dark mode. The theme-dependent Prism tokens now use `light-dark()`
-pairs, so syntax highlighting follows the site's theme toggle instead of the
-OS preference alone. Code blocks now sit on the dark `#122537` surface.
+The audit also fixed a few low-contrast leftovers: the article-meta dots now
+use the muted text token, and Prism comments and numbers were lightened in dark
+mode. The theme-dependent Prism tokens now use `light-dark()` pairs, so syntax
+highlighting follows the site's theme toggle instead of the OS preference
+alone. Code blocks now sit on the dark `#122537` surface. Cover captions, which
+sit partly over their image's drop shadow, now use the body text colour instead
+of the muted one.

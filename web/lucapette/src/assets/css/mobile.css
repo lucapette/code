@@ -226,18 +226,6 @@
     padding-top: 0;
   }
 
-  .page-header-icon {
-    position: static;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-bottom: 0.6rem;
-  }
-
-  .page-header-icon .lucide-icon {
-    width: 1.15rem;
-    height: 1.15rem;
-  }
-
   .page-lede {
     font-size: 1rem;
   }

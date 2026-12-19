@@ -10,11 +10,9 @@ eleventyComputed:
 ---
 {% assign posts = collections.tagPosts[tag] %}
 {% assign page_theme = tag | visualTheme %}
-{% assign icon = tag | visualIcon %}
 
 <article class="section-page">
   <header class="page-header {{ page_theme }}">
-    <span class="page-header-icon" aria-hidden="true">{% lucide icon %}</span>
     <p class="kicker">Tag</p>
     <h1>#{{ tag }}</h1>
     <p class="page-lede">

@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="en">
   {% include 'head.liquid' %}
-  <body>
+  <body
+    {% if bodyClass %}
+      class="{{ bodyClass }}"
+    {% endif %}
+  >
     {% include 'navigation.liquid' %}
     <main>
       {{ content }}
