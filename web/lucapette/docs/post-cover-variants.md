@@ -231,6 +231,7 @@ journaling covers are the first such mounts.
 | Utility Modules Aren't Useful                        | [Yellow-Red-Blue](https://www.centrepompidou.fr/fr/ressources/oeuvre/cEpEKE)                                                                 | Wassily Kandinsky         | 1925           | Centre Pompidou via Commons, 4780×3074 original   | Public domain |
 | Estimation Done Right                                | [De Eéne Heemskerk](https://www.rijksmuseum.nl/en/collection/RP-P-OB-89.905)                                                                 | J.M. Schmidt Crans        | 1868           | Rijksmuseum, 5524×7124 original                   | Public domain |
 | The Appeal of Monorepo                               | [Composition with Red, Yellow, and Blue](https://www.clevelandart.org/art/1967.215)                                                          | Piet Mondrian             | 1927           | Cleveland Museum of Art, 3352×3400 original       | CC0           |
+| How to structure a monorepo                          | [Composition with Red, Yellow, and Blue](https://www.clevelandart.org/art/1967.215)                                                          | Piet Mondrian             | 1927           | Cleveland Museum of Art, 3352×3400 original       | CC0           |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -347,6 +348,15 @@ levels, no duotone: the colour painting stays in colour and has no plate hook.
 The 1160-wide mount fits inside the 1200-wide 2:3 archive row, so no
 `coverPosition` is needed: the 16:9 hero and 16:10 card keep the whole
 painting, and the archive row shows it with paper margins above and below.
+
+How to structure a monorepo: a quarter-turn variation on the Appeal of Monorepo
+painting, chosen to pair the two posts. The same 3070×3084 paint surface at
+126,116–3196,3200 from the 3352×3400 original is scaled to 1160×1165, rotated
+90° clockwise to 1165×1160, and centred at 617,320 on the 2400×1800 card paper
+(`#fffdf8`). No levels, no duotone, no plate hook. The 1165-wide mount still
+fits inside the 1200-wide 2:3 archive row, so no `coverPosition` is needed; the
+blue bar is on the left, the red blocks at top right, and the yellow stripe
+runs along the bottom.
 
 ## Everything else
 
@@ -581,6 +591,19 @@ The Appeal of Monorepo, 2026-12-19:
 - [x] Article hero at 1280 and 390: the 16:9 crop keeps the whole painting.
 - [x] Archive row at 64×96: the 1160-wide mount fits inside the centre slice;
       the red, yellow, and blue blocks all read.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
+      keeps the whole painting.
+- [x] Light and dark mode: the painting stays in colour on both; no plate hook;
+      the card paper stays bright on the dark page, like the mounted sheets.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+How to structure a monorepo, 2026-12-19:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the whole rotated
+      painting.
+- [x] Archive row at 64×96: the 1165-wide mount fits inside the centre slice;
+      the red, yellow, and blue blocks all read in their new positions.
 - [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
       keeps the whole painting.
 - [x] Light and dark mode: the painting stays in colour on both; no plate hook;
