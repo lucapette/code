@@ -232,6 +232,7 @@ journaling covers are the first such mounts.
 | Estimation Done Right                                | [De Eéne Heemskerk](https://www.rijksmuseum.nl/en/collection/RP-P-OB-89.905)                                                                 | J.M. Schmidt Crans        | 1868           | Rijksmuseum, 5524×7124 original                   | Public domain |
 | The Appeal of Monorepo                               | [Composition with Red, Yellow, and Blue](https://www.clevelandart.org/art/1967.215)                                                          | Piet Mondrian             | 1927           | Cleveland Museum of Art, 3352×3400 original       | CC0           |
 | How to structure a monorepo                          | [Composition with Red, Yellow, and Blue](https://www.clevelandart.org/art/1967.215)                                                          | Piet Mondrian             | 1927           | Cleveland Museum of Art, 3352×3400 original       | CC0           |
+| They are called streaming data "pipe"lines... right? | [Sewer Pipe for New Water Pollution Control Plant in Jamaica Bay](https://catalog.archives.gov/id/547880)                                    | Arthur Tress              | 1973           | National Archives, 3000×2039 original             | Public domain |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -357,6 +358,14 @@ painting, chosen to pair the two posts. The same 3070×3084 paint surface at
 fits inside the 1200-wide 2:3 archive row, so no `coverPosition` is needed; the
 blue bar is on the left, the red blocks at top right, and the yellow stripe
 runs along the bottom.
+
+They are called streaming data "pipe"lines... right?: 4:3 crop from the
+3000×2039 original (173,28–2825,2017), scaled to 2400×1800. Autocontrast at a
+0.5% cutoff and a 4% saturation lift, no duotone: a colour photograph keeps its
+colour and has no plate hook. No `coverPosition`: the 16:9 hero and 16:10 card
+centre crops keep the pipe, the worker, and the skyline, and the 2:3 archive
+row's centre slice keeps the open mouth of the pipe, the worker, and the
+buildings.
 
 ## Everything else
 
@@ -608,6 +617,18 @@ How to structure a monorepo, 2026-12-19:
       keeps the whole painting.
 - [x] Light and dark mode: the painting stays in colour on both; no plate hook;
       the card paper stays bright on the dark page, like the mounted sheets.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+They are called streaming data "pipe"lines... right?, 2026-12-19:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the pipe's open mouth,
+      the worker, and the skyline.
+- [x] Archive row at 64×96: the centre slice keeps the dark mouth, the orange
+      body, the worker, and the buildings.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
+      keeps the pipe, the worker, and the skyline.
+- [x] Light and dark mode: the photograph stays in colour on both; no plate hook.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
