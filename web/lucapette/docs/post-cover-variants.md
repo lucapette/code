@@ -419,24 +419,20 @@ buildings.
 
 ## Cover backlog
 
-Chosen 2026-12-19: the next eight writing posts worth a cover, in order. Five
+Chosen 2026-12-19: the next five writing posts worth a cover, in order. Three
 of them already have their own image to draw from; the rest need a sourced
 CC0/public-domain work.
 
-| #   | Post                                                        | Date       | Why                                                                 |
-| --- | ----------------------------------------------------------- | ---------- | ------------------------------------------------------------------- |
-| 1   | Leading Developers                                          | 2023-02-22 | The book post and the only gap on the engineering management shelf. |
-| 2   | A Comparative Analysis of Kafka Streams and TypeStream      | 2024-01-12 | Newest post without a cover; one of two Kafka posts missing.        |
-| 3   | HTTP endpoints with Kafka Streams Interactive Queries       | 2022-04-03 | Completes the Kafka set.                                            |
-| 4   | Improving Fakedata Performance for Fun                      | 2022-10-17 | The last 2022 post without a cover.                                 |
-| 5   | Building an activity tracker with Go, Grafana, and InfluxDB | 2017-02-23 | Has its own screenshot; starts the 2017 Go posts.                   |
-| 6   | Writing integration tests for a Go CLI application          | 2017-05-18 | The 2017 Go testing tutorial.                                       |
-| 7   | deloominator: a data visualization tool for SQL users       | 2017-05-30 | Project announcement with two screenshots to draw from.             |
-| 8   | deloominator tech stack                                     | 2017-08-11 | Companion to 7; cover both in the same visual language.             |
+| #   | Post                                                   | Date       | Why                                                                 |
+| --- | ------------------------------------------------------ | ---------- | ------------------------------------------------------------------- |
+| 1   | Leading Developers                                     | 2023-02-22 | The book post and the only gap on the engineering management shelf. |
+| 2   | A Comparative Analysis of Kafka Streams and TypeStream | 2024-01-12 | Newest post without a cover; one of two Kafka posts missing.        |
+| 3   | HTTP endpoints with Kafka Streams Interactive Queries  | 2022-04-03 | Completes the Kafka set.                                            |
+| 4   | Improving Fakedata Performance for Fun                 | 2022-10-17 | The last 2022 post without a cover.                                 |
+| 5   | Writing integration tests for a Go CLI application     | 2017-05-18 | The 2017 Go testing tutorial.                                       |
 
-The own art to start from: the event-driven architecture diagram (2), the
-fakedata performance graph (4), the tracker screenshot (5), the two deloominator
-screenshots (7) and the pandoc pipeline diagram (1).
+The own art to start from: the pandoc pipeline diagram (1), the event-driven
+architecture diagram (2), and the fakedata performance graph (4).
 
 If a series batch is preferred to singles: the six Vim for Rails Developers
 posts plus Getting started with Vim (7, one visual language), the four React
@@ -445,7 +441,9 @@ posts, and tmux for rails developers (pairs with the covered Tmux and I in
 
 Left coverless on purpose: the five 2011 book reviews and the POODR review, the
 three IRB/pry posts, the four Rails how-tos, the two Docker posts, terraform and
-github labels, and new-site — 17 posts.
+github labels, new-site, and the three skipped from the first shortlist
+(Building an activity tracker with Go, Grafana, and InfluxDB; deloominator; its
+tech stack post) — 20 posts.
 
 ## Verification
 
