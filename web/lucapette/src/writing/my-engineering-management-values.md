@@ -20,7 +20,7 @@ coverNote: >-
 ---
 
 {% message "is-info" %}
-This is a _long_ read. You will find a table of contents right after the introduction.
+This is a _long_ read. Use the table of contents to jump straight to a section.
 {% endmessage %}
 
 In my career, I've worked in very different industries, covering all kinds of
@@ -111,6 +111,7 @@ The sad thought is that it felt easy to be better than the average.
 
 With that out of the way, let's dive in.
 
+{% inlineToc %}
 - [One-on-ones](#one-on-ones)
 - [Written communication](#written-communication)
   - [Chats](#chats)
@@ -122,6 +123,7 @@ With that out of the way, let's dive in.
 - [Fire fast, hire slow](#fire-fast-hire-slow)
 - [No privileges](#no-privileges)
 - [Be vulnerable](#be-vulnerable)
+{% endinlineToc %}
 
 ## One-on-ones
 

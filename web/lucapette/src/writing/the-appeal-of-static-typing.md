@@ -35,6 +35,7 @@ These premises should clarify that I mean everything that follows as _my_
 personal opinion. I'm sharing my experience hoping that it may be useful to
 other people.
 
+{% inlineToc %}
 - [How I got here](#how-i-got-here)
 - [Focus on "actual" tests](#focus-on-actual-tests)
 - [The editing experience](#the-editing-experience)
@@ -43,6 +44,7 @@ other people.
   - [The reading experience](#the-reading-experience)
   - [If it compiles, it probably works](#if-it-compiles-it-probably-works)
 - [Experience is everything](#experience-is-everything)
+{% endinlineToc %}
 
 ## How I got here
 

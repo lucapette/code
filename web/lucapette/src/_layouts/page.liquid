@@ -20,7 +20,11 @@ layout: base.liquid
 {% assign theme = tags | visualTheme: title %}
 {% assign label = tags | visualLabel: title %}
 {% assign word_count = page.rawInput | wordCount %}
+{% assign article = content | prepareArticleToc %}
 
+{% if article.tocHtml %}
+  {{ article.tocHtml }}
+{% endif %}
 <article class="article{% if is_writing %} article--writing{% endif %}{% if is_note %} article--note{% endif %}{% if is_recipe %} article--recipe{% endif %} {{ theme }}">
   <header class="article-header">
     {% if is_writing or is_note %}
@@ -101,7 +105,7 @@ layout: base.liquid
   </header>
 
   <section class="content">
-    {{ content }}
+    {{ article.body }}
   </section>
 
   {% if is_writing %}

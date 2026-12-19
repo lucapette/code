@@ -28,12 +28,14 @@ management I self-published on 21 February 2023.
 In the process of writing and publishing it, I took notes. I knew I would want
 to reflect on the experience as soon as I was done with it. So here I am.
 
+{% inlineToc %}
 - [Writing the book](#writing-the-book)
 - [Reviewing the book](#reviewing-the-book)
 - [Publishing the book](#publishing-the-book)
   - [Pandoc](#pandoc)
   - [Why mdBook](#why-mdbook)
 - [Marketing the book](#marketing-the-book)
+{% endinlineToc %}
 
 ## Writing the book
 

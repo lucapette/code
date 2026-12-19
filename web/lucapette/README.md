@@ -87,6 +87,16 @@ The layout renders a "Learn more about this cover" link under the article hero
 and adds `coverNote` to the end of the notes list. The label `cover` is reserved
 for this.
 
+### Article table of contents
+
+Article pages with at least two `h2` headings get a left-hand "On this page"
+table of contents on screens 1280px and wider. It includes `h2`-`h4` headings
+and updates the active item as you scroll.
+
+Long articles may keep an inline table of contents for narrower screens and
+print. Wrap its Markdown list in the paired `inlineToc` shortcode; it is hidden
+on desktop where the sidebar takes over.
+
 ### Legacy URLs
 
 `aliases` in writing frontmatter generates a redirect stub page and a
@@ -100,6 +110,7 @@ space-bearing tag URLs redirect too. See
 - `{% image %}` - Optimized image with srcset
 - `{% lucide %}` - SVG icon
 - `{% message %}` - Callout box
+- `{% inlineToc %}` - In-body table of contents, kept for narrow screens and print
 - `{% leaddevbook %}` - Leading Developers book card
 - `{% typestream %}` - TypeStream embed
 

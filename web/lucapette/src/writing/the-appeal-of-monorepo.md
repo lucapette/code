@@ -19,7 +19,7 @@ coverNote: >-
 ---
 
 {% message "is-info" %}
-This is a _long_ read. You will find a table of contents right after the introduction.
+This is a _long_ read. Use the table of contents to jump straight to a section.
 {% endmessage %}
 
 Before I dive into what appeals to me and what doesn't about a monorepo approach,
@@ -50,8 +50,9 @@ notes](https://www.goodreads.com/book/show/34507927-how-to-take-smart-notes),
 Often enough when someone says _simple_, we hear _easy_. That is a perfect
 starting point for this discussion.
 
-Here's the table of contents if you prefer to jump to a specific section:
+Use the table of contents if you prefer to jump to a specific section:
 
+{% inlineToc %}
 - [Simple ain't easy](#simple-aint-easy)
 - [Setup costs](#setup-costs)
 - [One version to rule them all](#one-version-to-rule-them-all)
@@ -60,8 +61,9 @@ Here's the table of contents if you prefer to jump to a specific section:
   - [Small is easy, big is possible](#small-is-easy-big-is-possible)
   - [Auto-generation](#auto-generation)
   - [Increased visibility](#increased-visibility)
-  - [CI \& CD](#ci--cd)
+  - [CI \& CD](#ci-and-cd)
 - [To mono or not to mono? Which build tool is the question](#to-mono-or-not-to-mono-which-build-tool-is-the-question)
+{% endinlineToc %}
 
 ## Simple ain't easy
 

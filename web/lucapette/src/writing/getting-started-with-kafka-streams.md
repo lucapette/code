@@ -21,7 +21,7 @@ coverNote: >-
 {% message "is-info" %}
 This article assumes the reader has a good grasp of Kafka basic concepts: topics, consumers, consumer groups, offset management.
 
-It's also a long read. You will find a table of contents right after the introduction.
+It's also a long read. Use the table of contents to jump straight to a section.
 {% endmessage %}
 
 Ever since I started working with Kafka Streams, I have been noticing an
@@ -73,6 +73,7 @@ questions I received over the years.
 
 Having said that, let's dive into it together, shall we?
 
+{% inlineToc %}
 - [What is Kafka Streams, exactly?](#what-is-kafka-streams-exactly)
 - [How does the Kafka Streams API look like?](#how-does-the-kafka-streams-api-look-like)
   - [Why do we need a streaming library?](#why-do-we-need-a-streaming-library)
@@ -86,6 +87,7 @@ Having said that, let's dive into it together, shall we?
   - [Topologies and nodes](#topologies-and-nodes)
   - [Tasks and threads](#tasks-and-threads)
 - [Next steps](#next-steps)
+{% endinlineToc %}
 
 ## What is Kafka Streams, exactly?
 

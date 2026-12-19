@@ -19,7 +19,7 @@ coverNote: >-
 ---
 
 {% message "is-info" %}
-This is a _long_ read. You will find a table of contents right after the introduction.
+This is a _long_ read. Use the table of contents to jump straight to a section.
 {% endmessage %}
 
 One day, during a post-game interview, elite chess Grandmaster Alexander
@@ -51,6 +51,7 @@ Before I move on to the principles themselves, I want to mention that I find the
 title of the article a little pretentious. I went with it anyway because it fits
 the topics covered better than anything else I could think of.
 
+{% inlineToc %}
 - [How I approach an existing codebase](#how-i-approach-an-existing-codebase)
   - [Read features end to end](#read-features-end-to-end)
   - [Small changes, fast feedback loops](#small-changes-fast-feedback-loops)
@@ -62,12 +63,13 @@ the topics covered better than anything else I could think of.
   - [Make it work, make it good, make it fast](#make-it-work-make-it-good-make-it-fast)
 - [General principles](#general-principles)
   - [Prose not poetry](#prose-not-poetry)
-  - [Facts > Assumptions](#facts--assumptions)
+  - [Facts > Assumptions](#facts-assumptions)
   - [Name things what they do](#name-things-what-they-do)
-  - [Write the code you'd like to use](#write-the-code-youd-like-to-use)
+  - [Write the code you'd like to use](#write-the-code-you-d-like-to-use)
   - [Let the design emerge from the code](#let-the-design-emerge-from-the-code)
   - [Write actual tests](#write-actual-tests)
   - [Balance your confidence](#balance-your-confidence)
+{% endinlineToc %}
 
 ## How I approach an existing codebase
 

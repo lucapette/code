@@ -30,14 +30,16 @@ To answer the question as concretely as possible, I explain what I mean by
 problem, I look at how Kafka Streams and TypeStream. Finally, I compare the two
 technologies in terms of developer experience and deployment model.
 
-Here's the table of contents if you'd like to jump to a specific section:
+Use the table of contents if you'd like to jump to a specific section:
 
+{% inlineToc %}
 - [Event-driven microservices](#event-driven-microservices)
 - [Kafka Streams](#kafka-streams)
 - [TypeStream](#typestream)
 - [The developer experience](#the-developer-experience)
 - [The deployment model](#the-deployment-model)
 - [When to use what](#when-to-use-what)
+{% endinlineToc %}
 
 ## Event-driven microservices
 

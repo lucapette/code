@@ -2,6 +2,7 @@ import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { IdAttributePlugin } from "@11ty/eleventy";
 import { formatDate, dateToRfc3339 } from "./src/_filters/date.js";
 import { asset } from "./src/_filters/asset.js";
+import { prepareArticleToc } from "./src/_filters/article-toc.js";
 import { slug } from "./src/_filters/slug.js";
 import { wordCount } from "./src/_filters/words.js";
 import { visualTheme, visualIcon, visualLabel } from "./src/_filters/visual.js";
@@ -24,6 +25,7 @@ import { configureFootnotes } from "./src/_plugins/footnotes.js";
 import type { MarkdownIt } from "markdown-it";
 import { lucideShortcode } from "./src/_shortcodes/lucide.js";
 import { messageShortcode } from "./src/_shortcodes/message.js";
+import { inlineTocShortcode } from "./src/_shortcodes/inline-toc.js";
 import { leadingDevelopersShortcode } from "./src/_shortcodes/leading-developers.js";
 import { typestreamShortcode } from "./src/_shortcodes/typestream.js";
 import { imageShortcode } from "./src/_shortcodes/image.js";
@@ -46,6 +48,7 @@ export default function (eleventyConfig: EleventyConfig) {
 
   eleventyConfig.addShortcode("lucide", lucideShortcode);
   eleventyConfig.addPairedShortcode("message", messageShortcode);
+  eleventyConfig.addPairedShortcode("inlineToc", inlineTocShortcode);
   eleventyConfig.addShortcode("leaddevbook", leadingDevelopersShortcode);
   eleventyConfig.addShortcode("typestream", typestreamShortcode);
   eleventyConfig.addAsyncShortcode("image", imageShortcode);
@@ -59,6 +62,16 @@ export default function (eleventyConfig: EleventyConfig) {
   eleventyConfig.addFilter("formatDate", formatDate);
   eleventyConfig.addFilter("dateToRfc3339", dateToRfc3339);
   eleventyConfig.addFilter("asset", asset);
+  // Reuse Eleventy's default slugify filter so generated TOC anchors match the
+  // IDs assigned by IdAttributePlugin.
+  const slugify = (
+    eleventyConfig as unknown as {
+      getFilter: (name: string) => (value: string) => string;
+    }
+  ).getFilter("slugify");
+  eleventyConfig.addFilter("prepareArticleToc", (content: string) =>
+    prepareArticleToc(content, slugify),
+  );
   eleventyConfig.addFilter("slug", slug);
   eleventyConfig.addFilter("redirectsFile", redirectsFile);
   eleventyConfig.addFilter("wordCount", wordCount);
