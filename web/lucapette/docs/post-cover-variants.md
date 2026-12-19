@@ -230,6 +230,7 @@ journaling covers are the first such mounts.
 | The Appeal of Static Typing                          | [Wooden Moveable Type](https://clevelandart.org/art/1924.973)                                                                                | Unknown (China, Nigur)    | probably 1800s | Cleveland Museum of Art, 3400×2596 original       | CC0           |
 | Utility Modules Aren't Useful                        | [Yellow-Red-Blue](https://www.centrepompidou.fr/fr/ressources/oeuvre/cEpEKE)                                                                 | Wassily Kandinsky         | 1925           | Centre Pompidou via Commons, 4780×3074 original   | Public domain |
 | Estimation Done Right                                | [De Eéne Heemskerk](https://www.rijksmuseum.nl/en/collection/RP-P-OB-89.905)                                                                 | J.M. Schmidt Crans        | 1868           | Rijksmuseum, 5524×7124 original                   | Public domain |
+| The Appeal of Monorepo                               | [Composition with Red, Yellow, and Blue](https://www.clevelandart.org/art/1967.215)                                                          | Piet Mondrian             | 1927           | Cleveland Museum of Art, 3352×3400 original       | CC0           |
 
 Two Years Abroad: 4:3 centre crop from the 4936×3296 original, levels 1.5–99.5,
 gamma 1.0, before mapping to ink and paper.
@@ -337,6 +338,15 @@ before mapping to ink and paper. `coverPosition: "40% 12%"`: the x offset keeps
 the figure and the whole blackboard in the 2:3 archive row, and the y offset
 keeps the board's top rail and the formula in the 16:9 hero and 16:10 card,
 trimming the legs; the 4:3 tile shows the whole figure down to the shoes.
+
+The Appeal of Monorepo: the painting is nearly square (3352×3400), so a 4:3
+crop would lose either the top red block or the bottom blue bar. It is mounted
+whole instead: the paint surface (3070×3084 at 126,116–3196,3200) is scaled to
+1160×1165 and centred at 620,317 on the 2400×1800 card paper (`#fffdf8`). No
+levels, no duotone: the colour painting stays in colour and has no plate hook.
+The 1160-wide mount fits inside the 1200-wide 2:3 archive row, so no
+`coverPosition` is needed: the 16:9 hero and 16:10 card keep the whole
+painting, and the archive row shows it with paper margins above and below.
 
 ## Everything else
 
@@ -563,6 +573,18 @@ Estimation Done Right, 2026-12-18:
       keeps the whole blackboard and the figure's back down to the knees.
 - [x] Light and dark mode: the plate renders the same in both; the paper tile
       stays bright on the dark page, by design.
+- [x] "Learn more about this cover" jumps to the note; the backref returns.
+- [x] `npm run typecheck && npm run build`.
+
+The Appeal of Monorepo, 2026-12-19:
+
+- [x] Article hero at 1280 and 390: the 16:9 crop keeps the whole painting.
+- [x] Archive row at 64×96: the 1160-wide mount fits inside the centre slice;
+      the red, yellow, and blue blocks all read.
+- [x] Home card at 1280 (the cover swapped into a card to check the 16:10 crop):
+      keeps the whole painting.
+- [x] Light and dark mode: the painting stays in colour on both; no plate hook;
+      the card paper stays bright on the dark page, like the mounted sheets.
 - [x] "Learn more about this cover" jumps to the note; the backref returns.
 - [x] `npm run typecheck && npm run build`.
 
