@@ -7,6 +7,13 @@ tags:
   - kafka streams
   - typestream
 keywords: kafka, kafka streams, typestream
+coverNote: >-
+  The cover is Arthur Tress's *Sewer Pipe for New Water Pollution Control Plant
+  in Jamaica Bay* (1973), a colour photograph made for the EPA's DOCUMERICA
+  project and held by the [National Archives](https://catalog.archives.gov/id/547880)
+  (547880, Record Group 412), in the public domain. A large sewer pipe lies
+  across a construction site with the city skyline behind: the literal pipe
+  before it became a metaphor for streaming data. It stays in colour.
 ---
 
 The (long but what's new) article you're reading is the background story of
