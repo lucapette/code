@@ -8,7 +8,6 @@
 {% assign cover_variant = variant | default: 'wide' %}
 {% assign cover = covers[slug][cover_variant] %}
 {% assign cover_is_legacy = covers[slug].legacy %}
-{% assign cover_is_plate = coverStyle == 'plate' %}
 {% assign cover_position = coverPosition %}
 {% if eager %}
   {% assign image_loading = 'eager' %}
@@ -16,7 +15,7 @@
   {% assign image_loading = 'lazy' %}
 {% endif %}
 
-<div class="post-visual {{ visual_theme }}{% if cover %} post-visual--image{% if cover_is_legacy %} post-visual--legacy{% endif %}{% if cover_is_plate %} post-visual--plate{% endif %}{% endif %}">
+<div class="post-visual {{ visual_theme }}{% if cover %} post-visual--image{% if cover_is_legacy %} post-visual--legacy{% endif %}{% endif %}">
   {% if cover %}
     <img
       src="{{ cover.src }}"

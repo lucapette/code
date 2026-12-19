@@ -7,7 +7,6 @@ description:
   don't like about them.
 keywords: standup, leading developers
 title: My experience with standups
-coverStyle: plate
 coverPosition: "58% 60%"
 coverNote: >-
   The cover is David Teniers the Younger's *Circle Dance* (1635/68), an etching

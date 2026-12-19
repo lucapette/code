@@ -7,7 +7,6 @@ description:
   it's more than one year I'm doing it and it changed everything
 keywords: journaling, day one, writing
 title: The real power of journaling
-coverStyle: plate
 coverPosition: "center 35%"
 coverNote: >-
   The cover is Rembrandt van Rijn's *Woman Reading* (1634), an etching in the

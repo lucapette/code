@@ -8,7 +8,6 @@ keywords:
   - "engineering management"
   - estimation
   - process
-coverStyle: plate
 coverPosition: "40% 12%"
 coverNote: >-
   The cover is Johan Michaël Schmidt Crans's *De Eéne Heemskerk* (1868), a

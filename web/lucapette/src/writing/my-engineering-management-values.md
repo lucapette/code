@@ -9,7 +9,6 @@ keywords:
   - "engineering management"
   - principles
   - values
-coverStyle: plate
 coverNote: >-
   The cover is Jan Collaert I's *The Invention of the Compass* (ca. 1600), plate
   2 from the *Nova Reperta* series, an engraving in

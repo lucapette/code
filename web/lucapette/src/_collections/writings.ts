@@ -25,7 +25,6 @@ export function writingsByYear(collectionApi: {
       formattedDate: string;
       words: string;
       tags: string[];
-      coverStyle?: string;
       coverPosition?: string;
     }[]
   > = {};
@@ -51,7 +50,6 @@ export function writingsByYear(collectionApi: {
       formattedDate: formatDate(article.date),
       words: wordCount(article.data.page?.rawInput),
       tags: tags as string[],
-      coverStyle: article.data.coverStyle as string | undefined,
       coverPosition: article.data.coverPosition as string | undefined,
     });
   });

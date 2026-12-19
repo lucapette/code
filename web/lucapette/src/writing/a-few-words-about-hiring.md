@@ -7,7 +7,6 @@ description: I hate the way our industry does the hiring. It's time to talk
   about it.
 keywords: hiring, development, juniors
 title: A few words about hiring
-coverStyle: plate
 coverNote: >-
   The cover is Honoré Daumier's *The competition at the conservatory: At the
   79th audition* (1870), a lithograph in

@@ -14,7 +14,6 @@ keywords:
   - mdbook
   - writing
   - self-publishing
-coverStyle: plate
 coverNote: >-
   The cover is this post's own diagram of the Pandoc pipeline, restacked
   vertically for the cover: reader, ast, writer, with the same three boxes and

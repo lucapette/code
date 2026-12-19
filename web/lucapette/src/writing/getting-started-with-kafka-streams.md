@@ -8,7 +8,6 @@ tags:
   - kafka streams
   - kotlin
 keywords: kafka, kafka streams, kotlin
-coverStyle: plate
 coverNote: >-
   The cover is Jan Collaert I's *The Invention of the Watermill* (ca. 1600),
   plate 10 from the *Nova Reperta* series, an engraving in

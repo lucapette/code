@@ -9,7 +9,6 @@ tags:
 keywords: kafka, kafka streams, typestream
 aliases:
   - /writing/event-driven-microservices-a-comparative-analysis-of-kafka-streams-and-typestream
-coverStyle: plate
 coverNote: >-
   The cover is this post's own diagram of an event-driven architecture,
   recomposed for a 4:3 plate: one Event Broker above three services, with the

@@ -5,7 +5,6 @@ date: "2015-02-02T00:00:00Z"
 description: thoughts about journaling
 keywords: journaling
 title: What I'm learning with journaling
-coverStyle: plate
 coverNote: >-
   The cover is Kubo Shunman's *Young Woman Writing Calligraphy* (1793), a color
   woodblock print (surimono) in

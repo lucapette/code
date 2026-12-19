@@ -6,7 +6,6 @@ tags:
   - fakedata
 description: A good excuse to play around with some interesting tools
 keywords: golang, fakedata, performance, strace, pprof, datasette
-coverStyle: plate
 coverNote: >-
   The cover is this post's own chart of the final fakedata run, mounted whole
   on the card paper: eight ticks, one per second, all around twelve million

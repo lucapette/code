@@ -177,12 +177,11 @@ one set at 140px; a denser print gets a lighter gamma, a pale one a darker
 gamma. Normalising the paper is what lets the portrait plates (Rembrandt,
 Mozart) fill the tile without a grey scan rectangle.
 
-These posts set `coverStyle: plate` in front matter. Plate covers add
-`post-visual--plate`, which is the hook for series-specific styling; at present
-it has no theme override, so a plate looks the same in light and dark mode. An
-earlier dark-mode treatment inverted the image and screen-blended it onto the
-page; it read as a negative print and was removed on 2026-12-14. The bright
-paper tile on the dark page is accepted as part of the print look.
+Plate covers have no special styling hook: the treatment is baked into the
+image, so a plate looks the same in light and dark mode. An earlier dark-mode
+treatment inverted the image and screen-blended it onto the page; it read as a
+negative print and was removed on 2026-12-14. The bright paper tile on the dark
+page is accepted as part of the print look.
 
 Each plate post also carries the work's maker, date, Met object link, licence,
 and the reason it was chosen in `coverNote`. The article layout renders a
@@ -196,10 +195,10 @@ keeps one shape. The treatment follows the source: prints and press negatives ar
 converted to the plate — grayscale, levels, paper `#fffdf8`, ink `#232830` — while
 colour sources keep their colour, both photographs and paintings. The master is
 composed for the 4:3 tile; the 16:9 article hero crops the top and bottom, and the
-2:3 archive row takes a centre slice. Plate covers set `coverStyle: plate`; a
-colour cover carries only a `coverNote`, so it gets no `post-visual--plate` hook
-and needs no CSS of its own. Either way the "Learn more about this cover" link
-works exactly as it does for the Highlights.
+2:3 archive row takes a centre slice. There is no cover-style flag: the
+treatment is in the master image, and every cover carries a `coverNote`. The
+"Learn more about this cover" link works the same way as it does for the
+Highlights.
 
 Sources are institutional CC0 or public-domain material, with one attributed
 exception: the Go cover's gopher is CC BY 4.0 and composed with an original
@@ -420,11 +419,9 @@ bottom of the sheet, as they do for the hiring and journaling mounts.
 - `post-visual.liquid` accepts `variant`: cards and article heroes request
   `wide`, archive rows request `tall`; coverless posts fall back to generated
   visuals. Legacy image covers add `post-visual--legacy`, which gives them a
-  16:9 article hero instead of the 21:8 banner. `coverStyle: plate` adds
-  `post-visual--plate` for the dark-mode ink treatment; colour covers omit it.
-  `coverPosition` in front
-  matter sets the image's `object-position` on every surface, overriding the
-  default center crop.
+  16:9 article hero instead of the 21:8 banner. `coverPosition` in front matter
+  sets the image's `object-position` on every surface, overriding the default
+  center crop.
 - `head.liquid` uses `wide.og` for `og:image` / `twitter:image`.
 - `.post-visual img` uses `object-position: center`. The old `top center` was a
   workaround for portrait covers in landscape frames; the variants remove it,

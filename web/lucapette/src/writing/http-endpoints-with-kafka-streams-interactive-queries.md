@@ -7,7 +7,6 @@ tags:
   - kafka streams
   - kotlin
 keywords: kafka, kafka streams, kotlin
-coverStyle: plate
 coverNote: >-
   The cover is a photograph of Women's Army Corps telephone operators at the
   "Victory" switchboard during the Potsdam Conference in July 1945, from the

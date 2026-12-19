@@ -8,7 +8,6 @@ keywords:
   - programming
   - principles
 favourite: true
-coverStyle: plate
 coverNote: >-
   The cover is John Carwitham's *Heavenly Scene with the Gods of Olympus
   Surrounding a Chess Board, Poseidon and Pan Below* (1723–41), an engraving in

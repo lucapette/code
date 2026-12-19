@@ -3,7 +3,6 @@
 {% assign item_description = item.description | default: item.data.description %}
 {% assign item_tags = item.tags | default: item.data.tags %}
 {% assign item_slug = item.fileSlug | default: item.slug %}
-{% assign item_cover_style = item.coverStyle | default: item.data.coverStyle %}
 {% assign item_cover_position = item.coverPosition | default: item.data.coverPosition %}
 {% assign item_date = item.formattedDate %}
 {% if item_date == null %}
@@ -38,7 +37,6 @@
       label: label,
       showLabel: true,
       variant: 'wide',
-      coverStyle: item_cover_style,
       coverPosition: item_cover_position,
       sizes: '(max-width: 767px) 100vw, 360px'
     %}

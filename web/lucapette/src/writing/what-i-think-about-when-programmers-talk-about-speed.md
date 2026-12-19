@@ -6,7 +6,6 @@ date: "2015-04-28T00:00:00Z"
 description: Some random thoughts about programmers and their performance
 keywords: developers, speed, career
 title: What I think about when programmers talk about speed
-coverStyle: plate
 coverNote: >-
   The cover is Agence Rol's press photograph of the peloton on stage 11 of the
   1928 Tour de France, on the road out of Sète, held by the

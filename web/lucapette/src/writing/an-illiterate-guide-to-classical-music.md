@@ -10,7 +10,6 @@ keywords: music, classical music, learning, guide
 title: An illiterate guide to classical music
 aliases:
   - /an-illiterate-guide-to-classical-music
-coverStyle: plate
 coverNote: >-
   The cover is J. A. Friedrich's *Leopold Mozart playing the violin* (1756), an
   etching and engraving in

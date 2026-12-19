@@ -9,7 +9,6 @@ keywords: golang, testing, integration tests, end-to-end tests
 title: Writing integration tests for a Go CLI application
 aliases:
   - /writing-integration-tests-for-a-go-cli-application
-coverStyle: plate
 coverNote: >-
   The cover is Rembrandt van Rijn's *The Goldsmith* (1655), an etching and
   drypoint in [The Metropolitan Museum of Art's collection](https://www.metmuseum.org/art/collection/search/392049)

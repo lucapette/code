@@ -10,7 +10,6 @@ keywords:
   - abroad
   - germany
   - berlin
-coverStyle: plate
 coverNote: >-
   The cover is Nicolas Vigier's *Berlin U-Bahn* (2015), a CC0 photograph on
   [Flickr](https://www.flickr.com/photos/85825630@N00/21832483759). I lived a

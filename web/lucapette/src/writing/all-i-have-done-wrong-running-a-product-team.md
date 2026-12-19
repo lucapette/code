@@ -6,7 +6,6 @@ description: "The first time you do something, you learn a lot. It's time to sha
 that."
 keywords: product management, product teams, product development
 title: All I have done wrong running a product team
-coverStyle: plate
 coverNote: >-
   The cover is Edvard Munch's *The Scream* (1895), a lithograph in the
   [Art Institute of Chicago's collection](https://www.artic.edu/artworks/17229)

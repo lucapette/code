@@ -8,7 +8,6 @@ keywords:
   - writing
   - books
 favourite: true
-coverStyle: plate
 coverPosition: "center top"
 coverNote: >-
   The cover is Rembrandt van Rijn's *Portrait of Lieven Willemsz van Coppenol,
