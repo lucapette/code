@@ -8,6 +8,14 @@ keywords:
   - programming
   - monorepo
 date: 2022-09-23T09:09:51+02:00
+coverNote: >-
+  The cover is Piet Mondrian's *Composition with Red, Yellow, and Blue* (1927),
+  an oil on canvas at the [Cleveland Museum of Art](https://www.clevelandart.org/art/1967.215)
+  (1967.215), released CC0. One square canvas, a few blocks of colour divided by
+  black lines: distinct pieces held together by the same grid, which is the
+  case I make below for a monorepo. The painting sits whole on the card paper
+  and stays in colour, because a 4:3 crop would lose either the top red block
+  or the bottom blue bar.
 ---
 
 {% message "is-info" %}
