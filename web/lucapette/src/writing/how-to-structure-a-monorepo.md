@@ -9,6 +9,14 @@ keywords:
   - programming
   - monorepo
 date: 2022-09-28T07:09:51+02:00
+coverNote: >-
+  The cover is the same Piet Mondrian painting used for The Appeal of Monorepo,
+  *Composition with Red, Yellow, and Blue* (1927), at the
+  [Cleveland Museum of Art](https://www.clevelandart.org/art/1967.215)
+  (1967.215) and released CC0, turned a quarter-turn clockwise. Same canvas,
+  same grid and primary colours, rearranged: a small lesson in how much a
+  structure changes when its parts move. It sits whole on the card paper and
+  stays in colour.
 ---
 
 {% message "is-info" %}
