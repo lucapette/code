@@ -14,6 +14,13 @@ keywords:
   - mdbook
   - writing
   - self-publishing
+coverStyle: plate
+coverNote: >-
+  The cover is this post's own diagram of the Pandoc pipeline, restacked
+  vertically for the cover: reader, ast, writer, with the same three boxes and
+  two arrows as in the article. It is also the shortest telling of how the book
+  got made — the Markdown went in at the top and an ePUB and a PDF came out at
+  the bottom.
 ---
 
 [Leading developers](/leading-developers/) is a short book about engineering
