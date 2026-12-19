@@ -7,7 +7,7 @@
   padding: clamp(1.4rem, 3vw, 2.15rem);
   border: 1px solid
     color-mix(in srgb, var(--brand-mid) 24%, var(--border-color));
-  border-radius: 14px;
+  border-radius: var(--radius);
   background:
     radial-gradient(
       28rem 20rem at 0% 10%,
