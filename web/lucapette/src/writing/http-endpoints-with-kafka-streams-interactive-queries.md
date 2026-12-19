@@ -7,6 +7,15 @@ tags:
   - kafka streams
   - kotlin
 keywords: kafka, kafka streams, kotlin
+coverStyle: plate
+coverNote: >-
+  The cover is a photograph of Women's Army Corps telephone operators at the
+  "Victory" switchboard during the Potsdam Conference in July 1945, from the
+  [U.S. National Archives via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WAC_telephone_operators_operate_the_Victory_switchboard_during_the_Potsdam_Conference_in_their_headquarters_in..._-_NARA_-_199007.jpg)
+  (NARA 199007, public domain). Before a count could be answered someone had to
+  find the line where that word lived and plug the call into it. Same job here:
+  the state is spread over several instances, and a query has to reach the
+  instance that owns the key.
 ---
 
 {% message "is-info" %}
