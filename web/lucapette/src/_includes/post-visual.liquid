@@ -1,21 +1,15 @@
 {% assign visual_theme = tags | visualTheme: title %}
-{% assign visual_icon = tags | visualIcon: title %}
-{% assign visual_label = label %}
-{% unless visual_label %}
-  {% assign visual_label = tags | visualLabel: title %}
+{% assign cover = null %}
+{% unless skipCover %}
+  {% assign cover = covers[slug] %}
 {% endunless %}
-
-{% assign cover_variant = variant | default: 'wide' %}
-{% assign cover = covers[slug][cover_variant] %}
-{% assign cover_is_legacy = covers[slug].legacy %}
-{% assign cover_position = coverPosition %}
 {% if eager %}
   {% assign image_loading = 'eager' %}
 {% else %}
   {% assign image_loading = 'lazy' %}
 {% endif %}
 
-<div class="post-visual {{ visual_theme }}{% if cover %} post-visual--image{% if cover_is_legacy %} post-visual--legacy{% endif %}{% endif %}">
+<div class="post-visual {{ visual_theme }}">
   {% if cover %}
     <img
       src="{{ cover.src }}"
@@ -26,11 +20,16 @@
       alt=""
       loading="{{ image_loading }}"
       decoding="async"
-      {% if cover_position %}
-        style="object-position: {{ cover_position }}"
+      {% if coverPosition %}
+        style="object-position: {{ coverPosition }}"
       {% endif %}
     >
   {% else %}
+    {% assign visual_icon = tags | visualIcon: title %}
+    {% assign visual_label = label %}
+    {% unless visual_label %}
+      {% assign visual_label = tags | visualLabel: title %}
+    {% endunless %}
     <span class="post-visual-pattern" aria-hidden="true"></span>
     <span class="post-visual-icon" aria-hidden="true">{% lucide visual_icon %}</span>
     {% if showLabel %}

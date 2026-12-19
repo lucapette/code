@@ -1,9 +1,8 @@
 # Image sourcing
 
 Where to find images for covers and articles, how to choose one, and what to
-record. The cover formats and treatments live in
-[post-cover-variants.md](post-cover-variants.md); this document is about
-finding the raw material.
+record. The cover setup lives in [post-covers.md](post-covers.md); this document
+is about finding the raw material.
 
 ## The rule
 
@@ -19,8 +18,7 @@ finding the raw material.
 4. **The subject has to read without the caption.** A writing post gets a
    writer, not a dancer. A metaphor that needs explaining is a wrong image.
 5. **Record where every image came from.** Object ID, source URL, maker, date,
-   licence, and the crop/treatment. The credits table in
-   [post-cover-variants.md](post-cover-variants.md) is the model.
+   licence, and the crop/treatment. A post's `coverNote` is the model.
 
 No AI-generated images, no stock photos, no “found on Google/Pinterest” images,
 and no images whose licence is unclear or non-commercial/no-derivatives.
@@ -167,7 +165,7 @@ the search from drifting into “nice old picture” territory.
 ```text
 Post:
 Brief: one sentence, the one thing the image must say.
-Where it appears: shelf tile 4:3 / card 16:10 / hero 16:9 / archive row 2:3.
+Where it appears: shelf tile 4:3 / card 16:10 / hero 16:9.
 Must read at: 118–140px wide without a caption.
 Rights: CC0 or public domain, verified on the object page.
 Series treatment: existing series / new series — ink, paper, crop rules.
@@ -182,10 +180,10 @@ Then, from the contact sheet:
 2. Judge them as thumbnails, not as full-page scans: open the contact sheet and
    look at the grid from a distance. Can you tell what the article is about at a
    glance?
-3. Check the frame. A 4:3 tile, a 16:9 hero, and a 2:3 archive row all crop the
-   same master; keep the subject in the middle and make sure a 4:3 crop still
-   fills the tile. A portrait print that leaves half the tile as empty paper is
-   the wrong composition even if it is the right picture.
+3. Check the frame. A 4:3 tile, a 16:9 hero, and a 16:10 card all crop the same
+   master; keep the subject in the middle and make sure a 4:3 crop still fills
+   the tile. A portrait print that leaves half the tile as empty paper is the
+   wrong composition even if it is the right picture.
 4. Compare ink weight with the neighbours. If three tiles are dense engravings
    and one is a pale sketch, the pale one looks unfinished. Either pick another
    work or adjust the levels deliberately as part of the series treatment.
@@ -197,8 +195,8 @@ Then, from the contact sheet:
 
 ## Recording provenance
 
-Add the chosen work to the credits table where its series is documented (for
-covers: [post-cover-variants.md](post-cover-variants.md)). One row per post:
+Add the chosen work to the post's `coverNote` front matter (see
+[post-covers.md](post-covers.md)). Include:
 
 | Field       | Example                                                                       |
 | ----------- | ----------------------------------------------------------------------------- |
@@ -249,7 +247,7 @@ Run `go test -race ./...`, `go vet ./...`, and `golangci-lint run ./...` in
 - [ ] For a photograph: the photo page says CC0/PD, the photographer is credited,
       and the master comes from the largest available size (not the 1024px
       preview).
-- [ ] The crop works on every surface: shelf tile, card, hero, archive row.
+- [ ] The crop works on every surface: shelf tile, card, hero.
 - [ ] Light and dark mode both read; the treatment matches the rest of the
       series.
 - [ ] Credits row links to the object page and names the licence.

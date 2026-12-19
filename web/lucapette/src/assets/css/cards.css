@@ -51,10 +51,6 @@
   text-transform: uppercase;
 }
 
-.post-visual--image {
-  padding: 0;
-}
-
 .post-visual img {
   width: 100%;
   height: 100%;

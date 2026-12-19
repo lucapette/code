@@ -138,8 +138,8 @@ The image candidate finder is a Go tool in
 
 - [Palette](docs/palette.md) — the Wave Rider light/dark colours and contrast
   notes.
-- [Post cover variants](docs/post-cover-variants.md) — the wide/tall image specs
-  and the rules for composing them.
+- [Post covers](docs/post-covers.md) — one optional cover per post, its crops
+  and the book montage recipe.
 - [Image sourcing](docs/image-sourcing.md) — where to find public-domain images,
   the candidate finder, and the selection workflow.
 

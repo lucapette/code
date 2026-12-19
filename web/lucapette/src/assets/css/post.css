@@ -85,13 +85,9 @@
 }
 
 .article-visual .post-visual {
-  aspect-ratio: 21 / 8;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-image);
-}
-
-.article-visual .post-visual--legacy {
-  aspect-ratio: 16 / 9;
 }
 
 .article-visual-note {

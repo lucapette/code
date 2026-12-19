@@ -2,7 +2,6 @@
 title: Comprehension Debt
 description: or, as I like to call it, the better-worse trade-off
 date: "2026-04-22"
-cover: /assets/covers/comprehension-debt.jpg
 tags:
   - ai
   - programming

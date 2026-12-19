@@ -20,7 +20,6 @@ layout: base.liquid
 {% assign theme = tags | visualTheme: title %}
 {% assign label = tags | visualLabel: title %}
 {% assign word_count = page.rawInput | wordCount %}
-{% assign cover = covers[page.fileSlug] %}
 
 <article class="article{% if is_writing %} article--writing{% endif %}{% if is_note %} article--note{% endif %}{% if is_recipe %} article--recipe{% endif %} {{ theme }}">
   <header class="article-header">
@@ -89,7 +88,6 @@ layout: base.liquid
           label: label,
           showLabel: true,
           eager: true,
-          variant: 'wide',
           coverPosition: coverPosition,
           sizes: '(max-width: 767px) 100vw, 760px'
         %}
