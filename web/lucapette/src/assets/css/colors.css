@@ -64,7 +64,6 @@
   --brand-mid: light-dark(#2ba8c5, #68d0df);
   --brand-bottom: light-dark(#0a6882, #2ca3be);
   --brand-shadow: light-dark(#083e50, #093d50);
-  --nav-underline-shadow: var(--brand-shadow);
   --on-accent: light-dark(#ffffff, #0d1b29);
 
   --surface-1: var(--background-raised);

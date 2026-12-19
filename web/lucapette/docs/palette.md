@@ -31,15 +31,14 @@ The light accent is a slightly deepened version of the shoe orange: the outsole
 sample (`#e04f28`) is too light for small text on paper, while `#b9431e` clears
 WCAG AA on both the page and card backgrounds. Dark mode uses a light orange
 (`#ff8b5f`) and dark text on accent (`--on-accent`). The wordmark gradient,
-ambient glow, section washes and nav-underline shadow are also tokens rather
-than scattered literals.
+ambient glow and section washes are also tokens rather than scattered literals.
 
 The palette carries into the page furniture as well as the text. The home hero
 and the Notes page use the aqua and orange wash tokens; the hero headline moves
 from navy through aqua to orange, and the active nav underline runs aqua to
-orange over the navy brand shadow. Article tags are square-cornered labels with
-an accent keyline instead of pills. Section pages use type-only headers: the
-decorative top-right icons sat in button-like circles and were removed.
+orange. Article tags are square-cornered labels with an accent keyline instead
+of pills. Section pages use type-only headers: the decorative top-right icons
+sat in button-like circles and were removed.
 
 The supporting brand palette (amber, sage, sky, plum, tomato) and the legacy
 compatibility names are retuned rather than left on the old warm values, so

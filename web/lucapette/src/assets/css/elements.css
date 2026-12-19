@@ -212,7 +212,6 @@ main {
     var(--brand-mid),
     var(--accent-color)
   );
-  box-shadow: 0 2px 0 var(--nav-underline-shadow);
 }
 
 .theme-toggle,
