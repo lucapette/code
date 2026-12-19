@@ -1,67 +1,76 @@
 :root {
   color-scheme: light dark;
 
-  /* Brand palette */
-  --terracotta: #9c4a31;
-  --terracotta-deep: #7f3d27;
-  --terracotta-soft: #f0d9cf;
-  --amber: #b98125;
-  --amber-soft: #f4e6c8;
-  --sage: #647f62;
-  --sage-soft: #dfead9;
-  --sky: #557a9f;
-  --sky-soft: #dce8f2;
-  --plum: #85607f;
-  --plum-soft: #ecdeeb;
-  --tomato: #bc4f3a;
-  --tomato-soft: #f4d9d0;
+  /* Brand palette — Wave Rider, tuned from the running shoes */
+  --terracotta: light-dark(#b9431e, #ff8b5f);
+  --terracotta-deep: light-dark(#963416, #ffb18a);
+  --terracotta-soft: light-dark(#fce8de, #38241e);
+  --amber: light-dark(#9c6b26, #e2b56f);
+  --amber-soft: light-dark(#f7ebd3, #33291a);
+  --sage: light-dark(#56776b, #9bc1b3);
+  --sage-soft: light-dark(#e0ede6, #20342d);
+  --sky: light-dark(#0b6e88, #79d5e7);
+  --sky-soft: light-dark(#dce8f2, #1d3141);
+  --plum: light-dark(#805675, #d3a9c7);
+  --plum-soft: light-dark(#ecdeeb, #302334);
+  --tomato: light-dark(#b33b28, #f5907a);
+  --tomato-soft: light-dark(#f4d9d0, #3b2622);
 
   /* Compatibility palette: used by old content and the book page */
   --orange: var(--terracotta);
   --yellow: var(--amber);
   --green: var(--sage);
-  --turquoise: #5f9a96;
-  --cyan: #78aeb8;
+  --turquoise: light-dark(#2d8580, #8ccfc6);
+  --cyan: light-dark(#237f97, #8bd3e4);
   --blue: var(--sky);
   --purple: var(--plum);
-  --red: #b64b45;
-  --gray: #858b95;
+  --red: var(--tomato);
+  --gray: #8d9cac;
 
-  --black: #2f3540;
-  --black-bis: #3a414d;
-  --black-quad: #4c5563;
-  --white: #fffdf8;
-  --white-bis: #f4efe6;
-  --white-ter: #e7dfd2;
+  --black: #0f2a42;
+  --black-bis: #193650;
+  --black-quad: #486179;
+  --white: #ffffff;
+  --white-bis: #f3f8fc;
+  --white-ter: #e6eef5;
 
-  --steel-blue: #465d78;
-  --ice: #eef5f4;
+  --steel-blue: #335f7c;
+  --ice: #e6f4f7;
   --sky-blue: #a9c8dd;
-  --cream: #f8efd9;
+  --cream: #f9ead5;
 
   /* Semantic colors */
-  --text-color: light-dark(#3f4652, #e7e3da);
-  --text-strong: light-dark(#232830, #f5f1e8);
-  --text-muted: light-dark(#636a76, #a6adb8);
-  --background-color: light-dark(#f7f3eb, #15181d);
-  --background-raised: light-dark(#fffdf8, #1d222a);
-  --background-soft: light-dark(#efe9df, #232a34);
-  --background-deep: light-dark(#e7dfd2, #2b333f);
-  --border-color: light-dark(#e0d8cb, #2e3642);
-  --border-strong: light-dark(#cbc0b0, #3d4654);
+  --text-color: light-dark(#31495f, #d2dee9);
+  --text-strong: light-dark(#0f2a42, #f3f8fc);
+  --text-muted: light-dark(#52697e, #96aabd);
+  --background-color: light-dark(#f4f7fa, #0d1b29);
+  --background-raised: light-dark(#ffffff, #142536);
+  --background-soft: light-dark(#e9f0f6, #1b2e42);
+  --background-deep: light-dark(#dce7f1, #22384f);
+  --border-color: light-dark(#d2e0ec, #263d53);
+  --border-strong: light-dark(#adc2d6, #3a556e);
 
-  --accent-color: light-dark(var(--terracotta), #e9a184);
-  --accent-soft: light-dark(var(--terracotta-soft), #3a2722);
-  --link-color: light-dark(#3f5f7d, #bcd6ea);
-  --link-hover: light-dark(var(--terracotta-deep), #f2c0aa);
-  --header-bg: light-dark(rgb(247 243 235 / 0.88), rgb(21 24 29 / 0.88));
+  --accent-color: var(--terracotta);
+  --accent-soft: var(--terracotta-soft);
+  --link-color: light-dark(#0b6e88, #79d5e7);
+  --link-hover: var(--terracotta-deep);
+  --header-bg: light-dark(rgb(244 247 250 / 0.88), rgb(13 27 41 / 0.88));
+
+  /* Chrome and semantic accents */
+  --ambient-glow: light-dark(rgb(27 156 185 / 0.06), rgb(99 205 226 / 0.06));
+  --brand-top: light-dark(#a5dfec, #c9f0f6);
+  --brand-mid: light-dark(#2ba8c5, #68d0df);
+  --brand-bottom: light-dark(#0a6882, #2ca3be);
+  --brand-shadow: light-dark(#083e50, #093d50);
+  --nav-underline-shadow: light-dark(#8f3a1d, #5e2d1b);
+  --on-accent: light-dark(#ffffff, #0d1b29);
 
   --surface-1: var(--background-raised);
   --surface-2: var(--background-soft);
   --surface-3: var(--background-deep);
-  --code-bg: light-dark(#eee7db, #2a313c);
-  --blockquote-bg: light-dark(#f1ebe1, #1f2630);
-  --message-bg: light-dark(#f1ebe1, #232a34);
+  --code-bg: light-dark(#e6eef5, #122537);
+  --blockquote-bg: light-dark(#ebf3f8, #102132);
+  --message-bg: light-dark(#ebf3f8, #15293c);
   --message-color: var(--text-color);
   --message-link-color: var(--text-strong);
   --table-header-color: var(--text-strong);
@@ -76,15 +85,15 @@
   --button-color: var(--text-color);
   --button-hover-bg: var(--background-soft);
   --button-hover-color: var(--text-strong);
-  --hover-bg: light-dark(#f1ebe1, #252c36);
-  --info-bg: light-dark(#eaf3f1, #18302f);
-  --warning-bg: light-dark(#f8efd9, #3a2e18);
+  --hover-bg: light-dark(#ecf3f8, #1a2f43);
+  --info-bg: light-dark(#e1f3f7, #113238);
+  --warning-bg: light-dark(#f9ead5, #3b2c19);
 
   /* Mobile dark mode optimizations */
   --background-color-oled: #000000;
   --footer-bg-oled: #0a0a0a;
-  --text-color-mobile: #e7e3da;
-  --link-color-mobile: #bcd6ea;
+  --text-color-mobile: #d2dee9;
+  --link-color-mobile: #79d5e7;
 }
 
 /* Generated post artwork themes */

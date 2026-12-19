@@ -60,7 +60,7 @@
 
 .book-landing-cta {
   background: var(--accent-color);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .book-landing-cta:hover {

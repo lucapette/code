@@ -21,7 +21,7 @@ body {
   background-color: var(--background-color);
   background-image: radial-gradient(
     80rem 36rem at 50% -12%,
-    light-dark(rgb(156 74 49 / 0.07), rgb(233 161 132 / 0.05)),
+    var(--ambient-glow),
     transparent 65%
   );
   background-repeat: no-repeat;
@@ -151,19 +151,19 @@ main {
   white-space: nowrap;
   background-image: linear-gradient(
     180deg,
-    light-dark(#e8b86f, #ffe5ae) 0%,
-    light-dark(#c06f45, #efa579) 58%,
-    light-dark(#8f422a, #d47958) 100%
+    var(--brand-top) 0%,
+    var(--brand-mid) 58%,
+    var(--brand-bottom) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
-  filter: drop-shadow(2px 2px 0 light-dark(#5e2d1d, #4a3038));
+  filter: drop-shadow(2px 2px 0 var(--brand-shadow));
   transform: translateY(-1px);
 }
 
 .site-brand:hover {
   color: transparent;
-  filter: brightness(1.08) drop-shadow(2px 2px 0 light-dark(#5e2d1d, #4a3038));
+  filter: brightness(1.08) drop-shadow(2px 2px 0 var(--brand-shadow));
 }
 
 .site-nav ul {
@@ -208,7 +208,7 @@ main {
   left: 0;
   height: 3px;
   background-color: var(--accent-color);
-  box-shadow: 0 2px 0 light-dark(#7f3d27, #4a3038);
+  box-shadow: 0 2px 0 var(--nav-underline-shadow);
 }
 
 .theme-toggle,
@@ -398,12 +398,12 @@ main {
 
 .button-primary {
   background-color: var(--accent-color);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .button-primary:hover {
   background-color: var(--link-hover);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .button-ghost {

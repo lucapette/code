@@ -298,7 +298,7 @@ p code {
   padding: 0.25rem 0.5rem;
   border: none;
   border-radius: 4px;
-  background: light-dark(rgb(46 52 64 / 0.9), rgb(231 223 210 / 0.9));
+  background: light-dark(rgb(15 42 66 / 0.92), rgb(243 248 252 / 0.92));
   color: light-dark(var(--white-ter), var(--black));
   font-family: var(--font-family-ui), sans-serif;
   font-size: 0.7rem;
