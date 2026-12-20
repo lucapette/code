@@ -16,9 +16,9 @@ Practical insights into engineering leadership across six key areas:
 
 - `0-introduction.md` … `7-appendix.md` — the book, one file per chapter. This is
   the single source of truth; everything else is generated.
-- [`site/`](site/) — the free web edition, an Eleventy site served at
+- [`site`](site) — the free web edition, an Eleventy site served at
   <https://leading-developers.lucapette.me>. See [site/README.md](site/README.md).
-- `bin/`, `filters/`, `assets/`, `metadata.yml`, `Makefile` — the Pandoc pipeline
+- `bin`, `filters/`, `assets/`, `metadata.yml`, `Makefile` — the Pandoc pipeline
   that builds the PDF and EPUB. `package.json` holds the one CSS step it needs.
 
 `npm` is the only package manager in this directory, and `package-lock.json` is

@@ -13,7 +13,7 @@ Deployed to <https://leading-developers.lucapette.me>.
 - Page paths mirror the old mdBook output (`/people.html`,
   `/people/hiring.html`, …) so links printed in the PDF/EPUB editions keep
   working.
-- Templates live in `src/`: [`book-page.liquid`](src/book-page.liquid) paginates
+- Templates live in `src`: [`book-page.liquid`](src/book-page.liquid) paginates
   over every page of the book, [`index.liquid`](src/index.liquid) serves the
   introduction at `/`, and [`_layouts/book.liquid`](src/_layouts/book.liquid) is
   the chrome (top bar, sidebar, footer).
@@ -47,7 +47,7 @@ Two details worth knowing before touching [`package.json`](package.json):
 
 Create a Pages project from the `lucapette/code` repository:
 
-- Root directory: `leading-developers/site`
+- Root directory: `web/leading-developers/site`
 - Build command: `npm ci && npm run build`
 - Build output directory: `_site`
 - Custom domain: `leading-developers.lucapette.me`

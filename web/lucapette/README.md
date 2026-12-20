@@ -160,7 +160,7 @@ Pushes to `main` are built by Cloudflare and served from `_site`; a working
 `npm run build` is the only contract. There is no CI in the repository.
 
 The book's free web edition lives in
-[`/leading-developers/site`](/leading-developers/site) and deploys separately to
+[`/web/leading-developers/site`](/web/leading-developers/site) and deploys separately to
 <https://leading-developers.lucapette.me>.
 
 ## Credits

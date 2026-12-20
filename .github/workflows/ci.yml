@@ -35,14 +35,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: leading-developers/site
+        working-directory: web/leading-developers/site
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version-file: leading-developers/site/.nvmrc
+          node-version-file: web/leading-developers/site/.nvmrc
           cache: npm
-          cache-dependency-path: leading-developers/site/package-lock.json
+          cache-dependency-path: web/leading-developers/site/package-lock.json
       - run: npm ci
       - run: npm run lint
       - run: npm run build
