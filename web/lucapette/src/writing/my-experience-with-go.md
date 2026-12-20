@@ -9,9 +9,7 @@ coverNote: >-
   The cover is a composition made for this post. The
   [Go Gopher](https://go.dev/brand) was created by Renee French and is licensed
   under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
-  (CC BY 4.0); it is scaled and set behind a Go board drawn for the cover. Go
-  the language and Go the board game share a name, so the mascot gets to play
-  the older one — and this cover gets to stay in colour.
+  (CC BY 4.0); it is scaled and set behind a Go board drawn for the cover.
 aliases:
   - /my-experience-with-go
 ---
@@ -59,7 +57,7 @@ the web – the official docs have the answer I'm looking for. As I use the supe
 [Dash](https://kapeli.com/dash) for browsing documentation, I can go on just
 with dash and the editor. There is very little context switch.
 
-Godoc offers [testable examples](https://blog.golang.org/examples): snippets of
+GoDoc offers [testable examples](https://blog.golang.org/examples): snippets of
 code embedded in the documentation itself. You can run them while reading the
 docs and they are part of the automated test suite.
 
@@ -294,7 +292,7 @@ guide](https://golang.org/doc/contribute.html). It was depressing:
   for contributing to Go.
 - The only form of contribution mentioned is code. It makes me think the Go team
   only cares about code.
-- The review process must happen via gerrit, which makes me think the team cares
+- The review process must happen via Gerrit, which makes me think the team cares
   about their comfort of review much more than about external contributions.
 
 I like [self-hosting](https://en.wikipedia.org/wiki/Self-hosting) languages, so

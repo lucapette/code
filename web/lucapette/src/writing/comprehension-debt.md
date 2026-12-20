@@ -6,6 +6,8 @@ tags:
   - ai
   - programming
 keywords: ai, programming
+coverNote: >-
+  Generated with MiniMax
 ---
 
 One of the most interesting things about programming in the age of AI is that

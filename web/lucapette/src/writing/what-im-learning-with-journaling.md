@@ -45,7 +45,7 @@ couple of hours with the idea I came up with the following:
 - I have a `j` alias which opens a journaling file with the current date.
 - I use [goyo](https://github.com/junegunn/goyo.vim), a plugin that makes it
   very easy for me to focus on the current paragraph.
-- I use a specialised colorscheme since colours do help my contextual memory.
+- I use a specialised color scheme since colours do help my contextual memory.
 
 That's mostly it. It's probably worth mentioning I use _tags_ to give some
 context to my entries. I ended up using only `@personal` and `@work` which have
@@ -58,7 +58,7 @@ myself what to do with the content produced. I wanted a way to get a sense of
 what I was writing. I like numbers, stats and graphs so I thought it would be
 good to have some visualization of my activity. I wrote a
 [sinatra](http://sinatrarb.com) application that serves a page that renders a
-calendar using a nice JQuery [plugin](http://fullcalendar.io). Now I can see how
+calendar using a nice jQuery [plugin](http://fullcalendar.io). Now I can see how
 many entries I have per day (grouped by tag) and a trivial word count to get a
 sense of how intense my activity in the given day was. Now I have a fancy way of
 reviewing what I write and I actually never do. I basically use the application

@@ -130,7 +130,7 @@ was to change their code. The more welcoming it is to change a piece of code,
 the better its design is, which means the better job the programmers did, don't
 you think?
 
-The bottomline: we often focus too much on producing code instead of thinking
+The bottom line: we often focus too much on producing code instead of thinking
 about the product we're building. Perfect segue into the next paragraph.
 
 ## Forget about the code, no one cares about it

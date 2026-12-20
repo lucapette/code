@@ -6,6 +6,8 @@ tags:
   - ai
   - programming
 keywords: ai, programming
+coverNote: >-
+  Generated with MiniMax
 ---
 
 AI grew on me slowly at first and then very quickly: in the past 8 weeks my

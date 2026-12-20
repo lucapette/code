@@ -14,14 +14,13 @@ coverNote: >-
   The cover is J. A. Friedrich's *Leopold Mozart playing the violin* (1756), an
   etching and engraving in
   [The Metropolitan Museum of Art's Open Access collection](https://www.metmuseum.org/art/collection/search/371966)
-  (CC0). Leopold Mozart was a violinist, composer, and teacher — and Wolfgang's
-  father — so a picture of him playing felt like the right guide for a piece
-  about learning to listen without any formal training.
+  (CC0). Leopold Mozart was a violinist, composer, teacher and Wolfgang's
+  father.
 ---
 
 Music has always been a big part of my life.
 
-I remember my first attempts to listen to music in the apartment of my mother's
+I remember my first attempts to listen to music in the flat of my mother's
 best friend. I was a confused boy, ten or eleven years old. I have vivid
 memories of the first times I ran into some compositions that are my favourite
 to this day. The CDs were a new shiny media, I was always afraid of scratching
@@ -219,7 +218,7 @@ When it comes to classical music, this is a very relevant feature. I found a lot
 of interesting compositions or performances on Rdio because I could follow the
 trail of the publishing company.
 
-I use Apple music now and it is much harder to search this way. Still, this is
+I use Apple Music now and it is much harder to search this way. Still, this is
 something to take into account. Good record labels function like a good
 newspaper. They have an editorial line and you will like some more than others.
 
