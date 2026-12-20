@@ -67,6 +67,6 @@ declare module "lucide-static/icon-nodes.json" {
 }
 
 declare module "markdown-it-footnote" {
-  const footnote: (md: import("markdown-it").default) => void;
+  const footnote: (md: import("markdown-it").MarkdownIt) => void;
   export default footnote;
 }

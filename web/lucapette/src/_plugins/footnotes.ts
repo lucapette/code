@@ -13,8 +13,9 @@ export function configureFootnotes(md: MarkdownIt): void {
   md.use(markdownItFootnote);
 
   const numericAnchor: RendererRule = (tokens, idx, _options, env, _self) => {
-    const n = Number(tokens[idx].meta.id + 1).toString();
-    const prefix = typeof env.docId === "string" ? `-${env.docId}-` : "";
+    const id = tokens[idx].meta?.id;
+    const n = Number((typeof id === "number" ? id : 0) + 1).toString();
+    const prefix = typeof env?.docId === "string" ? `-${env.docId}-` : "";
     return prefix + n;
   };
 
