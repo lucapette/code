@@ -7,14 +7,6 @@ export default [
     theme: "theme-books",
   },
   {
-    slug: "programming",
-    title: "Programming",
-    summary:
-      "Working notes on languages, tools, and ideas I keep coming back to.",
-    icon: "code-xml",
-    theme: "theme-code",
-  },
-  {
     slug: "recipes",
     title: "Recipes",
     summary: "Recipes I have perfected over time.",

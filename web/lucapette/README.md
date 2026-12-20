@@ -50,7 +50,7 @@ posts) with frontmatter:
 
 ### Notes
 
-Notes organized by category (e.g., `src/notes/programming/`). Each note has
+Notes organized by category (e.g., `src/notes/recipes/`). Each note has
 frontmatter:
 
 - `title` - Note title
