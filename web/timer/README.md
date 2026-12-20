@@ -6,8 +6,8 @@ bottom — e.g. ten rounds of 40s + 20s is twenty intervals. Presets are
 templates that store that fully-expanded sequence; running one snapshots it
 into a Session.
 
-Part of the [monorepo](../README.md). Successor in spirit to
-[passata](../passata) (React Pomodoro app, on hold), rebuilt as a plain
+Part of the [monorepo](../../README.md). Successor in spirit to
+[passata](../../passata) (React Pomodoro app, on hold), rebuilt as a plain
 TypeScript + Vite app.
 
 ## Features

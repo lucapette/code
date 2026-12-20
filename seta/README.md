@@ -8,7 +8,7 @@ original West↔East exchange. Translation is the first mile of that road; the
 notebook and the HSK map are the next ones.
 
 Part of the [monorepo](../README.md). Frontend sibling in style to
-[timer](../timer) (plain TypeScript + Vite + Alpine.js, same theme system).
+[timer](../web/timer) (plain TypeScript + Vite + Alpine.js, same theme system).
 
 ## What it is
 
