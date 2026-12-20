@@ -15,11 +15,10 @@ keywords:
   - writing
   - self-publishing
 coverNote: >-
-  The cover is this post's own diagram of the Pandoc pipeline, restacked
-  vertically for the cover: reader, ast, writer, with the same three boxes and
-  two arrows as in the article. It is also the shortest telling of how the book
-  got made — the Markdown went in at the top and an ePUB and a PDF came out at
-  the bottom.
+  The cover is the book's own cover: the terracotta jacket with white diagonal
+  corners from the [book's landing page](/leading-developers/), mounted whole
+  on the card paper and kept in colour. The article is about how the book was
+  written and published, so the book itself belongs on the front.
 ---
 
 [Leading developers](/leading-developers/) is a short book about engineering
