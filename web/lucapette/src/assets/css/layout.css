@@ -52,25 +52,6 @@
   -webkit-text-fill-color: var(--accent-color);
 }
 
-.notes-page {
-  background-image:
-    radial-gradient(
-      50rem 30rem at 5% 0%,
-      var(--wave-aqua-wash),
-      transparent 68%
-    ),
-    radial-gradient(
-      42rem 28rem at 98% 2rem,
-      var(--wave-orange-wash),
-      transparent 68%
-    ),
-    radial-gradient(
-      80rem 36rem at 50% -12%,
-      var(--ambient-glow),
-      transparent 65%
-    );
-}
-
 .hero-lede {
   max-width: 34rem;
   color: var(--text-muted);
@@ -122,10 +103,6 @@
 
 .post-grid--two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.notes-index {
-  margin-top: 3rem;
 }
 
 /* Section pages */

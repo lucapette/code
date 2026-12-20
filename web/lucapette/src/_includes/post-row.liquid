@@ -24,7 +24,6 @@
   {% assign is_note = true %}
   {% assign url_parts = item_url | split: '/' %}
   {% assign category_slug = url_parts[2] %}
-  {% assign category = noteCategories | where: 'slug', category_slug | first %}
 {% endif %}
 
 {% assign theme = item_tags | visualTheme: item_title %}
@@ -46,8 +45,8 @@
     {% endif %}
     <p class="post-row-meta">
       {% if is_note %}
-        {% if category %}
-          <span class="post-row-category">{{ category.title }}</span>
+        {% if category_slug %}
+          <span class="post-row-category">{{ category_slug | capitalize }}</span>
         {% endif %}
       {% else %}
         {% if item_date %}

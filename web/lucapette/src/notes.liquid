@@ -3,21 +3,56 @@ layout: section.liquid
 title: Notes
 permalink: /notes/
 description: A collection of permanent notes. I keep them in public so I can refer back to them when I need to.
-bodyClass: notes-page
-theme: theme-list
 ---
-<p class="section-meta">{{ collections.notes | size }} notes and recipes, organised in three shelves.</p>
+<div class="category-grid">
+  {% assign books = collections.notesByCategory.books %}
+  {% assign count = books.notes | size %}
+  <a class="category-tile theme-books" href="/notes/books/">
+    <span class="category-tile-icon" aria-hidden="true">{% lucide "book-open" %}</span>
+    <span class="category-tile-body">
+      <span class="category-tile-title">Books</span>
+      <span class="category-tile-summary">Passages and thoughts from the books I read.</span>
+    </span>
+    <span class="category-tile-count">
+      {%- if count == 1 -%}
+        1 entry
+      {%- else -%}
+        {{ count }} entries
+      {%- endif -%}
+    </span>
+  </a>
 
-{% include 'category-grid.liquid' %}
+  {% assign recipes = collections.notesByCategory.recipes %}
+  {% assign count = recipes.notes | size %}
+  <a class="category-tile theme-food" href="/notes/recipes/">
+    <span class="category-tile-icon" aria-hidden="true">{% lucide "soup" %}</span>
+    <span class="category-tile-body">
+      <span class="category-tile-title">Recipes</span>
+      <span class="category-tile-summary">Recipes I have perfected over time.</span>
+    </span>
+    <span class="category-tile-count">
+      {%- if count == 1 -%}
+        1 entry
+      {%- else -%}
+        {{ count }} entries
+      {%- endif -%}
+    </span>
+  </a>
 
-<section class="notes-index" aria-labelledby="all-notes">
-  <div class="section-heading">
-    <h2 id="all-notes">All notes</h2>
-    <a href="/tags/">Browse by tag {% lucide "arrow-up-right" %}</a>
-  </div>
-  <ul class="post-list">
-    {% for item in collections.notes %}
-      {% include 'post-row.liquid', item: item, showDescription: true, showTags: true %}
-    {% endfor %}
-  </ul>
-</section>
+  {% assign lists = collections.notesByCategory.lists %}
+  {% assign count = lists.notes | size %}
+  <a class="category-tile theme-list" href="/notes/lists/">
+    <span class="category-tile-icon" aria-hidden="true">{% lucide "list" %}</span>
+    <span class="category-tile-body">
+      <span class="category-tile-title">Lists</span>
+      <span class="category-tile-summary">Things that do not make a blog post, but are still worth sharing.</span>
+    </span>
+    <span class="category-tile-count">
+      {%- if count == 1 -%}
+        1 entry
+      {%- else -%}
+        {{ count }} entries
+      {%- endif -%}
+    </span>
+  </a>
+</div>

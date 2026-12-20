@@ -16,7 +16,6 @@ layout: base.liquid
 
 {% assign url_parts = page.url | split: '/' %}
 {% assign category_slug = url_parts[2] %}
-{% assign category = noteCategories | where: 'slug', category_slug | first %}
 {% assign theme = tags | visualTheme: title %}
 {% assign label = tags | visualLabel: title %}
 {% assign word_count = page.rawInput | wordCount %}
@@ -34,7 +33,7 @@ layout: base.liquid
         {% else %}
           <a href="/notes/">Notes</a>
           <span aria-hidden="true">/</span>
-          <a href="/notes/{{ category_slug }}/">{{ category.title | default: category_slug | capitalize }}</a>
+          <a href="/notes/{{ category_slug }}/">{{ category_slug | capitalize }}</a>
         {% endif %}
         {% if is_note and lastUpdatedAt %}
           <span class="meta-dot" aria-hidden="true">·</span>
@@ -136,7 +135,7 @@ layout: base.liquid
       {% if group.notes.size > 1 %}
         <aside class="related">
           <div class="section-heading">
-            <h2>More in {{ category.title | default: category_slug | capitalize }}</h2>
+            <h2>More in {{ category_slug | capitalize }}</h2>
             <a href="/notes/{{ category_slug }}/">See all {% lucide "arrow-up-right" %}</a>
           </div>
           <ul class="post-list">
