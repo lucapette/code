@@ -3,6 +3,7 @@ layout: section.liquid
 title: Lists
 permalink: /notes/lists/
 description: Things that do not make a blog post, but are still worth sharing.
+hideLede: true
 theme: theme-list
 ---
 <p>
@@ -12,4 +13,4 @@ theme: theme-list
 <p>These notes will probably be even more random than the rest.</p>
 
 {% assign category = collections.notesByCategory.lists %}
-{% include 'feed.liquid', items: category.notes, showDescription: true, showTags: true %}
+{% include 'feed.liquid', items: category.notes, showDescription: true, showCategory: false %}

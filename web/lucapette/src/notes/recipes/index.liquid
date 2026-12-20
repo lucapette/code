@@ -3,6 +3,7 @@ layout: section.liquid
 title: Recipes
 permalink: /notes/recipes/
 description: Recipes I have perfected over time.
+hideLede: true
 theme: theme-food
 ---
 <p>I love cooking, so here I'm noting down recipes I have perfected over time.</p>
@@ -15,11 +16,6 @@ theme: theme-food
       <span class="recipe-card-body">
         <span class="recipe-card-title">{{ item.title }}</span>
         <span class="recipe-card-description">{{ item.description }}</span>
-        <span class="recipe-card-meta">
-          {% for tag in item.tags limit: 2 %}
-            #{{ tag }}
-          {% endfor %}
-        </span>
       </span>
     </a>
   {% endfor %}

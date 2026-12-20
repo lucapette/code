@@ -1,5 +1,11 @@
 <ul class="post-list">
   {% for item in items limit: limit %}
-    {% include 'post-row.liquid', item: item, showTags: showTags, showDescription: showDescription, compact: compact %}
+    {% include 'post-row.liquid',
+      item: item,
+      showTags: showTags,
+      showDescription: showDescription,
+      compact: compact,
+      showCategory: showCategory
+    %}
   {% endfor %}
 </ul>

@@ -113,7 +113,6 @@
 .page-header {
   padding: 0.5rem 0 1.75rem;
   margin-bottom: 1.75rem;
-  border-bottom: 1px solid var(--border-color);
 }
 
 .page-header h1 {
@@ -133,6 +132,11 @@
 
 .page-content > p + p {
   margin-top: 1rem;
+}
+
+.page-content > p + .post-list,
+.page-content > p + .recipe-grid {
+  margin-top: 1.5rem;
 }
 
 /* Writing archive */

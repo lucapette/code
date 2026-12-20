@@ -511,10 +511,3 @@
   font-size: 0.9rem;
   line-height: 1.5;
 }
-
-.recipe-card-meta {
-  margin-top: 0.15rem;
-  color: var(--text-muted);
-  font-family: var(--font-family-ui), sans-serif;
-  font-size: 0.7rem;
-}

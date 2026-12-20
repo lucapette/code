@@ -26,6 +26,15 @@
   {% assign category_slug = url_parts[2] %}
 {% endif %}
 
+{% assign show_category = false %}
+{% if is_note and category_slug and showCategory != false %}
+  {% assign show_category = true %}
+{% endif %}
+{% assign show_row_tags = false %}
+{% if showTags and item_tags.size > 0 %}
+  {% assign show_row_tags = true %}
+{% endif %}
+
 {% assign theme = item_tags | visualTheme: item_title %}
 
 <li class="post-row {{ theme }}{% if compact %} post-row--compact{% endif %}">
@@ -43,31 +52,33 @@
     {% if showDescription and item_description %}
       <p class="post-row-description">{{ item_description }}</p>
     {% endif %}
-    <p class="post-row-meta">
-      {% if is_note %}
-        {% if category_slug %}
-          <span class="post-row-category">{{ category_slug | capitalize }}</span>
+    {% if is_note == false or show_category or show_row_tags %}
+      <p class="post-row-meta">
+        {% if is_note %}
+          {% if show_category %}
+            <span class="post-row-category">{{ category_slug | capitalize }}</span>
+          {% endif %}
+        {% else %}
+          {% if item_date %}
+            <time
+              {% if item_datetime %}
+                datetime="{{ item_datetime }}"
+              {% endif %}
+            >
+              {{- item_date -}}
+            </time>
+          {% endif %}
+          {% if item_words %}
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>{{ item_words }}</span>
+          {% endif %}
         {% endif %}
-      {% else %}
-        {% if item_date %}
-          <time
-            {% if item_datetime %}
-              datetime="{{ item_datetime }}"
-            {% endif %}
-          >
-            {{- item_date -}}
-          </time>
+        {% if show_row_tags %}
+          {% for tag in item_tags limit: 2 %}
+            <a class="tag" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
+          {% endfor %}
         {% endif %}
-        {% if item_words %}
-          <span class="meta-dot" aria-hidden="true">·</span>
-          <span>{{ item_words }}</span>
-        {% endif %}
-      {% endif %}
-      {% if showTags %}
-        {% for tag in item_tags limit: 2 %}
-          <a class="tag" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
-        {% endfor %}
-      {% endif %}
-    </p>
+      </p>
+    {% endif %}
   </div>
 </li>

@@ -7,7 +7,7 @@ layout: base.liquid
       <p class="kicker">{{ kicker }}</p>
     {% endif %}
     <h1>{{ title }}</h1>
-    {% if description %}
+    {% if description and hideLede != true %}
       <p class="page-lede">{{ description }}</p>
     {% endif %}
   </header>
