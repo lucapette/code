@@ -29,18 +29,7 @@ enrich { v -> http "https://api.country.is/#{$v.ip_address}" }
 ```
 
 I tried my best to make sections independent but I recommend reading them in
-order as they're connected to each other the way they're presented:
-
-{% inlineToc %}
-- [The first intuition](#the-first-intuition)
-- [Data pipelines are UNIX pipelines](#data-pipelines-are-unix-pipelines)
-- [Everything is a stream](#everything-is-a-stream)
-- [It is called TypeStream for a reason](#it-is-called-typestream-for-a-reason)
-- [The power of abstraction](#the-power-of-abstraction)
-  - [Abstractions outlive implementations](#abstractions-outlive-implementations)
-  - [I don't want to bash SQL but](#i-dont-want-to-bash-sql-but)
-  - [Naming is hard](#naming-is-hard)
-{% endinlineToc %}
+order as they're connected to each other the way they're presented.
 
 {% message "is-info" %}
 TypeStream is a young project so it changes all the time. Some features are already implemented and others are being worked on. The official TypeStream [discord server](https://discord.gg/JHYsa3xd) is the best way to ask roadmap questions.

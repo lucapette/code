@@ -19,10 +19,6 @@ coverNote: >-
   come from the same series of inventions.
 ---
 
-{% message "is-info" %}
-This is a _long_ read. Use the table of contents to jump straight to a section.
-{% endmessage %}
-
 In my career, I've worked in very different industries, covering all kinds of
 product development roles. Two patterns emerged early on and stayed with me ever
 since:
@@ -110,20 +106,6 @@ enough to be a good one. Often "the best I had".
 The sad thought is that it felt easy to be better than the average.
 
 With that out of the way, let's dive in.
-
-{% inlineToc %}
-- [One-on-ones](#one-on-ones)
-- [Written communication](#written-communication)
-  - [Chats](#chats)
-  - [Design proposals](#design-proposals)
-  - [Meeting agendas](#meeting-agendas)
-  - [Developer book](#developer-book)
-  - [Internal blogging](#internal-blogging)
-- [Lead by example](#lead-by-example)
-- [Fire fast, hire slow](#fire-fast-hire-slow)
-- [No privileges](#no-privileges)
-- [Be vulnerable](#be-vulnerable)
-{% endinlineToc %}
 
 ## One-on-ones
 

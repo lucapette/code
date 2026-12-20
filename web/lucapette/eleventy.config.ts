@@ -25,7 +25,6 @@ import { configureFootnotes } from "./src/_plugins/footnotes.js";
 import type { MarkdownIt } from "markdown-it";
 import { lucideShortcode } from "./src/_shortcodes/lucide.js";
 import { messageShortcode } from "./src/_shortcodes/message.js";
-import { inlineTocShortcode } from "./src/_shortcodes/inline-toc.js";
 import { leadingDevelopersShortcode } from "./src/_shortcodes/leading-developers.js";
 import { typestreamShortcode } from "./src/_shortcodes/typestream.js";
 import { imageShortcode } from "./src/_shortcodes/image.js";
@@ -48,7 +47,6 @@ export default function (eleventyConfig: EleventyConfig) {
 
   eleventyConfig.addShortcode("lucide", lucideShortcode);
   eleventyConfig.addPairedShortcode("message", messageShortcode);
-  eleventyConfig.addPairedShortcode("inlineToc", inlineTocShortcode);
   eleventyConfig.addShortcode("leaddevbook", leadingDevelopersShortcode);
   eleventyConfig.addShortcode("typestream", typestreamShortcode);
   eleventyConfig.addAsyncShortcode("image", imageShortcode);

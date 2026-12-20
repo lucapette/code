@@ -316,10 +316,6 @@
     scrollbar-color: var(--border-strong) transparent;
     scrollbar-width: thin;
   }
-
-  .article-inline-toc {
-    display: none;
-  }
 }
 
 @media print {
