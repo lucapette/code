@@ -140,7 +140,7 @@
 .post-row {
   position: relative;
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
+  grid-template-columns: 6rem minmax(0, 1fr);
   gap: 0.9rem;
   align-items: center;
   padding: 0.7rem 0.25rem;
@@ -154,8 +154,8 @@
 
 .post-row-visual {
   display: block;
-  width: 4rem;
-  aspect-ratio: 2 / 3;
+  width: 6rem;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 3px;
   box-shadow: 0 8px 18px -14px rgb(45 38 29 / 0.7);

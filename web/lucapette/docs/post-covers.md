@@ -2,8 +2,8 @@
 
 A writing post can have one cover image. Without one,
 [`post-visual.liquid`](../src/_includes/post-visual.liquid) falls back to the
-generated tag/title artwork. Archive rows always use that generated artwork, so
-covers never need a portrait crop.
+generated tag/title artwork. Archive rows reuse the same cover in a landscape
+thumbnail, so covers never need a portrait crop.
 
 ## Files
 
@@ -18,12 +18,12 @@ There are no `-wide` or `-tall` files and no fallback path.
 
 ## Surfaces
 
-| Surface      | Where                                                    | Ratio                      | Image?    |
-| ------------ | -------------------------------------------------------- | -------------------------- | --------- |
-| Shelf tile   | `.highlight-tile .post-visual` (`highlight-tile.liquid`) | 4:3                        | yes       |
-| Post card    | `.post-card .post-visual` (`post-card.liquid`)           | 16:10 desktop, 16:9 mobile | yes       |
-| Article hero | `.article-visual .post-visual` (`page.liquid`)           | 16:9 desktop and mobile    | yes       |
-| Archive row  | `.post-row-visual` (`post-row.liquid`)                   | 2:3                        | generated |
+| Surface      | Where                                                    | Ratio                      | Image? |
+| ------------ | -------------------------------------------------------- | -------------------------- | ------ |
+| Shelf tile   | `.highlight-tile .post-visual` (`highlight-tile.liquid`) | 4:3                        | yes    |
+| Post card    | `.post-card .post-visual` (`post-card.liquid`)           | 16:10 desktop, 16:9 mobile | yes    |
+| Article hero | `.article-visual .post-visual` (`page.liquid`)           | 16:9 desktop and mobile    | yes    |
+| Archive row  | `.post-row-visual` (`post-row.liquid`)                   | 3:2                        | yes    |
 
 Images use `object-fit: cover; object-position: center`. Keep the subject in
 the middle. A 16:9 source is a good default for a new cover: it fills the
@@ -52,17 +52,17 @@ five 500×750 tiles with 8px gaps on `#fffdf8` paper, and pads the result to
 
 If `covers[slug]` is missing, `post-visual.liquid` uses the palette, icon, and
 label picked from the post's tags and title by
-[`visual.ts`](../src/_filters/visual.ts). Archive rows pass `skipCover: true`,
-so they use this generated artwork even when the post has a cover. The image is
-decorative: the adjacent linked title or article heading supplies the text, so
-`alt` is empty.
+[`visual.ts`](../src/_filters/visual.ts). The image is decorative: the adjacent
+linked title or article heading supplies the text, so `alt` is empty.
 
 ## Wiring
 
 - `covers.js` returns one metadata object per slug: `src`, `srcset`, `width`,
   `height`, and `og`.
 - `post-visual.liquid` uses `covers[slug]` unless `skipCover` is true. It also
-  accepts `coverPosition`, `showLabel`, `label`, `eager`, and `sizes`.
+  accepts `coverPosition`, `showLabel`, `label`, `eager`, and `sizes`. Archive
+  rows leave `skipCover` unset to show the cover, still falling back to the
+  generated artwork for posts without one.
 - `head.liquid` uses `cover.og` for the social image.
 - Image sourcing and provenance guidance lives in
   [image-sourcing.md](image-sourcing.md).

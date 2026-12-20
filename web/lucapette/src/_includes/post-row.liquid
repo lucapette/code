@@ -2,6 +2,8 @@
 {% assign item_title = item.title | default: item.data.title %}
 {% assign item_description = item.description | default: item.data.description %}
 {% assign item_tags = item.tags | default: item.data.tags %}
+{% assign item_slug = item.fileSlug | default: item.slug %}
+{% assign item_cover_position = item.coverPosition | default: item.data.coverPosition %}
 {% assign item_date = item.formattedDate %}
 {% if item_date == null %}
   {% assign item_date = item.date | formatDate %}
@@ -29,7 +31,13 @@
 
 <li class="post-row {{ theme }}{% if compact %} post-row--compact{% endif %}">
   <div class="post-row-visual" aria-hidden="true">
-    {% include 'post-visual.liquid', tags: item_tags, title: item_title, skipCover: true %}
+    {% include 'post-visual.liquid',
+      slug: item_slug,
+      tags: item_tags,
+      title: item_title,
+      coverPosition: item_cover_position,
+      sizes: '(max-width: 767px) 64px, 96px'
+    %}
   </div>
   <div class="post-row-body">
     <a class="post-row-title" href="{{ item_url }}">{{ item_title }}</a>
