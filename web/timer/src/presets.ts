@@ -112,13 +112,13 @@ export const BUILTIN_PRESETS: readonly Preset[] = [
       { seconds: 60, label: 'shadow rope turns' },
     ],
   },
-  /* Ten rounds of 30s on / 30s off — ten minutes flat. */
+  /* Ten rounds of 45s on / 30s off — twelve and a half minutes. */
   {
     id: 'p-jumprope',
     name: 'Jump rope',
     category: 'Workouts',
     intervals: Array.from({ length: 10 }, () => [
-      { seconds: 30, label: 'jump' },
+      { seconds: 45, label: 'jump' },
       { seconds: 30, label: 'rest', kind: 'rest' as const },
     ]).flat(),
   },

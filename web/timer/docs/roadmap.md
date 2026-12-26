@@ -39,6 +39,11 @@ Nothing right now — next up is URL share + host (see Suggested order).
 
 ## Done
 
+- **2026-12-26** — Jump rope 45s on / 30s off. Changed the built-in Jump
+  rope preset's work intervals from 30s to 45s while keeping ten rounds
+  and 30s rests, making the session 12:30. Type-check, tests and the build
+  green.
+
 - **2026-12-17** — Start cue. A fresh Start now arms a four-second
   countdown before the first interval: the same three ticks plus held
   tone that close an interval, with the big clock counting 0:04 → 0:01

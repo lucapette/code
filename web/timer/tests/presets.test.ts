@@ -45,14 +45,19 @@ describe('built-in presets', () => {
 
   it('keeps the routines at their known totals', () => {
     const minutes = BUILTIN_PRESETS.map((p) => totalDuration(p.intervals) / 60);
-    expect(minutes).toEqual([9, 5, 7, 6, 10, 6.5]);
+    expect(minutes).toEqual([9, 5, 7, 6, 12.5, 6.5]);
   });
 
-  it('tags Jump rope recovery intervals as rest', () => {
+  it('runs Jump rope as ten 45s-on / 30s-off rounds', () => {
     const jump = BUILTIN_PRESETS.find((p) => p.id === 'p-jumprope');
     expect(jump?.intervals).toHaveLength(20);
     expect(jump?.intervals.filter((iv) => iv.kind === 'rest')).toHaveLength(10);
-    expect(jump?.intervals[1].kind).toBe('rest');
+    expect(jump?.intervals[0]).toEqual({ seconds: 45, label: 'jump' });
+    expect(jump?.intervals[1]).toEqual({
+      seconds: 30,
+      label: 'rest',
+      kind: 'rest',
+    });
   });
 
   it('warms up both ankles and legs before the jump rope', () => {
