@@ -7,8 +7,8 @@ meet, keep it, and see how much of HSK you have actually touched.
 original West↔East exchange. Translation is the first mile of that road; the
 notebook and the HSK map are the next ones.
 
-Part of the [monorepo](../README.md). Frontend sibling in style to
-[timer](../web/timer) (plain TypeScript + Vite + Alpine.js, same theme system).
+Part of the [monorepo](../../README.md). Frontend sibling in style to
+[timer](../timer) (plain TypeScript + Vite + Alpine.js, same theme system).
 
 ## What it is
 

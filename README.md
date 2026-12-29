@@ -21,11 +21,11 @@ My personal monorepo. A collection of projects, experiments, and tools I've buil
 
 ## Applications
 
-| Project              | Stack                                                                                          | Description                                          |
-|----------------------|------------------------------------------------------------------------------------------------|------------------------------------------------------|
-| [seta](/seta)        | ![Go](https://img.shields.io/badge/-Go-00ADD8?logo=go&logoColor=white)                         | Local English → Chinese translator with streaming    |
-| [timer](/web/timer)  | ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white) | Interval timer with plan strip, presets, and alerts  |
-| [unlabel](/web/unlabel) | ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white) | Browser-only remover for hidden AI metadata in images |
+| Project                 | Stack                                                                                          | Description                                                |
+|-------------------------|------------------------------------------------------------------------------------------------|------------------------------------------------------------|
+| [seta](/web/seta)       | ![Go](https://img.shields.io/badge/-Go-00ADD8?logo=go&logoColor=white)                         | Local Chinese translation notebook with HSK map and review |
+| [timer](/web/timer)     | ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white) | Interval timer with plan strip, presets, and alerts        |
+| [unlabel](/web/unlabel) | ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white) | Browser-only remover for hidden AI metadata in images      |
 
 ## Applications (on hold)
 
